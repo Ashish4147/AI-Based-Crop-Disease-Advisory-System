@@ -1,0 +1,29 @@
+{
+  "embedding_layer": "gap",
+  "embedding_size": 960,
+  "class_names": [
+    "Potato Early Blight",
+    "Potato Healthy",
+    "Potato Late Blight",
+    "Rice Bacterial Leaf Blight",
+    "Rice Brown Spot",
+    "Rice Healthy",
+    "Rice Leaf Blast",
+    "Tomato Early Blight",
+    "Tomato Healthy",
+    "Tomato Late Blight",
+    "Tomato Leaf Mold",
+    "Tomato Mosaic Virus",
+    "Tomato Septoria",
+    "Tomato Spider Mites",
+    "Tomato Target Spot",
+    "Tomato Verticillium Wilt",
+    "Tomato Yellow Leaf Curl Virus"
+  ],
+  "covariance": "shared pooled within-class covariance",
+  "regularization": 6.814090549503909e-05,
+  "threshold_definition": "99th percentile of OOD scores on inner_val",
+  "train_images": 14976,
+  "inner_val_images": 2649,
+  "validation_images": 7568
+}

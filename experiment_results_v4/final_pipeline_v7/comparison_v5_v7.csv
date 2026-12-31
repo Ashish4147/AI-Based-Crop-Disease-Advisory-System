@@ -1,0 +1,41 @@
+crop_rule,scenario,scope,metric,v5_value,v7_value,difference_v7_minus_v5,v5_denominator,v7_denominator
+WITH crop-consistency,S1 informed,Overall,end_to_end_wrong_per_1000_valid,0.400213447172,0.667022411953,0.266808964781,7496,7496
+WITH crop-consistency,S1 informed,Potato,end_to_end_wrong_per_1000_valid,0,0,0,702,702
+WITH crop-consistency,S1 informed,Rice,end_to_end_wrong_per_1000_valid,2.56849315068,2.56849315068,0,1168,1168
+WITH crop-consistency,S1 informed,Tomato,end_to_end_wrong_per_1000_valid,0,0.355492356914,0.355492356914,5626,5626
+WITH crop-consistency,S2 naive,Overall,end_to_end_wrong_per_1000_valid,23.8794023479,23.8794023479,0,7496,7496
+WITH crop-consistency,S2 naive,Potato,end_to_end_wrong_per_1000_valid,1.4245014245,1.4245014245,0,702,702
+WITH crop-consistency,S2 naive,Rice,end_to_end_wrong_per_1000_valid,42.8082191781,42.8082191781,0,1168,1168
+WITH crop-consistency,S2 naive,Tomato,end_to_end_wrong_per_1000_valid,22.7515108425,22.7515108425,0,5626,5626
+WITH crop-consistency,S3 random,Overall,end_to_end_wrong_per_1000_valid,244.130202775,150.313500534,-93.8167022412,7496,7496
+WITH crop-consistency,S3 random,Potato,end_to_end_wrong_per_1000_valid,1.4245014245,1.4245014245,0,702,702
+WITH crop-consistency,S3 random,Rice,end_to_end_wrong_per_1000_valid,258.847031963,258.847031963,0,1168,1168
+WITH crop-consistency,S3 random,Tomato,end_to_end_wrong_per_1000_valid,271.359165778,146.359165778,-125,5626,5626
+WITH crop-consistency,S4 worst case,Overall,end_to_end_wrong_per_1000_valid,386.072572038,241.995731057,-144.076840982,7496,7496
+WITH crop-consistency,S4 worst case,Potato,end_to_end_wrong_per_1000_valid,2.849002849,2.849002849,0,702,702
+WITH crop-consistency,S4 worst case,Rice,end_to_end_wrong_per_1000_valid,495.719178082,495.719178082,0,1168,1168
+WITH crop-consistency,S4 worst case,Tomato,end_to_end_wrong_per_1000_valid,411.126910771,219.161038038,-191.965872734,5626,5626
+WITH crop-consistency,S5 cautious-random,Overall,end_to_end_wrong_per_1000_valid,181.856990395,110.714603344,-71.1423870509,7496,7496
+WITH crop-consistency,S5 cautious-random,Potato,end_to_end_wrong_per_1000_valid,0.949667616334,0.949667616334,0,702,702
+WITH crop-consistency,S5 cautious-random,Rice,end_to_end_wrong_per_1000_valid,175.228310502,175.228310502,0,1168,1168
+WITH crop-consistency,S5 cautious-random,Tomato,end_to_end_wrong_per_1000_valid,205.806375163,111.017300628,-94.7890745349,5626,5626
+WITHOUT crop-consistency,S1 informed,Overall,end_to_end_wrong_per_1000_valid,1.33155792277,1.59786950732,0.266311584554,7510,7510
+WITHOUT crop-consistency,S1 informed,Potato,end_to_end_wrong_per_1000_valid,0,0,0,705,705
+WITHOUT crop-consistency,S1 informed,Rice,end_to_end_wrong_per_1000_valid,2.56849315068,2.56849315068,0,1168,1168
+WITHOUT crop-consistency,S1 informed,Tomato,end_to_end_wrong_per_1000_valid,1.24179528118,1.59659393294,0.354798651765,5637,5637
+WITHOUT crop-consistency,S2 naive,Overall,end_to_end_wrong_per_1000_valid,25.6990679095,25.6990679095,0,7510,7510
+WITHOUT crop-consistency,S2 naive,Potato,end_to_end_wrong_per_1000_valid,5.67375886525,5.67375886525,0,705,705
+WITHOUT crop-consistency,S2 naive,Rice,end_to_end_wrong_per_1000_valid,42.8082191781,42.8082191781,0,1168,1168
+WITHOUT crop-consistency,S2 naive,Tomato,end_to_end_wrong_per_1000_valid,24.6585062977,24.6585062977,0,5637,5637
+WITHOUT crop-consistency,S3 random,Overall,end_to_end_wrong_per_1000_valid,245.539280959,151.89747004,-93.6418109188,7510,7510
+WITHOUT crop-consistency,S3 random,Potato,end_to_end_wrong_per_1000_valid,5.67375886525,5.67375886525,0,705,705
+WITHOUT crop-consistency,S3 random,Rice,end_to_end_wrong_per_1000_valid,258.847031963,258.847031963,0,1168,1168
+WITHOUT crop-consistency,S3 random,Tomato,end_to_end_wrong_per_1000_valid,272.781030099,148.024954172,-124.756075927,5637,5637
+WITHOUT crop-consistency,S4 worst case,Overall,end_to_end_wrong_per_1000_valid,387.217043941,243.408788282,-143.808255659,7510,7510
+WITHOUT crop-consistency,S4 worst case,Potato,end_to_end_wrong_per_1000_valid,7.09219858156,7.09219858156,0,705,705
+WITHOUT crop-consistency,S4 worst case,Rice,end_to_end_wrong_per_1000_valid,495.719178082,495.719178082,0,1168,1168
+WITHOUT crop-consistency,S4 worst case,Tomato,end_to_end_wrong_per_1000_valid,412.276033351,220.684761398,-191.591271953,5637,5637
+WITHOUT crop-consistency,S5 cautious-random,Overall,end_to_end_wrong_per_1000_valid,183.093652907,112.083888149,-71.0097647581,7510,7510
+WITHOUT crop-consistency,S5 cautious-random,Potato,end_to_end_wrong_per_1000_valid,4.01891252955,4.01891252955,0,705,705
+WITHOUT crop-consistency,S5 cautious-random,Rice,end_to_end_wrong_per_1000_valid,175.228310502,175.228310502,0,1168,1168
+WITHOUT crop-consistency,S5 cautious-random,Tomato,end_to_end_wrong_per_1000_valid,207.119626279,112.515522441,-94.6041038377,5637,5637

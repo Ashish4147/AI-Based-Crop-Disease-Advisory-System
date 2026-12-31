@@ -1,0 +1,17 @@
+Confirmation-flow first-listed candidate accuracy
+Source: experiment_results_v4/final_checks/inner_val_full_probs.csv
+This statistic comes from inner_val only, not from the validation split.
+Statuses and candidates were assigned by the production ImageClassifier; the production crop-consistency rule was applied with declared crop = true crop.
+Saved calibrated probabilities from the input CSV were supplied to the production classifier policy; the production OOD gate was evaluated from each inner_val image.
+
+needs_confirmation: 502/537 first-listed candidates matched the true class (93.48%); 95% Wilson interval 91.07%–95.28%. Conservative displayed value: 91% (lower endpoint rounded down).
+Displayed needs_confirmation value X: 91%.
+uncertain: 49/66 first-listed candidates matched the true class (74.24%); 95% Wilson interval 62.57%–83.25%. Conservative displayed value: 62% (lower endpoint rounded down).
+
+Post-crop-consistency status counts:
+crop_mismatch: 6
+direct_match: 1648
+healthy: 365
+needs_confirmation: 537
+not_a_target_leaf: 27
+uncertain: 66

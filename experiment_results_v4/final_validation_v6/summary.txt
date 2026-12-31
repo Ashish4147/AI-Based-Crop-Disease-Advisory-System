@@ -1,0 +1,38 @@
+The release rule was chosen on inner_val; this validation run is the single evaluation of the changed policy; the validation set had already been used for earlier policy checks; policy must not be changed again after this.
+
+Offline evaluation of saved final_validation_v5 probabilities only. No model was run.
+No Rice group is currently in image_classifier.py or web_app.py; no Rice class was included in the release analysis.
+Grouped classes analysed: Tomato Early Blight, Tomato Septoria, Tomato Spider Mites, Tomato Target Spot, Tomato Verticillium Wilt.
+Released classes: Tomato Septoria, Tomato Spider Mites
+Crop consistency: declared crop = true-label crop; if predicted crop differs, status is crop_mismatch unless the saved OOD status is not_a_target_leaf.
+V5 statuses use the saved v5 status column with the same crop-consistency rule; V6 statuses are recomputed from saved probabilities, current thresholds, current groups, and released classes.
+Direct answers include direct_match and healthy. Coverage and needs_confirmation rate use all rows in the scope as denominator.
+
+version | scope | n | direct answers | coverage | precision among direct answers (Wilson 95% CI) | wrong direct | needs_confirmation | needs_confirmation rate
+--- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---:
+v5 | overall | 7568 | 4605 | 60.85% | 99.93% (99.81%–99.98%) | 3 | 2755 | 36.40%
+v6 | overall | 7568 | 6154 | 81.32% | 99.81% (99.66%–99.89%) | 12 | 1014 | 13.40%
+v5 | Potato | 712 | 700 | 98.31% | 100.00% (99.45%–100.00%) | 0 | 0 | 0.00%
+v6 | Potato | 712 | 700 | 98.31% | 100.00% (99.45%–100.00%) | 0 | 0 | 0.00%
+v5 | Rice | 1205 | 592 | 49.13% | 99.49% (98.52%–99.83%) | 3 | 541 | 44.90%
+v6 | Rice | 1205 | 1059 | 87.88% | 99.06% (98.27%–99.49%) | 10 | 0 | 0.00%
+v5 | Tomato | 5651 | 3313 | 58.63% | 100.00% (99.88%–100.00%) | 0 | 2214 | 39.18%
+v6 | Tomato | 5651 | 4395 | 77.77% | 99.95% (99.83%–99.99%) | 2 | 1014 | 17.94%
+
+Wrong direct answers in V6: 12
+path | true label | predicted label | confidence | source group id
+--- | --- | --- | ---: | ---
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__aug_0_173.jpg | Rice Bacterial Leaf Blight | Rice Leaf Blast | 0.960298153021 | none
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__aug_0_715.jpg | Rice Bacterial Leaf Blight | Rice Healthy | 0.933815779656 | none
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__IMG_20231018_143627.jpg | Rice Bacterial Leaf Blight | Rice Leaf Blast | 0.995262022688 | none
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__1 (305).jpg | Rice Brown Spot | Rice Healthy | 0.986407909604 | none
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__1 (55).jpg | Rice Brown Spot | Rice Leaf Blast | 0.986705027129 | none
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__Brown_spot (208).jpg | Rice Brown Spot | Rice Leaf Blast | 0.979708079422 | none
+New_Data_split_v3/validation/Rice Healthy/Rice Healthy Leaf__1 (146).jpg | Rice Healthy | Rice Leaf Blast | 0.938451444301 | none
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__1 (101).jpg | Rice Leaf Blast | Rice Brown Spot | 0.917481822529 | none
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__1 (67).jpg | Rice Leaf Blast | Rice Brown Spot | 0.964632608998 | none
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__IMG_20231014_171453.jpg | Rice Leaf Blast | Rice Bacterial Leaf Blight | 0.909062678924 | none
+New_Data_split_v3/validation/Tomato Target Spot/Tomato___Target_Spot__e475a5f4-8166-4b18-9f29-8a7ccb541bbb___Com.G_TgS_FL 9878.JPG | Tomato Target Spot | Tomato Septoria | 0.979227522165 | CONFUSABLE_GROUP_1;CONFUSABLE_GROUP_2
+New_Data_split_v3/validation/Tomato Yellow Leaf Curl Virus/Tomato___Tomato_Yellow_Leaf_Curl_Virus__733e5236-e8c7-4f8a-ac55-e58effc3fdc2___YLCV_NREC 2516.JPG | Tomato Yellow Leaf Curl Virus | Tomato Spider Mites | 0.934769301203 | CONFUSABLE_GROUP_3
+
+The validation split is not an untouched test set. These metrics describe one post-hoc evaluation of the changed policy and do not establish external generalization.

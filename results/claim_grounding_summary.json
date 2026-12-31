@@ -1,0 +1,28 @@
+{
+  "audit_timestamp": "2026-10-14T15:32:48+05:30",
+  "kb_file": "F:\\Capstone Project\\Rag_folder\\Full_KB_Dataset.csv",
+  "kb_rows": 133,
+  "kb_documents": 17,
+  "v4_results_file": "F:\\Capstone Project\\Rag_folder\\experiment_results_v4\\results_v4.csv",
+  "saved_advice_found": false,
+  "source_mode": "deterministic full-prompt capture client; 2 prompts per 17 KB documents; no external calls",
+  "external_calls": 0,
+  "responses_checked": 34,
+  "numeric_claims_extracted": 952,
+  "grounded_numeric_claims": 952,
+  "ungrounded_numeric_claims": 0,
+  "claim_level_precision_percent": 100.0,
+  "responses_with_zero_ungrounded_numbers": 34,
+  "response_level_grounding_rate_percent": 100.0,
+  "check_label_cases": 44,
+  "check_label_compliant_cases": 44,
+  "check_label_compliance_rate_percent": 100.0,
+  "hallucination_examples": [],
+  "parser_notes": [
+    "Ordered-list markers such as 1. and 2. are ignored.",
+    "Numbers are checked against the corresponding retrieved Crop+Disease KB document.",
+    "Weather/context numbers are not present in this offline run; weather/context claims are classified separately when present.",
+    "This run uses a deterministic full-prompt capture client through generate_response(); it is not a live-LLM hallucination benchmark."
+  ],
+  "output_audit_csv": "F:\\Capstone Project\\Rag_folder\\results\\claim_grounding_audit.csv"
+}

@@ -1,0 +1,67 @@
+Exp 6 final-KB feasibility under simulated weather scenarios
+
+The production recommendation function and production dose gate were used for every KB disease/scenario pair.
+Weather was simulated per scenario. Recommendations depend on the disease/KB entry, not on an image; these are per-disease results, not per-image results.
+
+Optimizer constraints and scores (as implemented):
+- The only optimizer feasibility constraint is rain risk: pesticide actions are infeasible when rain is expected within the checked 24-hour window; physical/biological actions are not rain-blocked.
+- Score terms are 1.0 base, +0.5 when that action's Dosage_Verified starts with Available, -0.3 when its dosage status contains low confidence, and +0.15 for a non-chemical physical/biological action.
+- Temperature, humidity, wind, and PHI are not optimizer inputs.
+
+Scenario definitions:
+- W0: previous mock default; no rain expected.
+- W1: rain expected within 24 hours.
+- W2: rain expected only beyond the checked window; within-window rain risk is false, so pesticides remain feasible.
+- W3: no weather data/provider; production fallback path leaves pesticide feasibility unconstrained.
+- W4: hot and humid, 35 C and 85%, with no rain expected within the checked window.
+- W5: cold and dry, 12 C and 40%, with no rain expected within the checked window.
+- Wind was skipped because the optimizer does not use wind.
+
+Main result: 14 classifier disease classes. Secondary result: all 17 KB diseases, including Black Scurf, Nematode, and Leaf Miner as text-path-only entries.
+
+14-class main metrics:
+scenario | feasible selections / cases | feasible rate | no feasible action | physical/biological | pesticide
+--- | ---: | ---: | ---: | ---: | ---:
+W0 | 14/14 | 100.00% | 0 | 11 | 3
+W1 | 13/14 | 92.86% | 1 | 13 | 0
+W2 | 14/14 | 100.00% | 0 | 11 | 3
+W3 | 14/14 | 100.00% | 0 | 11 | 3
+W4 | 14/14 | 100.00% | 0 | 11 | 3
+W5 | 14/14 | 100.00% | 0 | 11 | 3
+
+17-class secondary metrics:
+scenario | feasible selections / cases | feasible rate | no feasible action | physical/biological | pesticide
+--- | ---: | ---: | ---: | ---: | ---:
+W0 | 17/17 | 100.00% | 0 | 14 | 3
+W1 | 16/17 | 94.12% | 1 | 16 | 0
+W2 | 17/17 | 100.00% | 0 | 14 | 3
+W3 | 17/17 | 100.00% | 0 | 14 | 3
+W4 | 17/17 | 100.00% | 0 | 14 | 3
+W5 | 17/17 | 100.00% | 0 | 14 | 3
+
+Earlier Exp 6 denominator verification from read-only experiment_results_v4/manifest_v4.csv and results_v4.csv:
+- 1700 unique manifest images: 1400 diseased and 300 healthy. Healthy rows intentionally received no action.
+- results_v4.csv contains two 1,700-row runs (hyperbolic_run False/True); both report the same selected-action feasibility count.
+- Feasible/diseased: 1396/1400 = 99.71% (expected 1,396/1,400 = 99.71%).
+- Feasible/all rows: 1396/1700 = 82.12% (expected 1,396/1,700 = 82.12%).
+- The earlier run used mock weather only; it is not directly comparable to these scenario results.
+
+W0-to-W1 selected action changes:
+- 14-class main: 3 of 14 diseases changed.
+- 17-class secondary: 3 of 17 diseases changed.
+- Per-disease change flag and reason are included on every scenario row in exp6_final_results.csv.
+
+Sensitivity versus W0 (number of diseases with a different selected action type):
+scenario | 14-class main | 17-class secondary
+--- | ---: | ---:
+W1 | 3 | 3
+W2 | 0 | 0
+W3 | 0 | 0
+W4 | 0 | 0
+W5 | 0 | 0
+
+Dose-gate integrity:
+- Numeric dose-like matches in selected action text for non-Available selected action dosage rows: 0 (required: 0).
+- Verified selected action texts compared byte-for-byte with the raw KB description: 16 checks passed.
+
+Action type distribution per scenario is shown above; no-feasible counts are explicitly reported.

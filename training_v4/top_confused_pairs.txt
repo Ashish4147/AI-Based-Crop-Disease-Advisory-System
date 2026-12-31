@@ -1,0 +1,15 @@
+11	Tomato Septoria	->	Tomato Verticillium Wilt
+5	Tomato Spider Mites	->	Tomato Target Spot
+4	Tomato Early Blight	->	Tomato Target Spot
+4	Rice Bacterial Leaf Blight	->	Rice Leaf Blast
+3	Tomato Early Blight	->	Tomato Septoria
+3	Rice Leaf Blast	->	Rice Brown Spot
+3	Rice Leaf Blast	->	Rice Bacterial Leaf Blight
+3	Rice Brown Spot	->	Rice Leaf Blast
+3	Rice Bacterial Leaf Blight	->	Rice Brown Spot
+2	Tomato Yellow Leaf Curl Virus	->	Tomato Septoria
+2	Tomato Late Blight	->	Tomato Early Blight
+2	Tomato Early Blight	->	Tomato Late Blight
+2	Tomato Early Blight	->	Potato Late Blight
+1	Tomato Verticillium Wilt	->	Tomato Septoria
+1	Tomato Target Spot	->	Tomato Septoria

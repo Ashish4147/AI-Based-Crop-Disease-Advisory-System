@@ -1,0 +1,125 @@
+POST-HOC ANALYSIS on the frozen validation predictions; simulated farmer behaviour, not a user study. The validation split was already used earlier.
+
+prediction_file=F:\Capstone Project\Rag_folder\experiment_results_v4\final_validation_v5\final_validation_predictions.csv
+validation_images=7568
+inputs=CSV predictions only; no model, LLM, or web calls
+S3 and S5 figures are exact expected values, not random samples.
+End-to-end wrong advice = wrong direct advice + wrong confirmation-flow advice.
+Rate among advice includes direct advice plus simulated confirmation advice; confirm wrong rate is also shown separately.
+S4 group categorization: when multiple wrong candidates are listed, assign its wrong answer to the first-listed wrong candidate.
+A wrong pair is inside CONFUSABLE_GROUPS only when both true and advised class occur together in at least one configured group.
+
+argmax_no_policy_wrong=208 / 7568 (27.484 per 1,000)
+single_threshold_0.7_no_groups_wrong=122 / 7568 (16.121 per 1,000)
+
+TABLE: WITHOUT crop-consistency — scenario outcomes (Overall and by true crop)
+Scenario | Crop | Confirm cases | Advice given (total) | Wrong advice | Wrong rate among advice | Confirm wrong rate | Direct wrong | E2E wrong / 1,000 valid
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+S1 informed | Overall | 2898 | 7460.000 | 10.000 | 0.13% | 0.00% | 10 | 1.332
+S1 informed | Potato | 5 | 702.000 | 0.000 | 0.00% | 0.00% | 0 | 0.000
+S1 informed | Rice | 576 | 1155.000 | 3.000 | 0.26% | 0.00% | 3 | 2.568
+S1 informed | Tomato | 2317 | 5603.000 | 7.000 | 0.12% | 0.00% | 7 | 1.242
+S2 naive | Overall | 2898 | 7510.000 | 193.000 | 2.57% | 6.31% | 10 | 25.699
+S2 naive | Potato | 5 | 705.000 | 4.000 | 0.57% | 80.00% | 0 | 5.674
+S2 naive | Rice | 576 | 1168.000 | 50.000 | 4.28% | 8.16% | 3 | 42.808
+S2 naive | Tomato | 2317 | 5637.000 | 139.000 | 2.47% | 5.70% | 7 | 24.659
+S3 random | Overall | 2898 | 7510.000 | 1844.000 | 24.55% | 63.29% | 10 | 245.539
+S3 random | Potato | 5 | 705.000 | 4.000 | 0.57% | 80.00% | 0 | 5.674
+S3 random | Rice | 576 | 1168.000 | 302.333 | 25.88% | 51.97% | 3 | 258.847
+S3 random | Tomato | 2317 | 5637.000 | 1537.667 | 27.28% | 66.06% | 7 | 272.781
+S4 worst case | Overall | 2898 | 7510.000 | 2908.000 | 38.72% | 100.00% | 10 | 387.217
+S4 worst case | Potato | 5 | 705.000 | 5.000 | 0.71% | 100.00% | 0 | 7.092
+S4 worst case | Rice | 576 | 1168.000 | 579.000 | 49.57% | 100.00% | 3 | 495.719
+S4 worst case | Tomato | 2317 | 5637.000 | 2324.000 | 41.23% | 100.00% | 7 | 412.276
+S5 cautious-random | Overall | 2898 | 6736.850 | 1375.033 | 20.41% | 64.24% | 10 | 183.094
+S5 cautious-random | Potato | 5 | 703.500 | 2.833 | 0.40% | 80.95% | 0 | 4.019
+S5 cautious-random | Rice | 576 | 978.917 | 204.667 | 20.91% | 52.12% | 3 | 175.228
+S5 cautious-random | Tomato | 2317 | 5054.433 | 1167.533 | 23.10% | 66.91% | 7 | 207.120
+
+TABLE: WITHOUT crop-consistency — candidate exposure
+Crop | Confirm cases | Mean candidates | True class absent | Absent share
+--- | --- | --- | --- | ---
+Overall | 2898 | 2.958 | 50 | 1.73%
+Potato | 5 | 2.400 | 3 | 60.00%
+Rice | 576 | 2.061 | 13 | 2.26%
+Tomato | 2317 | 3.183 | 34 | 1.47%
+
+TABLE: WITHOUT crop-consistency — wrong advice by confusable-pair membership
+Scenario | Crop | Inside-group wrong advice | Outside-group wrong advice
+--- | --- | --- | ---
+S1 informed | Overall | 0.000 | 10.000
+S1 informed | Potato | 0.000 | 0.000
+S1 informed | Rice | 0.000 | 3.000
+S1 informed | Tomato | 0.000 | 7.000
+S2 naive | Overall | 112.000 | 81.000
+S2 naive | Potato | 0.000 | 4.000
+S2 naive | Rice | 19.000 | 31.000
+S2 naive | Tomato | 93.000 | 46.000
+S3 random | Overall | 1696.583 | 147.417
+S3 random | Potato | 0.000 | 4.000
+S3 random | Rice | 272.667 | 29.667
+S3 random | Tomato | 1423.917 | 113.750
+S4 worst case | Overall | 2735.000 | 173.000
+S4 worst case | Potato | 0.000 | 5.000
+S4 worst case | Rice | 537.000 | 42.000
+S4 worst case | Tomato | 2198.000 | 126.000
+S5 cautious-random | Overall | 1262.033 | 113.000
+S5 cautious-random | Potato | 0.000 | 2.833
+S5 cautious-random | Rice | 182.250 | 22.417
+S5 cautious-random | Tomato | 1079.783 | 87.750
+
+TABLE: WITH crop-consistency — scenario outcomes (Overall and by true crop)
+Scenario | Crop | Confirm cases | Advice given (total) | Wrong advice | Wrong rate among advice | Confirm wrong rate | Direct wrong | E2E wrong / 1,000 valid
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+S1 informed | Overall | 2891 | 7453.000 | 3.000 | 0.04% | 0.00% | 3 | 0.400
+S1 informed | Potato | 2 | 702.000 | 0.000 | 0.00% | 0.00% | 0 | 0.000
+S1 informed | Rice | 576 | 1155.000 | 3.000 | 0.26% | 0.00% | 3 | 2.568
+S1 informed | Tomato | 2313 | 5596.000 | 0.000 | 0.00% | 0.00% | 0 | 0.000
+S2 naive | Overall | 2891 | 7496.000 | 179.000 | 2.39% | 6.09% | 3 | 23.879
+S2 naive | Potato | 2 | 702.000 | 1.000 | 0.14% | 50.00% | 0 | 1.425
+S2 naive | Rice | 576 | 1168.000 | 50.000 | 4.28% | 8.16% | 3 | 42.808
+S2 naive | Tomato | 2313 | 5626.000 | 128.000 | 2.28% | 5.53% | 0 | 22.752
+S3 random | Overall | 2891 | 7496.000 | 1830.000 | 24.41% | 63.20% | 3 | 244.130
+S3 random | Potato | 2 | 702.000 | 1.000 | 0.14% | 50.00% | 0 | 1.425
+S3 random | Rice | 576 | 1168.000 | 302.333 | 25.88% | 51.97% | 3 | 258.847
+S3 random | Tomato | 2313 | 5626.000 | 1526.667 | 27.14% | 66.00% | 0 | 271.359
+S4 worst case | Overall | 2891 | 7496.000 | 2894.000 | 38.61% | 100.00% | 3 | 386.073
+S4 worst case | Potato | 2 | 702.000 | 2.000 | 0.28% | 100.00% | 0 | 2.849
+S4 worst case | Rice | 576 | 1168.000 | 579.000 | 49.57% | 100.00% | 3 | 495.719
+S4 worst case | Tomato | 2313 | 5626.000 | 2313.000 | 41.11% | 100.00% | 0 | 411.127
+S5 cautious-random | Overall | 2891 | 6725.017 | 1363.200 | 20.27% | 64.16% | 3 | 181.857
+S5 cautious-random | Potato | 2 | 701.333 | 0.667 | 0.10% | 50.00% | 0 | 0.950
+S5 cautious-random | Rice | 576 | 978.917 | 204.667 | 20.91% | 52.12% | 3 | 175.228
+S5 cautious-random | Tomato | 2313 | 5044.767 | 1157.867 | 22.95% | 66.86% | 0 | 205.806
+
+TABLE: WITH crop-consistency — candidate exposure
+Crop | Confirm cases | Mean candidates | True class absent | Absent share
+--- | --- | --- | --- | ---
+Overall | 2891 | 2.960 | 43 | 1.49%
+Potato | 2 | 2.000 | 0 | 0.00%
+Rice | 576 | 2.061 | 13 | 2.26%
+Tomato | 2313 | 3.185 | 30 | 1.30%
+
+TABLE: WITH crop-consistency — wrong advice by confusable-pair membership
+Scenario | Crop | Inside-group wrong advice | Outside-group wrong advice
+--- | --- | --- | ---
+S1 informed | Overall | 0.000 | 3.000
+S1 informed | Potato | 0.000 | 0.000
+S1 informed | Rice | 0.000 | 3.000
+S1 informed | Tomato | 0.000 | 0.000
+S2 naive | Overall | 112.000 | 67.000
+S2 naive | Potato | 0.000 | 1.000
+S2 naive | Rice | 19.000 | 31.000
+S2 naive | Tomato | 93.000 | 35.000
+S3 random | Overall | 1696.583 | 133.417
+S3 random | Potato | 0.000 | 1.000
+S3 random | Rice | 272.667 | 29.667
+S3 random | Tomato | 1423.917 | 102.750
+S4 worst case | Overall | 2735.000 | 159.000
+S4 worst case | Potato | 0.000 | 2.000
+S4 worst case | Rice | 537.000 | 42.000
+S4 worst case | Tomato | 2198.000 | 115.000
+S5 cautious-random | Overall | 1262.033 | 101.167
+S5 cautious-random | Potato | 0.000 | 0.667
+S5 cautious-random | Rice | 182.250 | 22.417
+S5 cautious-random | Tomato | 1079.783 | 78.083

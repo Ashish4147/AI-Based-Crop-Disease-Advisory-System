@@ -1,0 +1,150 @@
+Hyperbolic versus flat pathogen-type back-off experiment
+Input: experiment_results_v4/final_checks/inner_val_full_probs.csv only
+Validation split used: no
+Inner_val cases: 2649
+PoincareEmbedder: dim=5, seed=42, epochs=200, lr=0.01
+Bootstrap: resamples=1000, seed=2026
+M0 thresholds: Potato=0.7, Tomato=0.9, Rice=0.9; confusable groups are the frozen G1/G2/G3 groups.
+M2 threshold selection: exactly the inner_val-weighted median and weighted 90th percentile of distances from each class to its supplied type node; no other distance settings were evaluated.
+
+Raw policy metrics
+method | setting | tau | distance_threshold | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+M0 | frozen |  |  | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+M1 | flat | 0.7 |  | 0.9867874670 | 2614 | 6 | 16 | 22 | 0.8416220352%
+M1 | flat | 0.8 |  | 0.9811249528 | 2599 | 6 | 12 | 18 | 0.6925740669%
+M1 | flat | 0.9 |  | 0.9705549264 | 2571 | 6 | 7 | 13 | 0.5056398289%
+M2 | T50_inner_weighted | 0.7 | 0.164233766298 | 0.9932049830 | 2631 | 6 | 835 | 841 | 31.9650323071%
+M2 | T50_inner_weighted | 0.8 | 0.164233766298 | 0.9920724802 | 2628 | 6 | 832 | 838 | 31.8873668189%
+M2 | T50_inner_weighted | 0.9 | 0.164233766298 | 0.9905624764 | 2624 | 6 | 830 | 836 | 31.8597560976%
+M2 | T90_inner_weighted | 0.7 | 0.165380764171 | 0.9962249906 | 2639 | 6 | 842 | 848 | 32.1333838575%
+M2 | T90_inner_weighted | 0.8 | 0.165380764171 | 0.9954699887 | 2637 | 6 | 840 | 846 | 32.0819112628%
+M2 | T90_inner_weighted | 0.9 | 0.165380764171 | 0.9939599849 | 2633 | 6 | 838 | 844 | 32.0546904671%
+
+Raw per-crop metrics
+method | setting | tau | crop | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+M0 | frozen |  | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M0 | frozen |  | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+M0 | frozen |  | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+M1 | flat | 0.7 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | flat | 0.7 | Tomato | 0.9903894790 | 1958 | 4 | 10 | 14 | 0.7150153218%
+M1 | flat | 0.7 | Rice | 0.9739336493 | 411 | 2 | 6 | 8 | 1.9464720195%
+M1 | flat | 0.8 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | flat | 0.8 | Tomato | 0.9853313101 | 1948 | 4 | 8 | 12 | 0.6160164271%
+M1 | flat | 0.8 | Rice | 0.9620853081 | 406 | 2 | 4 | 6 | 1.4778325123%
+M1 | flat | 0.9 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | flat | 0.9 | Tomato | 0.9752149722 | 1928 | 4 | 5 | 9 | 0.4668049793%
+M1 | flat | 0.9 | Rice | 0.9431279621 | 398 | 2 | 2 | 4 | 1.0050251256%
+M2 | T50_inner_weighted | 0.7 | Potato | 0.9840000000 | 246 | 0 | 1 | 1 | 0.4065040650%
+M2 | T50_inner_weighted | 0.7 | Tomato | 0.9944360142 | 1966 | 4 | 792 | 796 | 40.4883011190%
+M2 | T50_inner_weighted | 0.7 | Rice | 0.9928909953 | 419 | 2 | 42 | 44 | 10.5011933174%
+M2 | T50_inner_weighted | 0.8 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M2 | T50_inner_weighted | 0.8 | Tomato | 0.9939301973 | 1965 | 4 | 791 | 795 | 40.4580152672%
+M2 | T50_inner_weighted | 0.8 | Rice | 0.9905213270 | 418 | 2 | 41 | 43 | 10.2870813397%
+M2 | T50_inner_weighted | 0.9 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M2 | T50_inner_weighted | 0.9 | Tomato | 0.9929185635 | 1963 | 4 | 791 | 795 | 40.4992358635%
+M2 | T50_inner_weighted | 0.9 | Rice | 0.9857819905 | 416 | 2 | 39 | 41 | 9.8557692308%
+M2 | T90_inner_weighted | 0.7 | Potato | 0.9880000000 | 247 | 0 | 1 | 1 | 0.4048582996%
+M2 | T90_inner_weighted | 0.7 | Tomato | 0.9979767324 | 1973 | 4 | 799 | 803 | 40.6994424734%
+M2 | T90_inner_weighted | 0.7 | Rice | 0.9928909953 | 419 | 2 | 42 | 44 | 10.5011933174%
+M2 | T90_inner_weighted | 0.8 | Potato | 0.9840000000 | 246 | 0 | 0 | 0 | 0.0000000000%
+M2 | T90_inner_weighted | 0.8 | Tomato | 0.9979767324 | 1973 | 4 | 799 | 803 | 40.6994424734%
+M2 | T90_inner_weighted | 0.8 | Rice | 0.9905213270 | 418 | 2 | 41 | 43 | 10.2870813397%
+M2 | T90_inner_weighted | 0.9 | Potato | 0.9840000000 | 246 | 0 | 0 | 0 | 0.0000000000%
+M2 | T90_inner_weighted | 0.9 | Tomato | 0.9969650986 | 1971 | 4 | 799 | 803 | 40.7407407407%
+M2 | T90_inner_weighted | 0.9 | Rice | 0.9857819905 | 416 | 2 | 39 | 41 | 9.8557692308%
+
+Matched-coverage comparison
+Each row below uses the same target answered count for M0, M1, and M2. Within each method, answered cases are retained by descending decision score until that common count.
+tau | M2_setting | M2_distance_threshold | target_coverage | method | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+0.7 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.7 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.7 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 635 | 636 | 35.5704697987%
+0.7 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.7 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.7 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 642 | 643 | 35.9619686801%
+0.8 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.8 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.8 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 635 | 636 | 35.5704697987%
+0.8 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.8 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.8 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 642 | 643 | 35.9619686801%
+0.9 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.9 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.9 | T50_inner_weighted | 0.164233766298 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 635 | 636 | 35.5704697987%
+0.9 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M0 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+0.9 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M1 | 0.6749716874 | 1788 | 1 | 0 | 1 | 0.0559284116%
+0.9 | T90_inner_weighted | 0.165380764171 | 0.6749716874 | M2 | 0.6749716874 | 1788 | 1 | 642 | 643 | 35.9619686801%
+
+Matched per-crop metrics
+tau | M2_setting | method | crop | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+0.7 | T50_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T50_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.7 | T50_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.7 | T50_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T50_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T50_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.7 | T50_inner_weighted | M2 | Potato | 0.6840000000 | 171 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T50_inner_weighted | M2 | Tomato | 0.6914516945 | 1367 | 0 | 634 | 634 | 46.3789319678%
+0.7 | T50_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+0.7 | T90_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T90_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.7 | T90_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.7 | T90_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T90_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T90_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.7 | T90_inner_weighted | M2 | Potato | 0.6800000000 | 170 | 0 | 0 | 0 | 0.0000000000%
+0.7 | T90_inner_weighted | M2 | Tomato | 0.6919575114 | 1368 | 0 | 641 | 641 | 46.8567251462%
+0.7 | T90_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+0.8 | T50_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T50_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.8 | T50_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.8 | T50_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T50_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T50_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.8 | T50_inner_weighted | M2 | Potato | 0.6840000000 | 171 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T50_inner_weighted | M2 | Tomato | 0.6914516945 | 1367 | 0 | 634 | 634 | 46.3789319678%
+0.8 | T50_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+0.8 | T90_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T90_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.8 | T90_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.8 | T90_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T90_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T90_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.8 | T90_inner_weighted | M2 | Potato | 0.6800000000 | 170 | 0 | 0 | 0 | 0.0000000000%
+0.8 | T90_inner_weighted | M2 | Tomato | 0.6919575114 | 1368 | 0 | 641 | 641 | 46.8567251462%
+0.8 | T90_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+0.9 | T50_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T50_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.9 | T50_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.9 | T50_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T50_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T50_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.9 | T50_inner_weighted | M2 | Potato | 0.6840000000 | 171 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T50_inner_weighted | M2 | Tomato | 0.6914516945 | 1367 | 0 | 634 | 634 | 46.3789319678%
+0.9 | T50_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+0.9 | T90_inner_weighted | M0 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T90_inner_weighted | M0 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+0.9 | T90_inner_weighted | M0 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+0.9 | T90_inner_weighted | M1 | Potato | 0.7400000000 | 185 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T90_inner_weighted | M1 | Tomato | 0.6767830046 | 1338 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T90_inner_weighted | M1 | Rice | 0.6279620853 | 265 | 1 | 0 | 1 | 0.3773584906%
+0.9 | T90_inner_weighted | M2 | Potato | 0.6800000000 | 170 | 0 | 0 | 0 | 0.0000000000%
+0.9 | T90_inner_weighted | M2 | Tomato | 0.6919575114 | 1368 | 0 | 641 | 641 | 46.8567251462%
+0.9 | T90_inner_weighted | M2 | Rice | 0.5924170616 | 250 | 1 | 1 | 2 | 0.8000000000%
+
+Bootstrap comparisons at matched coverage (positive difference means the second method has lower wrong-advice exposure)
+tau | M2_setting | M0_minus_M1_observed_pp | M0_minus_M1_CI95_pp | M1_minus_M2_observed_pp | M1_minus_M2_CI95_pp
+0.7 | T50_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.5145413870 | [-37.7333095863, -33.3877039989]
+0.7 | T90_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.9060402685 | [-38.1412713121, -33.8276398695]
+0.8 | T50_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.5145413870 | [-37.7333095863, -33.3877039989]
+0.8 | T90_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.9060402685 | [-38.1412713121, -33.8276398695]
+0.9 | T50_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.5145413870 | [-37.7333095863, -33.3877039989]
+0.9 | T90_inner_weighted | 0.2796420582 | [0.0564262791, 0.5508528518] | -35.9060402685 | [-38.1412713121, -33.8276398695]
+
+Notes
+Type-level answers contain no disease name in the experiment definition.
+Potato has only 2 diseases + healthy, so type back-off is nearly trivial there.
+
+Verdict
+M1 shows a back-off benefit beyond the reported matched-coverage bootstrap interval.
+no hyperbolic benefit

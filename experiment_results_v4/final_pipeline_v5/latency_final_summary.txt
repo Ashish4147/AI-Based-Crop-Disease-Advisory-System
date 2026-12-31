@@ -1,0 +1,37 @@
+Final pipeline latency (local measurements; validation rows sampled from frozen CSV)
+Seed: 20261022; per-status target: 10; sampled images: 50.
+Validation images were sampled only for latency measurement; no validation labels were used to tune policy or thresholds.
+Sampling counts available in final_validation_predictions.csv: direct_match=3575, healthy=1037, needs_confirmation=2757, uncertain=141, not_a_target_leaf=58.
+Sampled cases: direct_match=10, healthy=10, needs_confirmation=10, uncertain=10, not_a_target_leaf=10.
+
+Stage timings (milliseconds; p95 is the 95th percentile; n is measured samples):
+stage | case group | n | median ms | p95 ms
+--- | --- | ---: | ---: | ---:
+app_startup | one_time | 1 | 48616.886 | 48616.886
+classifier_forward_per_image | validation_sample | 50 | 249.632 | 367.965
+confirm_click_end_to_end | dose_gated | 5 | 4023.008 | 11542.347
+confirm_click_end_to_end | dose_verified | 5 | 3371.994 | 3759.674
+crop_consistency | validation_sample | 50 | 0.010 | 0.035
+grad_cam | validation_sample | 50 | 1165.390 | 2161.422
+kb_retrieval | validation_sample | 30 | 0.064 | 0.158
+llm_generate_response | dose_gated | 5 | 4021.581 | 11540.211
+llm_generate_response | dose_verified | 5 | 3371.281 | 3759.247
+model_load | one_time | 1 | 11021.684 | 11021.684
+ood_score | validation_sample | 50 | 311.969 | 422.251
+recommendation | validation_sample | 30 | 0.381 | 0.894
+static_unconfirmed_response | validation_sample | 20 | 0.210 | 0.802
+why_this_result_panel | validation_sample | 50 | 0.031 | 0.132
+
+App startup (fresh subprocess, web_app import including its one-time model load): 48616.886 ms.
+HYPERBOLIC_TIEBREAK_ENABLED is false; app startup does not train the hyperbolic embedder.
+
+LLM latency:
+Completed 10 production LLM response invocations: 5 dose-gated and 5 dose-verified (3 unique available-dose KB diseases; repeated samples only as required). No web search/evidence API was used. Retry-level outbound Gemini HTTP attempts were not instrumented.
+- dose_gated: n=5, median=4021.582 ms, p95=11540.211 ms; confirm-click end-to-end median=4023.008 ms, p95=11542.347 ms.
+- dose_verified: n=5, median=3371.281 ms, p95=3759.247 ms; confirm-click end-to-end median=3371.994 ms, p95=3759.674 ms.
+- all successful calls: n=10, median=3587.001 ms, p95=9486.286 ms; confirm-click end-to-end median=3587.845 ms, p95=9490.435 ms.
+
+Confirm-click end-to-end timing comprises exact local KB retrieval, production recommendation, explanation and why panel construction, plus one production LLM response. It uses simulated no-rain weather and excludes external web evidence/search.
+Grad-CAM timing uses the production explain_image helper, including that helper's image decode/resize.
+LLM response text, prompts, credentials, and API-key values are not written to the raw CSV or summary.
+Per-image measurements and stage eligibility notes are in latency_final_raw.csv.

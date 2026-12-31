@@ -1,0 +1,39 @@
+v6 was computed while the Rice group was missing from the code (regression); v7 is the intended final policy; validation was reused for earlier checks; policy must not be changed again after this.
+
+Offline evaluation from saved final_validation_v5 probability columns; no model inference was run.
+Restored Rice-only group: {Rice Brown Spot, Rice Leaf Blast}; top-1 in either class requires confirmation before the confidence-threshold branch.
+Released classes remain Tomato Septoria and Tomato Spider Mites only. Thresholds remain Potato 0.70, Tomato 0.90, Rice 0.90.
+Crop consistency: declared crop = true-label crop; predicted crop mismatch becomes crop_mismatch except for not_a_target_leaf.
+V5 uses the saved v5 status plus crop consistency; V6 uses the saved v6 status plus the same treatment; V7 recomputes status from v5 saved probabilities under the restored policy.
+Direct answers include direct_match and healthy; coverage and confirmation rate use all rows in scope.
+
+version | scope | total | direct coverage | precision (Wilson 95% CI) | wrong direct | needs_confirmation | confirmation rate
+--- | --- | ---: | --- | --- | ---: | ---: | ---:
+v5 | overall | 7568 | 4605/7568 (60.85%) | 99.93% (99.81%–99.98%) | 3 | 2755 | 36.40%
+v6 | overall | 7568 | 6154/7568 (81.32%) | 99.81% (99.66%–99.89%) | 12 | 1014 | 13.40%
+v7 | overall | 7568 | 5687/7568 (75.15%) | 99.91% (99.79%–99.96%) | 5 | 1555 | 20.55%
+v5 | Potato | 712 | 700/712 (98.31%) | 100.00% (99.45%–100.00%) | 0 | 0 | 0.00%
+v6 | Potato | 712 | 700/712 (98.31%) | 100.00% (99.45%–100.00%) | 0 | 0 | 0.00%
+v7 | Potato | 712 | 700/712 (98.31%) | 100.00% (99.45%–100.00%) | 0 | 0 | 0.00%
+v5 | Rice | 1205 | 592/1205 (49.13%) | 99.49% (98.52%–99.83%) | 3 | 541 | 44.90%
+v6 | Rice | 1205 | 1059/1205 (87.88%) | 99.06% (98.27%–99.49%) | 10 | 0 | 0.00%
+v7 | Rice | 1205 | 592/1205 (49.13%) | 99.49% (98.52%–99.83%) | 3 | 541 | 44.90%
+v5 | Tomato | 5651 | 3313/5651 (58.63%) | 100.00% (99.88%–100.00%) | 0 | 2214 | 39.18%
+v6 | Tomato | 5651 | 4395/5651 (77.77%) | 99.95% (99.83%–99.99%) | 2 | 1014 | 17.94%
+v7 | Tomato | 5651 | 4395/5651 (77.77%) | 99.95% (99.83%–99.99%) | 2 | 1014 | 17.94%
+
+SANITY CHECKS
+V7 Rice matches crop-consistent V5 Rice exactly: PASS
+V7 Tomato matches V6 Tomato exactly: PASS
+Rice differences: none
+Tomato differences: none
+
+Wrong direct answers in V7: 5
+path | true label | predicted label | confidence | source group id
+--- | --- | --- | ---: | ---
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__aug_0_715.jpg | Rice Bacterial Leaf Blight | Rice Healthy | 0.933815779656 | none
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__1 (305).jpg | Rice Brown Spot | Rice Healthy | 0.986407909604 | none
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__IMG_20231014_171453.jpg | Rice Leaf Blast | Rice Bacterial Leaf Blight | 0.909062678924 | none
+New_Data_split_v3/validation/Tomato Target Spot/Tomato___Target_Spot__e475a5f4-8166-4b18-9f29-8a7ccb541bbb___Com.G_TgS_FL 9878.JPG | Tomato Target Spot | Tomato Septoria | 0.979227522165 | CONFUSABLE_GROUP_1;CONFUSABLE_GROUP_2
+New_Data_split_v3/validation/Tomato Yellow Leaf Curl Virus/Tomato___Tomato_Yellow_Leaf_Curl_Virus__733e5236-e8c7-4f8a-ac55-e58effc3fdc2___YLCV_NREC 2516.JPG | Tomato Yellow Leaf Curl Virus | Tomato Spider Mites | 0.934769301203 | CONFUSABLE_GROUP_3
+The validation split was reused for earlier checks; this is a single offline policy evaluation, not an independent external-generalization test.

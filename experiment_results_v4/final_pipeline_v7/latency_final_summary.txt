@@ -1,0 +1,34 @@
+Final v7 pipeline latency — local measurement from inner_val images only
+Sample seed=42; sample size=50; warm-up runs=3 (excluded from all reported timings).
+Inner_val image files available=2649; selected images are stored in latency_final_raw.csv.
+For crop consistency during this timing run, declared crop is taken from each inner_val class directory (declared crop equals the true crop).
+No validation-split images or labels were used.
+Hardware: CPU=11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz; RAM=7.76 GiB; GPU=NVIDIA GeForce MX350; Intel(R) Iris(R) Xe Graphics; OS=Windows-11-10.0.26200-SP0; Python=3.14.3; TensorFlow=2.22.0-rc0; TensorFlow-visible GPUs=0.
+
+Stage timing summary (ms; p95 uses NumPy linear percentile):
+stage | n | mean | median | p95 | max
+--- | ---: | ---: | ---: | ---: | ---:
+model_load | 1 | 8171.705 | 8171.705 | 8171.705 | 8171.705
+image_load_preprocessing | 50 | 51.861 | 34.940 | 103.527 | 322.793
+classifier_inference_calibration | 50 | 235.611 | 225.820 | 341.248 | 502.035
+ood_gate | 50 | 320.079 | 300.400 | 479.172 | 1035.102
+safety_policy | 50 | 0.172 | 0.133 | 0.330 | 0.948
+grad_cam | 50 | 1102.560 | 1043.218 | 1653.085 | 3115.865
+kb_retrieval | 37 | 0.075 | 0.061 | 0.160 | 0.384
+recommendation | 37 | 0.664 | 0.355 | 1.197 | 10.158
+dose_gate | 37 | 0.175 | 0.097 | 0.558 | 0.824
+why_this_result | 50 | 0.063 | 0.050 | 0.153 | 0.192
+total_end_to_end_without_llm | 50 | 1711.279 | 1659.521 | 2404.767 | 4248.454
+llm_response_generation | 16 | 2578.074 | 2807.059 | 4057.279 | 4702.578
+total_end_to_end_with_llm | 16 | 4276.938 | 4246.205 | 5816.490 | 6369.721
+
+LLM: LLM measurement incomplete: the API client retried temporary-busy responses, then failed at sample 17; 16 responses succeeded and later calls were stopped. Error details and credentials were not recorded.
+
+Per-image total_end_to_end_without_llm covers image loading/preprocessing, OOD score, model forward and calibration, production classifier safety-policy routing, Grad-CAM, crop-consistency, exact KB retrieval, recommendation and separate dose-gate sanitization when applicable, and why-panel construction.
+Classifier forward/calibration and OOD timings are isolated; safety_policy timing calls production classify_image with the already-measured outputs cached, so inference is not included twice.
+Grad-CAM helper timing includes its own image decode/resize, matching the production helper.
+Dose-gate timings invoke the production sanitize function over recommendation candidate actions; build_recommendation itself also sanitizes evidence as part of its production path.
+For LLM-routed rows, total_end_to_end_with_llm is the measured no-LLM per-image pipeline total plus that image's measured LLM response duration; static routes that do not call the LLM retain their no-LLM total.
+Model load is a one-time measurement: 8171.705 ms. System RAM reported by Windows: 7.76 GiB.
+No API key values, prompts, or generated LLM responses are stored.
+Raw measurements: latency_final_raw.csv.

@@ -1,0 +1,396 @@
+crop,disease,is_classifier_class,scenario_code,scenario,candidate_action_count,feasible_action_count,candidate_action_types,feasible_action_types,rejected_actions_and_reasons,selected_action_type,selected_action_name,selected_action_feasible,selected_action_text,dosage_verified,selected_action_dosage_status,dose_gate_notice_present,changes_between_W0_and_W1,W0_W1_change_reason
+Potato,Black Scurf,no,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Black Scurf,no,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Black Scurf,no,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Black Scurf,no,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Black Scurf,no,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Black Scurf,no,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",true,"Use certified, disease-free seed tubers; avoid planting into cold, wet soil",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Early Blight,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,true,Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Late Blight,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",true,"Weekly field monitoring during cool, overcast conditions; wider plant spacing to improve air circulation and reduce leaf wetness",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Potato,Nematode,no,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,true,Use nematode-resistant potato cultivars where available; soil solarization; catch/bait cropping to reduce nematode population before main planting,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Bacterial Leaf Blight,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Bacterial Leaf Blight,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Seedling root-dip treatment using Pseudomonas fluorescens biocontrol agent before transplanting; remove and destroy infected weeds and crop stubble from the field,true,Seedling root-dip treatment using Pseudomonas fluorescens biocontrol agent before transplanting; remove and destroy infected weeds and crop stubble from the field,true,Not available,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Bacterial Leaf Blight,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Bacterial Leaf Blight,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Bacterial Leaf Blight,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Bacterial Leaf Blight,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,"No fully reliable chemical cure exists; copper-based products (e.g., Copper Oxychloride) combined with Streptocyclin can reduce symptom severity but not eliminate the disease; biocontrol agent Pseudomonas fluorescens applied at 10 grams per litre as root-dip treatment",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Hot water seed treatment at 53-54 degrees Celsius for 10-12 minutes before planting; ensure balanced field fertilization,true,Hot water seed treatment at 53-54 degrees Celsius for 10-12 minutes before planting; ensure balanced field fertilization,true,Not available,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Brown Spot,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],pesticide,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,"Seed treatment with Carbendazim, Thiram, Captan, Propiconazole, or Azoxystrobin at roughly 3 grams per kg of seed; foliar spray options include Propiconazole 25% EC at 200ml per acre, or Tricyclazole+Mancozeb combination at 400-500g per acre",true,Available - see Description,false,true,W1 rain blocks the W0 pesticide; selected physical_biological instead.
+Rice,Leaf Blast,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Leaf Blast,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Leaf Blast,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Leaf Blast,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Leaf Blast,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Rice,Leaf Blast,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,true,Maintain a consistent water level with moderate flooding to reduce spore germination; avoid excess nitrogen application,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Early Blight,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Prune lower leaves and stems that are close to the soil surface.,true,"Prune lower leaves and stems that are close to the soil surface.
+Use drip tape instead of sprinkler irrigation.
+Keep or let foliage dry during or after a rain or morning fog to minimize the level of infection.
+(Natural extracts & antioxidants )
+(Pseudomonas fluorescence & Bacillus subtilis )",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Late Blight,yes,W0,Previous mock default; no rain expected,1,1,"[""pesticide""]","[""pesticide""]",[],pesticide,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC",true,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC
+Azoxystrobin 18.2% SC, Difenoconazole 11.4% SC
+Azoxystrobin 8.3% WG, Mancozeb 66.7% WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid 34.5% SC
+Azoxystrobin 23% SC
+Mancozeb 35% SC
+Zineb 75% WP
+Azoxystrobin 18.2%+ Difenoconazole 11.4% SC
+Mancozeb 63% + Carbendazim 12% Wp
+Tebuconazole + Trifloxystrobin 75 WG(50% +25% W/W)
+Fluxapyroxad 33.3% w/v
+Thiophanate Methyl 45%+ Pyraclostrobin 5% FS
+Penflufen 13.28% W/W + Trifloxystrobin 13.28% W/W
+Tebuconazole 38.39% SC
+Flusilazole 12.5% + Carbendazim 25% Se
+Copper Oxychloride 50wp
+Propineb 70% WP
+Copper EDTA 12%
+Azoxystrobin 18.2% + Difenoconazole 11.4% SC",false,Not available,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Late Blight,yes,W1,Rain expected within 24 hours,1,0,"[""pesticide""]",[],"[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",,,false,,false,,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Late Blight,yes,W2,Rain expected only beyond the 24-hour checked window,1,1,"[""pesticide""]","[""pesticide""]",[],pesticide,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC",true,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC
+Azoxystrobin 18.2% SC, Difenoconazole 11.4% SC
+Azoxystrobin 8.3% WG, Mancozeb 66.7% WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid 34.5% SC
+Azoxystrobin 23% SC
+Mancozeb 35% SC
+Zineb 75% WP
+Azoxystrobin 18.2%+ Difenoconazole 11.4% SC
+Mancozeb 63% + Carbendazim 12% Wp
+Tebuconazole + Trifloxystrobin 75 WG(50% +25% W/W)
+Fluxapyroxad 33.3% w/v
+Thiophanate Methyl 45%+ Pyraclostrobin 5% FS
+Penflufen 13.28% W/W + Trifloxystrobin 13.28% W/W
+Tebuconazole 38.39% SC
+Flusilazole 12.5% + Carbendazim 25% Se
+Copper Oxychloride 50wp
+Propineb 70% WP
+Copper EDTA 12%
+Azoxystrobin 18.2% + Difenoconazole 11.4% SC",false,Not available,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Late Blight,yes,W3,No weather data; production fallback,1,1,"[""pesticide""]","[""pesticide""]",[],pesticide,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC",true,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC
+Azoxystrobin 18.2% SC, Difenoconazole 11.4% SC
+Azoxystrobin 8.3% WG, Mancozeb 66.7% WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid 34.5% SC
+Azoxystrobin 23% SC
+Mancozeb 35% SC
+Zineb 75% WP
+Azoxystrobin 18.2%+ Difenoconazole 11.4% SC
+Mancozeb 63% + Carbendazim 12% Wp
+Tebuconazole + Trifloxystrobin 75 WG(50% +25% W/W)
+Fluxapyroxad 33.3% w/v
+Thiophanate Methyl 45%+ Pyraclostrobin 5% FS
+Penflufen 13.28% W/W + Trifloxystrobin 13.28% W/W
+Tebuconazole 38.39% SC
+Flusilazole 12.5% + Carbendazim 25% Se
+Copper Oxychloride 50wp
+Propineb 70% WP
+Copper EDTA 12%
+Azoxystrobin 18.2% + Difenoconazole 11.4% SC",false,Not available,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Late Blight,yes,W4,"Hot and humid (35 C, 85%); no rain expected",1,1,"[""pesticide""]","[""pesticide""]",[],pesticide,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC",true,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC
+Azoxystrobin 18.2% SC, Difenoconazole 11.4% SC
+Azoxystrobin 8.3% WG, Mancozeb 66.7% WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid 34.5% SC
+Azoxystrobin 23% SC
+Mancozeb 35% SC
+Zineb 75% WP
+Azoxystrobin 18.2%+ Difenoconazole 11.4% SC
+Mancozeb 63% + Carbendazim 12% Wp
+Tebuconazole + Trifloxystrobin 75 WG(50% +25% W/W)
+Fluxapyroxad 33.3% w/v
+Thiophanate Methyl 45%+ Pyraclostrobin 5% FS
+Penflufen 13.28% W/W + Trifloxystrobin 13.28% W/W
+Tebuconazole 38.39% SC
+Flusilazole 12.5% + Carbendazim 25% Se
+Copper Oxychloride 50wp
+Propineb 70% WP
+Copper EDTA 12%
+Azoxystrobin 18.2% + Difenoconazole 11.4% SC",false,Not available,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Late Blight,yes,W5,"Cold and dry (12 C, 40%); no rain expected",1,1,"[""pesticide""]","[""pesticide""]",[],pesticide,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC",true,"Ametoctradin 27.0% SC, Dimethomorph 20.27% SC
+Azoxystrobin 18.2% SC, Difenoconazole 11.4% SC
+Azoxystrobin 8.3% WG, Mancozeb 66.7% WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid 34.5% SC
+Azoxystrobin 23% SC
+Mancozeb 35% SC
+Zineb 75% WP
+Azoxystrobin 18.2%+ Difenoconazole 11.4% SC
+Mancozeb 63% + Carbendazim 12% Wp
+Tebuconazole + Trifloxystrobin 75 WG(50% +25% W/W)
+Fluxapyroxad 33.3% w/v
+Thiophanate Methyl 45%+ Pyraclostrobin 5% FS
+Penflufen 13.28% W/W + Trifloxystrobin 13.28% W/W
+Tebuconazole 38.39% SC
+Flusilazole 12.5% + Carbendazim 25% Se
+Copper Oxychloride 50wp
+Propineb 70% WP
+Copper EDTA 12%
+Azoxystrobin 18.2% + Difenoconazole 11.4% SC",false,Not available,true,true,W1 rain blocks the W0 pesticide; no other feasible action remains.
+Tomato,Leaf Miner,no,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Miner,no,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Miner,no,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Miner,no,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Miner,no,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Miner,no,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Collect and destroy mined leaves,true,Collect and destroy mined leaves,false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Leaf Mold,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,remove the diseased plants and surrounding plants to prevent pathogen spread,true,"remove the diseased plants and surrounding plants to prevent pathogen spread
+Dispose of infected plant material and sterilize all equipment that was used in that greenhouse.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Mosaic Virus,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,trisodium phosphate (Na3PO4),true,"trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Septoria,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",true,"Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Spider Mites,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Release beneficial predatory mites:,true,"Release beneficial predatory mites:
+Phytoseiulus persimilis
+Neoseiulus cucumeris
+Chilli solution spray:
+Mix
+Dilute with
+Effective against newly hatched mites",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Target Spot,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,Bacillus subtilis (strain QST 713),true,Bacillus subtilis (strain QST 713),false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Verticillium Wilt,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,"Biological soil-drench/in-furrow options reported: Bexfond at 7-28 fl oz per acre; Stargus at 6-8 fl oz per 1,000 ft of row (in-furrow) or 3-4 quarts per acre (soil drench) at 10-21 day intervals. Remove and destroy infected plant debris including roots -- do not compost it. Sanitize tools and equipment between fields to avoid spreading infested soil.",true,Available - see Description,false,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W0,Previous mock default; no rain expected,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W1,Rain expected within 24 hours,2,1,"[""physical_biological"", ""pesticide""]","[""physical_biological""]","[{""action_type"": ""pesticide"", ""reason"": ""CONSTRAINT VIOLATED: rain expected within 24h (Mocked: rain expected) -- spraying now would wash off before it works.""}]",physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W2,Rain expected only beyond the 24-hour checked window,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W3,No weather data; production fallback,2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W4,"Hot and humid (35 C, 85%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.
+Tomato,Yellow Leaf Curl Virus,yes,W5,"Cold and dry (12 C, 40%); no rain expected",2,2,"[""physical_biological"", ""pesticide""]","[""physical_biological"", ""pesticide""]",[],physical_biological,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)",true,"Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds (70% ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle",false,Not available,true,false,No change: rain only constrains pesticide actions; selected action remains feasible.

@@ -1,0 +1,18 @@
+true\predicted,Potato Early Blight,Potato Healthy,Potato Late Blight,Rice Bacterial Leaf Blight,Rice Brown Spot,Rice Healthy,Rice Leaf Blast,Tomato Early Blight,Tomato Healthy,Tomato Late Blight,Tomato Leaf Mold,Tomato Mosaic Virus,Tomato Septoria,Tomato Spider Mites,Tomato Target Spot,Tomato Verticillium Wilt,Tomato Yellow Leaf Curl Virus
+Potato Early Blight,302,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Potato Healthy,0,106,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Potato Late Blight,0,0,298,0,0,0,0,1,0,2,0,0,0,0,0,1,0
+Rice Bacterial Leaf Blight,0,0,0,285,2,2,6,0,0,0,0,0,0,0,0,0,0
+Rice Brown Spot,0,0,0,2,273,4,11,0,0,0,0,0,0,0,0,0,0
+Rice Healthy,0,0,0,0,0,332,1,0,0,0,0,0,0,0,0,0,0
+Rice Leaf Blast,0,0,0,14,12,0,261,0,0,0,0,0,0,0,0,0,0
+Tomato Early Blight,3,1,5,0,0,1,0,326,0,3,0,0,4,0,3,0,0
+Tomato Healthy,0,0,0,0,0,0,0,0,619,0,0,0,1,0,0,0,0
+Tomato Late Blight,1,1,1,0,0,0,0,1,1,568,0,0,0,0,2,0,0
+Tomato Leaf Mold,0,0,0,0,0,0,0,0,0,0,336,0,1,0,3,0,0
+Tomato Mosaic Virus,0,0,0,0,0,0,0,0,2,0,0,283,0,0,0,0,0
+Tomato Septoria,1,0,0,0,0,0,0,2,2,0,0,0,693,1,2,51,0
+Tomato Spider Mites,0,0,0,0,0,0,0,0,3,0,0,1,0,479,20,0,0
+Tomato Target Spot,0,0,0,0,0,0,0,0,4,0,0,0,4,0,413,0,0
+Tomato Verticillium Wilt,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,195,0
+Tomato Yellow Leaf Curl Virus,0,0,0,0,0,0,0,0,0,2,0,0,7,6,1,0,1591

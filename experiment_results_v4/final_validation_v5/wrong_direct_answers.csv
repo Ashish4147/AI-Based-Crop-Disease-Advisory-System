@@ -1,0 +1,11 @@
+image_path,true,predicted,calibrated_confidence,crop
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__aug_0_715.jpg,Rice Bacterial Leaf Blight,Rice Healthy,0.933815779656,Rice
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__1 (305).jpg,Rice Brown Spot,Rice Healthy,0.986407909604,Rice
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__IMG_20231014_171453.jpg,Rice Leaf Blast,Rice Bacterial Leaf Blight,0.909062678924,Rice
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__0d5f65a3-b32f-4565-b63a-c6da73c1322b___RS_Erly.B 8310.JPG,Tomato Early Blight,Potato Early Blight,0.970493414261,Tomato
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__d44e75f7-59ac-4296-ac62-893125ddf04e___RS_Erly.B 7856.JPG,Tomato Early Blight,Potato Late Blight,0.802921645849,Tomato
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__e56354a5-5e3f-4ed6-bfe5-3c783a32dc98___RS_Erly.B 9413.JPG,Tomato Early Blight,Potato Late Blight,0.87874194834,Tomato
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__Tomato___Early_blight_original_0d5f65a3-b32f-4565-b63a-c6da73c1322b___RS_Erly.B 8310.JPG_8a8dbb2d-b4e1-4819-b0f5-89612c656046.JPG,Tomato Early Blight,Potato Early Blight,0.989392341865,Tomato
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__Tomato___Early_blight_original_d44e75f7-59ac-4296-ac62-893125ddf04e___RS_Erly.B 7856.JPG_0eafa238-fa3b-4b7c-857f-452042ac78ab.JPG,Tomato Early Blight,Potato Late Blight,0.815787759155,Tomato
+New_Data_split_v3/validation/Tomato Early Blight/Tomato___Early_blight__Tomato___Early_blight_original_e56354a5-5e3f-4ed6-bfe5-3c783a32dc98___RS_Erly.B 9413.JPG_a66cca5e-1825-4339-856b-dbedc3867a96.JPG,Tomato Early Blight,Potato Late Blight,0.877408941955,Tomato
+New_Data_split_v3/validation/Tomato Late Blight/Tomato___Late_blight__3956f2c5-b3a4-49a4-8612-c7003d62698b___RS_Late.B 6287.JPG,Tomato Late Blight,Potato Late Blight,0.754319671898,Tomato

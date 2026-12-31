@@ -1,0 +1,452 @@
+HASH AND EDGE VERIFICATION REPORT
+====================================================================================================
+Source: F:\Capstone Project\New_Data
+Protected files were read-only: New_Data, New_Data_split, split_utils.py, hash_cache.csv, hash_cache_v2.csv.
+
+TASK A - HASH SANITY
+Exact phash_8_orientations bit-generation code from split_utils.py:
+```python
+def phash_8_orientations(path: str, hash_size: int = 8, draft: int = 256) -> np.ndarray:
+    """64-bit pHash of the 8 orientations (4 rotations x optional mirror).
+    Element 0 is the image as stored (no transform). Returns uint64[8].
+    JPEG draft mode is used to decode quickly (all images treated the same)."""
+    import imagehash
+    from PIL import Image
+    with Image.open(path) as im:
+        try:
+            im.draft("L", (draft, draft))
+        except Exception:
+            pass
+        im = im.convert("L")
+        im.load()
+        T = Image.Transpose
+        variants = [
+            im,
+            im.transpose(T.ROTATE_90), im.transpose(T.ROTATE_180), im.transpose(T.ROTATE_270),
+            im.transpose(T.FLIP_LEFT_RIGHT),
+            im.transpose(T.FLIP_LEFT_RIGHT).transpose(T.ROTATE_90),
+            im.transpose(T.FLIP_LEFT_RIGHT).transpose(T.ROTATE_180),
+            im.transpose(T.FLIP_LEFT_RIGHT).transpose(T.ROTATE_270),
+        ]
+        out = np.zeros(8, dtype=np.uint64)
+        for k, v in enumerate(variants):
+            bits = imagehash.phash(v, hash_size=hash_size).hash.flatten()
+            val = 0
+            for b in bits:
+                val = (val << 1) | int(b)
+            out[k] = np.uint64(val)
+        return out
+```
+200000 random as-stored pHash Hamming distances (seed=0)
+distance | pairs
+--- | ---
+0 | 0
+1 | 0
+2 | 0
+3 | 0
+4 | 0
+5 | 0
+6 | 0
+7 | 0
+8 | 5
+9 | 0
+10 | 11
+11 | 0
+12 | 38
+13 | 0
+14 | 106
+15 | 0
+16 | 358
+17 | 0
+18 | 1087
+19 | 0
+20 | 2804
+21 | 0
+22 | 6209
+23 | 0
+24 | 12068
+25 | 0
+26 | 20525
+27 | 0
+28 | 29676
+29 | 0
+30 | 34883
+31 | 0
+32 | 34216
+33 | 0
+34 | 26628
+35 | 0
+36 | 17174
+37 | 0
+38 | 8676
+39 | 0
+40 | 3774
+41 | 0
+42 | 1265
+43 | 0
+44 | 378
+45 | 0
+46 | 94
+47 | 0
+48 | 24
+49 | 0
+50 | 1
+51 | 0
+52 | 0
+53 | 0
+54 | 0
+55 | 0
+56 | 0
+57 | 0
+58 | 0
+59 | 0
+60 | 0
+61 | 0
+62 | 0
+63 | 0
+64 | 0
+
+Mean Hamming distance: 30.476130
+Distinct bit positions ever different: 63/64
+Per-bit means (generation order; bit 0 is the first flattened hash bit)
+bit_position | mean_one | constant
+--- | --- | ---
+0 | 1.000000 | yes
+1 | 0.503323 | no
+2 | 0.829067 | no
+3 | 0.478742 | no
+4 | 0.686226 | no
+5 | 0.480932 | no
+6 | 0.544366 | no
+7 | 0.477760 | no
+8 | 0.595039 | no
+9 | 0.511328 | no
+10 | 0.527941 | no
+11 | 0.468472 | no
+12 | 0.372187 | no
+13 | 0.467679 | no
+14 | 0.469567 | no
+15 | 0.474060 | no
+16 | 0.749320 | no
+17 | 0.496866 | no
+18 | 0.343792 | no
+19 | 0.490409 | no
+20 | 0.276544 | no
+21 | 0.485689 | no
+22 | 0.471266 | no
+23 | 0.482669 | no
+24 | 0.478704 | no
+25 | 0.480063 | no
+26 | 0.361690 | no
+27 | 0.492184 | no
+28 | 0.574158 | no
+29 | 0.492222 | no
+30 | 0.528508 | no
+31 | 0.480630 | no
+32 | 0.728855 | no
+33 | 0.473078 | no
+34 | 0.269672 | no
+35 | 0.493845 | no
+36 | 0.518011 | no
+37 | 0.484594 | no
+38 | 0.489616 | no
+39 | 0.474098 | no
+40 | 0.480101 | no
+41 | 0.467905 | no
+42 | 0.495016 | no
+43 | 0.494978 | no
+44 | 0.535002 | no
+45 | 0.474928 | no
+46 | 0.440794 | no
+47 | 0.473758 | no
+48 | 0.621545 | no
+49 | 0.467716 | no
+50 | 0.336807 | no
+51 | 0.487087 | no
+52 | 0.520767 | no
+53 | 0.473040 | no
+54 | 0.455218 | no
+55 | 0.472134 | no
+56 | 0.488937 | no
+57 | 0.458617 | no
+58 | 0.506079 | no
+59 | 0.482065 | no
+60 | 0.469378 | no
+61 | 0.473040 | no
+62 | 0.451669 | no
+63 | 0.470246 | no
+
+Bit positions paired across the dataset
+bit_a | bit_b | relationship
+--- | --- | ---
+none | none | none
+
+Whole-hash parity
+parity_of_64_bits | images
+--- | ---
+0 | 26484
+
+Odd distances observed: 0
+Odd distances are impossible here because every stored hash has the same whole-hash parity; Hamming-distance parity equals XOR of the two hash parities. No duplicated/complement-paired bit positions were found.
+
+TASK B - VERIFIED EDGES
+Verified edge counts by pHash distance and correlation bucket
+phash_dist | corr_bucket | same_class | cross_class
+--- | --- | --- | ---
+0 | <0.80 | 0 | 0
+0 | 0.80-0.90 | 0 | 0
+0 | 0.90-0.95 | 0 | 0
+0 | 0.95-0.98 | 1 | 1
+0 | >=0.98 | 1866 | 0
+2 | <0.80 | 46 | 13
+2 | 0.80-0.90 | 29 | 32
+2 | 0.90-0.95 | 23 | 19
+2 | 0.95-0.98 | 24 | 1
+2 | >=0.98 | 50 | 0
+4 | <0.80 | 112 | 175
+4 | 0.80-0.90 | 182 | 174
+4 | 0.90-0.95 | 100 | 84
+4 | 0.95-0.98 | 38 | 7
+4 | >=0.98 | 32 | 0
+
+Cross-class share by correlation bucket
+corr_bucket | same_class | cross_class | cross_share
+--- | --- | --- | ---
+<0.80 | 158 | 188 | 54.34%
+0.80-0.90 | 211 | 206 | 49.40%
+0.90-0.95 | 123 | 103 | 45.58%
+0.95-0.98 | 63 | 9 | 12.50%
+>=0.98 | 1948 | 0 | 0.00%
+
+Maximum cross-class correlation: 0.973508
+Lowest bucket threshold with zero cross-class survivors: 0.98
+Same-class edges kept at correlation threshold >= 0.98
+class | edges_kept
+--- | ---
+Potato Early Blight | 0
+Potato Healthy | 0
+Potato Late Blight | 0
+Rice Bacterial Leaf Blight | 159
+Rice Brown Spot | 161
+Rice Healthy | 60
+Rice Leaf Blast | 133
+Tomato Early Blight | 165
+Tomato Healthy | 34
+Tomato Late Blight | 4
+Tomato Leaf Mold | 203
+Tomato Mosaic Virus | 993
+Tomato Septoria | 13
+Tomato Spider Mites | 0
+Tomato Target Spot | 0
+Tomato Verticillium Wilt | 23
+Tomato Yellow Leaf Curl Virus | 0
+
+
+TASK C - VERIFIED IN-CLASS GROUPS
+Group threshold: max_corr >= 0.98
+Largest 10 verified in-class groups per class
+class | rank | group_size | class_total | percent
+--- | --- | --- | --- | ---
+Potato Early Blight | 1 | 1 | 1014 | 0.10%
+Potato Early Blight | 2 | 1 | 1014 | 0.10%
+Potato Early Blight | 3 | 1 | 1014 | 0.10%
+Potato Early Blight | 4 | 1 | 1014 | 0.10%
+Potato Early Blight | 5 | 1 | 1014 | 0.10%
+Potato Early Blight | 6 | 1 | 1014 | 0.10%
+Potato Early Blight | 7 | 1 | 1014 | 0.10%
+Potato Early Blight | 8 | 1 | 1014 | 0.10%
+Potato Early Blight | 9 | 1 | 1014 | 0.10%
+Potato Early Blight | 10 | 1 | 1014 | 0.10%
+Potato Healthy | 1 | 1 | 352 | 0.28%
+Potato Healthy | 2 | 1 | 352 | 0.28%
+Potato Healthy | 3 | 1 | 352 | 0.28%
+Potato Healthy | 4 | 1 | 352 | 0.28%
+Potato Healthy | 5 | 1 | 352 | 0.28%
+Potato Healthy | 6 | 1 | 352 | 0.28%
+Potato Healthy | 7 | 1 | 352 | 0.28%
+Potato Healthy | 8 | 1 | 352 | 0.28%
+Potato Healthy | 9 | 1 | 352 | 0.28%
+Potato Healthy | 10 | 1 | 352 | 0.28%
+Potato Late Blight | 1 | 1 | 1008 | 0.10%
+Potato Late Blight | 2 | 1 | 1008 | 0.10%
+Potato Late Blight | 3 | 1 | 1008 | 0.10%
+Potato Late Blight | 4 | 1 | 1008 | 0.10%
+Potato Late Blight | 5 | 1 | 1008 | 0.10%
+Potato Late Blight | 6 | 1 | 1008 | 0.10%
+Potato Late Blight | 7 | 1 | 1008 | 0.10%
+Potato Late Blight | 8 | 1 | 1008 | 0.10%
+Potato Late Blight | 9 | 1 | 1008 | 0.10%
+Potato Late Blight | 10 | 1 | 1008 | 0.10%
+Rice Bacterial Leaf Blight | 1 | 3 | 966 | 0.31%
+Rice Bacterial Leaf Blight | 2 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 3 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 4 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 5 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 6 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 7 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 8 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 9 | 2 | 966 | 0.21%
+Rice Bacterial Leaf Blight | 10 | 2 | 966 | 0.21%
+Rice Brown Spot | 1 | 9 | 962 | 0.94%
+Rice Brown Spot | 2 | 6 | 962 | 0.62%
+Rice Brown Spot | 3 | 5 | 962 | 0.52%
+Rice Brown Spot | 4 | 5 | 962 | 0.52%
+Rice Brown Spot | 5 | 5 | 962 | 0.52%
+Rice Brown Spot | 6 | 5 | 962 | 0.52%
+Rice Brown Spot | 7 | 5 | 962 | 0.52%
+Rice Brown Spot | 8 | 5 | 962 | 0.52%
+Rice Brown Spot | 9 | 4 | 962 | 0.42%
+Rice Brown Spot | 10 | 3 | 962 | 0.31%
+Rice Healthy | 1 | 3 | 1113 | 0.27%
+Rice Healthy | 2 | 2 | 1113 | 0.18%
+Rice Healthy | 3 | 2 | 1113 | 0.18%
+Rice Healthy | 4 | 2 | 1113 | 0.18%
+Rice Healthy | 5 | 2 | 1113 | 0.18%
+Rice Healthy | 6 | 2 | 1113 | 0.18%
+Rice Healthy | 7 | 2 | 1113 | 0.18%
+Rice Healthy | 8 | 2 | 1113 | 0.18%
+Rice Healthy | 9 | 2 | 1113 | 0.18%
+Rice Healthy | 10 | 2 | 1113 | 0.18%
+Rice Leaf Blast | 1 | 4 | 953 | 0.42%
+Rice Leaf Blast | 2 | 4 | 953 | 0.42%
+Rice Leaf Blast | 3 | 4 | 953 | 0.42%
+Rice Leaf Blast | 4 | 4 | 953 | 0.42%
+Rice Leaf Blast | 5 | 4 | 953 | 0.42%
+Rice Leaf Blast | 6 | 4 | 953 | 0.42%
+Rice Leaf Blast | 7 | 4 | 953 | 0.42%
+Rice Leaf Blast | 8 | 4 | 953 | 0.42%
+Rice Leaf Blast | 9 | 3 | 953 | 0.31%
+Rice Leaf Blast | 10 | 3 | 953 | 0.31%
+Tomato Early Blight | 1 | 5 | 1153 | 0.43%
+Tomato Early Blight | 2 | 4 | 1153 | 0.35%
+Tomato Early Blight | 3 | 3 | 1153 | 0.26%
+Tomato Early Blight | 4 | 3 | 1153 | 0.26%
+Tomato Early Blight | 5 | 3 | 1153 | 0.26%
+Tomato Early Blight | 6 | 3 | 1153 | 0.26%
+Tomato Early Blight | 7 | 3 | 1153 | 0.26%
+Tomato Early Blight | 8 | 3 | 1153 | 0.26%
+Tomato Early Blight | 9 | 3 | 1153 | 0.26%
+Tomato Early Blight | 10 | 3 | 1153 | 0.26%
+Tomato Healthy | 1 | 4 | 2066 | 0.19%
+Tomato Healthy | 2 | 3 | 2066 | 0.15%
+Tomato Healthy | 3 | 3 | 2066 | 0.15%
+Tomato Healthy | 4 | 3 | 2066 | 0.15%
+Tomato Healthy | 5 | 2 | 2066 | 0.10%
+Tomato Healthy | 6 | 2 | 2066 | 0.10%
+Tomato Healthy | 7 | 2 | 2066 | 0.10%
+Tomato Healthy | 8 | 2 | 2066 | 0.10%
+Tomato Healthy | 9 | 2 | 2066 | 0.10%
+Tomato Healthy | 10 | 2 | 2066 | 0.10%
+Tomato Late Blight | 1 | 2 | 1915 | 0.10%
+Tomato Late Blight | 2 | 2 | 1915 | 0.10%
+Tomato Late Blight | 3 | 2 | 1915 | 0.10%
+Tomato Late Blight | 4 | 2 | 1915 | 0.10%
+Tomato Late Blight | 5 | 1 | 1915 | 0.05%
+Tomato Late Blight | 6 | 1 | 1915 | 0.05%
+Tomato Late Blight | 7 | 1 | 1915 | 0.05%
+Tomato Late Blight | 8 | 1 | 1915 | 0.05%
+Tomato Late Blight | 9 | 1 | 1915 | 0.05%
+Tomato Late Blight | 10 | 1 | 1915 | 0.05%
+Tomato Leaf Mold | 1 | 4 | 1135 | 0.35%
+Tomato Leaf Mold | 2 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 3 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 4 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 5 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 6 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 7 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 8 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 9 | 3 | 1135 | 0.26%
+Tomato Leaf Mold | 10 | 3 | 1135 | 0.26%
+Tomato Mosaic Virus | 1 | 6 | 950 | 0.63%
+Tomato Mosaic Virus | 2 | 6 | 950 | 0.63%
+Tomato Mosaic Virus | 3 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 4 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 5 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 6 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 7 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 8 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 9 | 5 | 950 | 0.53%
+Tomato Mosaic Virus | 10 | 5 | 950 | 0.53%
+Tomato Septoria | 1 | 3 | 2511 | 0.12%
+Tomato Septoria | 2 | 3 | 2511 | 0.12%
+Tomato Septoria | 3 | 2 | 2511 | 0.08%
+Tomato Septoria | 4 | 2 | 2511 | 0.08%
+Tomato Septoria | 5 | 2 | 2511 | 0.08%
+Tomato Septoria | 6 | 2 | 2511 | 0.08%
+Tomato Septoria | 7 | 2 | 2511 | 0.08%
+Tomato Septoria | 8 | 2 | 2511 | 0.08%
+Tomato Septoria | 9 | 2 | 2511 | 0.08%
+Tomato Septoria | 10 | 2 | 2511 | 0.08%
+Tomato Spider Mites | 1 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 2 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 3 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 4 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 5 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 6 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 7 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 8 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 9 | 1 | 1676 | 0.06%
+Tomato Spider Mites | 10 | 1 | 1676 | 0.06%
+Tomato Target Spot | 1 | 1 | 1404 | 0.07%
+Tomato Target Spot | 2 | 1 | 1404 | 0.07%
+Tomato Target Spot | 3 | 1 | 1404 | 0.07%
+Tomato Target Spot | 4 | 1 | 1404 | 0.07%
+Tomato Target Spot | 5 | 1 | 1404 | 0.07%
+Tomato Target Spot | 6 | 1 | 1404 | 0.07%
+Tomato Target Spot | 7 | 1 | 1404 | 0.07%
+Tomato Target Spot | 8 | 1 | 1404 | 0.07%
+Tomato Target Spot | 9 | 1 | 1404 | 0.07%
+Tomato Target Spot | 10 | 1 | 1404 | 0.07%
+Tomato Verticillium Wilt | 1 | 5 | 673 | 0.74%
+Tomato Verticillium Wilt | 2 | 5 | 673 | 0.74%
+Tomato Verticillium Wilt | 3 | 3 | 673 | 0.45%
+Tomato Verticillium Wilt | 4 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 5 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 6 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 7 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 8 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 9 | 2 | 673 | 0.30%
+Tomato Verticillium Wilt | 10 | 2 | 673 | 0.30%
+Tomato Yellow Leaf Curl Virus | 1 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 2 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 3 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 4 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 5 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 6 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 7 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 8 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 9 | 1 | 5357 | 0.02%
+Tomato Yellow Leaf Curl Virus | 10 | 1 | 5357 | 0.02%
+
+Verified group counts larger than 1%
+class | groups_over_1_percent
+--- | ---
+Potato Early Blight | 0
+Potato Healthy | 0
+Potato Late Blight | 0
+Rice Bacterial Leaf Blight | 0
+Rice Brown Spot | 0
+Rice Healthy | 0
+Rice Leaf Blast | 0
+Tomato Early Blight | 0
+Tomato Healthy | 0
+Tomato Late Blight | 0
+Tomato Leaf Mold | 0
+Tomato Mosaic Virus | 0
+Tomato Septoria | 0
+Tomato Spider Mites | 0
+Tomato Target Spot | 0
+Tomato Verticillium Wilt | 0
+Tomato Yellow Leaf Curl Virus | 0
+
+
+TASK D - BORDERLINE CONTACT SHEET
+Candidate same-class pairs in 0.90 <= corr < 0.98: 186
+Pairs shown: 30
+Contact sheet: F:\Capstone Project\Rag_folder\diagnostics\pairs_verified_borderline.jpg
+
+FILES CREATED
+F:\Capstone Project\Rag_folder\diagnostics\edges_verified.csv
+F:\Capstone Project\Rag_folder\diagnostics\pairs_verified_borderline.jpg
+F:\Capstone Project\Rag_folder\diagnostics\verification_report.txt
+F:\Capstone Project\Rag_folder\diagnostics\verified_group_distribution.csv

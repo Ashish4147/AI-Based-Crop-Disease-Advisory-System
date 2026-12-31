@@ -1,0 +1,139 @@
+Policy v7 (final). Offline simulation on saved validation predictions; validation was reused for earlier checks; no human study; results depend on assumed farmer behaviour.
+
+prediction_inputs=F:\Capstone Project\Rag_folder\experiment_results_v4\final_validation_v7\predictions_v7.csv and F:\Capstone Project\Rag_folder\experiment_results_v4\final_validation_v5\final_validation_predictions.csv
+validation_images=7568
+inputs=CSV predictions/probabilities only; no model inference, LLM, or network calls
+Declared-crop assumption: declared crop = true crop for the main crop-consistent table.
+The existing simulation has no separate wrong-declared-crop scenario; its original WITH and WITHOUT crop-consistency scenarios are retained.
+S3 and S5 figures are exact expected values, not random samples.
+End-to-end wrong advice = wrong direct advice + wrong confirmation-flow advice.
+Rate among advice includes direct advice plus simulated confirmation advice; confirm wrong rate is also shown separately.
+S4 group categorization: when multiple wrong candidates are listed, assign its wrong answer to the first-listed wrong candidate.
+A wrong pair is inside CONFUSABLE_GROUPS only when both true and advised class occur together in at least one configured group.
+The v7 confirmation status and ordered candidate labels were exactly reproduced from v5 probability columns and the current policy, and matched predictions_v7.csv.
+
+TABLE: WITHOUT crop-consistency — scenario outcomes (Overall and by true crop; denominators exclude OOD only)
+Scenario | Crop | Confirm cases | Advice given (total) | Wrong advice | Wrong rate among advice | Confirm wrong rate | Direct wrong | E2E wrong / 1,000 valid
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+S1 informed | Overall | 1816 | 7475.000 | 12.000 | 0.16% | 0.00% | 12 | 1.598
+S1 informed | Potato | 5 | 702.000 | 0.000 | 0.00% | 0.00% | 0 | 0.000
+S1 informed | Rice | 576 | 1155.000 | 3.000 | 0.26% | 0.00% | 3 | 2.568
+S1 informed | Tomato | 1235 | 5618.000 | 9.000 | 0.16% | 0.00% | 9 | 1.597
+S2 naive | Overall | 1816 | 7510.000 | 193.000 | 2.57% | 9.97% | 12 | 25.699
+S2 naive | Potato | 5 | 705.000 | 4.000 | 0.57% | 80.00% | 0 | 5.674
+S2 naive | Rice | 576 | 1168.000 | 50.000 | 4.28% | 8.16% | 3 | 42.808
+S2 naive | Tomato | 1235 | 5637.000 | 139.000 | 2.47% | 10.53% | 9 | 24.659
+S3 random | Overall | 1816 | 7510.000 | 1140.750 | 15.19% | 62.16% | 12 | 151.897
+S3 random | Potato | 5 | 705.000 | 4.000 | 0.57% | 80.00% | 0 | 5.674
+S3 random | Rice | 576 | 1168.000 | 302.333 | 25.88% | 51.97% | 3 | 258.847
+S3 random | Tomato | 1235 | 5637.000 | 834.417 | 14.80% | 66.84% | 9 | 148.025
+S4 worst case | Overall | 1816 | 7510.000 | 1828.000 | 24.34% | 100.00% | 12 | 243.409
+S4 worst case | Potato | 5 | 705.000 | 5.000 | 0.71% | 100.00% | 0 | 7.092
+S4 worst case | Rice | 576 | 1168.000 | 579.000 | 49.57% | 100.00% | 3 | 495.719
+S4 worst case | Tomato | 1235 | 5637.000 | 1244.000 | 22.07% | 100.00% | 9 | 220.685
+S5 cautious-random | Overall | 1816 | 7012.150 | 841.750 | 12.00% | 62.95% | 12 | 112.084
+S5 cautious-random | Potato | 5 | 703.500 | 2.833 | 0.40% | 80.95% | 0 | 4.019
+S5 cautious-random | Rice | 576 | 978.917 | 204.667 | 20.91% | 52.12% | 3 | 175.228
+S5 cautious-random | Tomato | 1235 | 5329.733 | 634.250 | 11.90% | 67.40% | 9 | 112.516
+
+TABLE: WITHOUT crop-consistency — candidate exposure
+Crop | Confirm cases | Mean candidates | True class absent | Absent share
+--- | --- | --- | --- | ---
+Overall | 1816 | 2.808 | 35 | 1.93%
+Potato | 5 | 2.400 | 3 | 60.00%
+Rice | 576 | 2.061 | 13 | 2.26%
+Tomato | 1235 | 3.158 | 19 | 1.54%
+
+TABLE: WITHOUT crop-consistency — wrong advice by confusable-pair membership
+Scenario | Crop | Inside-group wrong advice | Outside-group wrong advice
+--- | --- | --- | ---
+S1 informed | Overall | 1.000 | 11.000
+S1 informed | Potato | 0.000 | 0.000
+S1 informed | Rice | 0.000 | 3.000
+S1 informed | Tomato | 1.000 | 8.000
+S2 naive | Overall | 112.000 | 81.000
+S2 naive | Potato | 0.000 | 4.000
+S2 naive | Rice | 19.000 | 31.000
+S2 naive | Tomato | 93.000 | 46.000
+S3 random | Overall | 974.667 | 166.083
+S3 random | Potato | 0.000 | 4.000
+S3 random | Rice | 272.667 | 29.667
+S3 random | Tomato | 702.000 | 132.417
+S4 worst case | Overall | 1640.000 | 188.000
+S4 worst case | Potato | 0.000 | 5.000
+S4 worst case | Rice | 537.000 | 42.000
+S4 worst case | Tomato | 1103.000 | 141.000
+S5 cautious-random | Overall | 714.683 | 127.067
+S5 cautious-random | Potato | 0.000 | 2.833
+S5 cautious-random | Rice | 182.250 | 22.417
+S5 cautious-random | Tomato | 532.433 | 101.817
+
+TABLE: WITH crop-consistency — scenario outcomes (declared crop = true crop; denominators exclude OOD and crop_mismatch)
+Scenario | Crop | Confirm cases | Advice given (total) | Wrong advice | Wrong rate among advice | Confirm wrong rate | Direct wrong | E2E wrong / 1,000 valid
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+S1 informed | Overall | 1809 | 7468.000 | 5.000 | 0.07% | 0.00% | 5 | 0.667
+S1 informed | Potato | 2 | 702.000 | 0.000 | 0.00% | 0.00% | 0 | 0.000
+S1 informed | Rice | 576 | 1155.000 | 3.000 | 0.26% | 0.00% | 3 | 2.568
+S1 informed | Tomato | 1231 | 5611.000 | 2.000 | 0.04% | 0.00% | 2 | 0.355
+S2 naive | Overall | 1809 | 7496.000 | 179.000 | 2.39% | 9.62% | 5 | 23.879
+S2 naive | Potato | 2 | 702.000 | 1.000 | 0.14% | 50.00% | 0 | 1.425
+S2 naive | Rice | 576 | 1168.000 | 50.000 | 4.28% | 8.16% | 3 | 42.808
+S2 naive | Tomato | 1231 | 5626.000 | 128.000 | 2.28% | 10.24% | 2 | 22.752
+S3 random | Overall | 1809 | 7496.000 | 1126.750 | 15.03% | 62.01% | 5 | 150.314
+S3 random | Potato | 2 | 702.000 | 1.000 | 0.14% | 50.00% | 0 | 1.425
+S3 random | Rice | 576 | 1168.000 | 302.333 | 25.88% | 51.97% | 3 | 258.847
+S3 random | Tomato | 1231 | 5626.000 | 823.417 | 14.64% | 66.73% | 2 | 146.359
+S4 worst case | Overall | 1809 | 7496.000 | 1814.000 | 24.20% | 100.00% | 5 | 241.996
+S4 worst case | Potato | 2 | 702.000 | 2.000 | 0.28% | 100.00% | 0 | 2.849
+S4 worst case | Rice | 576 | 1168.000 | 579.000 | 49.57% | 100.00% | 3 | 495.719
+S4 worst case | Tomato | 1231 | 5626.000 | 1233.000 | 21.92% | 100.00% | 2 | 219.161
+S5 cautious-random | Overall | 1809 | 7000.317 | 829.917 | 11.86% | 62.81% | 5 | 110.715
+S5 cautious-random | Potato | 2 | 701.333 | 0.667 | 0.10% | 50.00% | 0 | 0.950
+S5 cautious-random | Rice | 576 | 978.917 | 204.667 | 20.91% | 52.12% | 3 | 175.228
+S5 cautious-random | Tomato | 1231 | 5320.067 | 624.583 | 11.74% | 67.30% | 2 | 111.017
+
+TABLE: WITH crop-consistency — candidate exposure
+Crop | Confirm cases | Mean candidates | True class absent | Absent share
+--- | --- | --- | --- | ---
+Overall | 1809 | 2.810 | 28 | 1.55%
+Potato | 2 | 2.000 | 0 | 0.00%
+Rice | 576 | 2.061 | 13 | 2.26%
+Tomato | 1231 | 3.162 | 15 | 1.22%
+
+TABLE: WITH crop-consistency — wrong advice by confusable-pair membership
+Scenario | Crop | Inside-group wrong advice | Outside-group wrong advice
+--- | --- | --- | ---
+S1 informed | Overall | 1.000 | 4.000
+S1 informed | Potato | 0.000 | 0.000
+S1 informed | Rice | 0.000 | 3.000
+S1 informed | Tomato | 1.000 | 1.000
+S2 naive | Overall | 112.000 | 67.000
+S2 naive | Potato | 0.000 | 1.000
+S2 naive | Rice | 19.000 | 31.000
+S2 naive | Tomato | 93.000 | 35.000
+S3 random | Overall | 974.667 | 152.083
+S3 random | Potato | 0.000 | 1.000
+S3 random | Rice | 272.667 | 29.667
+S3 random | Tomato | 702.000 | 121.417
+S4 worst case | Overall | 1640.000 | 174.000
+S4 worst case | Potato | 0.000 | 2.000
+S4 worst case | Rice | 537.000 | 42.000
+S4 worst case | Tomato | 1103.000 | 130.000
+S5 cautious-random | Overall | 714.683 | 115.233
+S5 cautious-random | Potato | 0.000 | 0.667
+S5 cautious-random | Rice | 182.250 | 22.417
+S5 cautious-random | Tomato | 532.433 | 92.150
+
+V5 vs V7 — end-to-end wrong advice per 1,000 valid images; see comparison_v5_v7.csv for every behaviour and crop.
+
+Behavioural changes by true class (WITH crop-consistency; positive = more expected wrong advice under v7):
+S1 informed: Overall: +2.000 wrong advice; positive class contributions: Tomato Target Spot (+1.000), Tomato Yellow Leaf Curl Virus (+1.000); Tomato: +2.000 wrong advice; positive class contributions: Tomato Target Spot (+1.000), Tomato Yellow Leaf Curl Virus (+1.000)
+S2 naive: not worse in any scope
+S3 random: not worse in any scope
+S4 worst case: not worse in any scope
+S5 cautious-random: not worse in any scope
+
+Overall behaviour verdict (WITH crop-consistency):
+Worse under v7: S1 informed: Tomato Target Spot (+1.000), Tomato Yellow Leaf Curl Virus (+1.000)
+
+All results are simulations under assumed farmer behaviours, not observed farmer choices or a user study.

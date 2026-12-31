@@ -1,0 +1,132 @@
+Confusable-group confirmation policy analysis on inner_val
+Run configuration
+timestamp_local: 2026-10-14T15:13:11+05:30
+script: F:\Capstone Project\Rag_folder\run_policy_innerval.py
+manifest: F:\Capstone Project\New_Data_split_v3\split_manifest.csv
+model: F:\Capstone Project\Rag_folder\training_v4\unified_crop_model_v4_large_infer.keras
+temperature_file: F:\Capstone Project\Rag_folder\training_v4\temperature.json
+temperature_T: 0.6659619649746094
+calibration: calibrated = p**(1/T), then renormalised
+preprocessing: image_classifier.load_image (RGB decode, resize 224x224, raw float32 0-255)
+classifier_threshold_in_module: 0.7
+PAIR_AMBIGUITY_MARGIN: 0.3
+inner_val_images: 2649
+raw_top1_accuracy: 0.975085
+raw_top1_errors: 66
+external_calls: 0
+validation_split_touched: no
+
+Inner-val class counts
+class | count
+Potato Early Blight | 107
+Potato Healthy | 37
+Potato Late Blight | 106
+Rice Bacterial Leaf Blight | 101
+Rice Brown Spot | 104
+Rice Healthy | 118
+Rice Leaf Blast | 99
+Tomato Early Blight | 120
+Tomato Healthy | 217
+Tomato Late Blight | 201
+Tomato Leaf Mold | 119
+Tomato Mosaic Virus | 100
+Tomato Septoria | 265
+Tomato Spider Mites | 176
+Tomato Target Spot | 147
+Tomato Verticillium Wilt | 70
+Tomato Yellow Leaf Curl Virus | 562
+
+Policy semantics
+P0 answers directly at or above threshold; otherwise uncertain.
+P1 sends every top-1 label in any fixed group to confirmation, overriding the threshold for that grouped prediction; candidate set is the union of all groups containing top-1.
+P2 uses top-2 as the candidate set only when top-1 and top-2 share a fixed group; otherwise it uses P1's union candidate set.
+
+Policy tables
+scope: Overall
+threshold | policy | direct_coverage | direct_accuracy | wrong_direct | needs_confirmation | can_fix | cannot_fix | uncertain | diseased_to_healthy_direct
+0.5 | P0 | 99.58% | 97.76% | 59 | 0.00% (0) | NA (0) | NA (0) | 0.42% (11) | 5
+0.5 | P1 | 59.08% | 99.30% | 11 | 40.81% (1081) | 99.17% (1072) | 0.83% (9) | 0.11% (3) | 5
+0.5 | P2 | 59.08% | 99.30% | 11 | 40.81% (1081) | 98.80% (1068) | 1.20% (13) | 0.11% (3) | 5
+0.6 | P0 | 98.57% | 98.12% | 49 | 0.00% (0) | NA (0) | NA (0) | 1.43% (38) | 4
+0.6 | P1 | 58.78% | 99.49% | 8 | 40.81% (1081) | 99.17% (1072) | 0.83% (9) | 0.42% (11) | 4
+0.6 | P2 | 58.78% | 99.49% | 8 | 40.81% (1081) | 98.80% (1068) | 1.20% (13) | 0.42% (11) | 4
+0.7 | P0 | 97.66% | 98.45% | 40 | 0.00% (0) | NA (0) | NA (0) | 2.34% (62) | 4
+0.7 | P1 | 58.66% | 99.55% | 7 | 40.81% (1081) | 99.17% (1072) | 0.83% (9) | 0.53% (14) | 4
+0.7 | P2 | 58.66% | 99.55% | 7 | 40.81% (1081) | 98.80% (1068) | 1.20% (13) | 0.53% (14) | 4
+0.8 | P0 | 96.38% | 98.82% | 30 | 0.00% (0) | NA (0) | NA (0) | 3.62% (96) | 3
+0.8 | P1 | 58.32% | 99.61% | 6 | 40.81% (1081) | 99.17% (1072) | 0.83% (9) | 0.87% (23) | 3
+0.8 | P2 | 58.32% | 99.61% | 6 | 40.81% (1081) | 98.80% (1068) | 1.20% (13) | 0.87% (23) | 3
+0.9 | P0 | 94.41% | 99.28% | 18 | 0.00% (0) | NA (0) | NA (0) | 5.59% (148) | 3
+0.9 | P1 | 57.68% | 99.74% | 4 | 40.81% (1081) | 99.17% (1072) | 0.83% (9) | 1.51% (40) | 3
+0.9 | P2 | 57.68% | 99.74% | 4 | 40.81% (1081) | 98.80% (1068) | 1.20% (13) | 1.51% (40) | 3
+
+scope: Potato
+threshold | policy | direct_coverage | direct_accuracy | wrong_direct | needs_confirmation | can_fix | cannot_fix | uncertain | diseased_to_healthy_direct
+0.5 | P0 | 99.60% | 98.80% | 3 | 0.00% (0) | NA (0) | NA (0) | 0.40% (1) | 1
+0.5 | P1 | 99.60% | 98.80% | 3 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 0.00% (0) | 1
+0.5 | P2 | 99.60% | 98.80% | 3 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 0.00% (0) | 1
+0.6 | P0 | 98.40% | 99.59% | 1 | 0.00% (0) | NA (0) | NA (0) | 1.60% (4) | 0
+0.6 | P1 | 98.40% | 99.59% | 1 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 1.20% (3) | 0
+0.6 | P2 | 98.40% | 99.59% | 1 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 1.20% (3) | 0
+0.7 | P0 | 98.00% | 100.00% | 0 | 0.00% (0) | NA (0) | NA (0) | 2.00% (5) | 0
+0.7 | P1 | 98.00% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 1.60% (4) | 0
+0.7 | P2 | 98.00% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 1.60% (4) | 0
+0.8 | P0 | 97.60% | 100.00% | 0 | 0.00% (0) | NA (0) | NA (0) | 2.40% (6) | 0
+0.8 | P1 | 97.60% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 2.00% (5) | 0
+0.8 | P2 | 97.60% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 2.00% (5) | 0
+0.9 | P0 | 97.60% | 100.00% | 0 | 0.00% (0) | NA (0) | NA (0) | 2.40% (6) | 0
+0.9 | P1 | 97.60% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 2.00% (5) | 0
+0.9 | P2 | 97.60% | 100.00% | 0 | 0.40% (1) | 0.00% (0) | 100.00% (1) | 2.00% (5) | 0
+
+scope: Tomato
+threshold | policy | direct_coverage | direct_accuracy | wrong_direct | needs_confirmation | can_fix | cannot_fix | uncertain | diseased_to_healthy_direct
+0.5 | P0 | 99.75% | 98.07% | 38 | 0.00% (0) | NA (0) | NA (0) | 0.25% (5) | 2
+0.5 | P1 | 60.50% | 99.50% | 6 | 39.35% (778) | 98.97% (770) | 1.03% (8) | 0.15% (3) | 2
+0.5 | P2 | 60.50% | 99.50% | 6 | 39.35% (778) | 98.71% (768) | 1.29% (10) | 0.15% (3) | 2
+0.6 | P0 | 98.84% | 98.36% | 32 | 0.00% (0) | NA (0) | NA (0) | 1.16% (23) | 2
+0.6 | P1 | 60.24% | 99.58% | 5 | 39.35% (778) | 98.97% (770) | 1.03% (8) | 0.40% (8) | 2
+0.6 | P2 | 60.24% | 99.58% | 5 | 39.35% (778) | 98.71% (768) | 1.29% (10) | 0.40% (8) | 2
+0.7 | P0 | 98.08% | 98.56% | 28 | 0.00% (0) | NA (0) | NA (0) | 1.92% (38) | 2
+0.7 | P1 | 60.14% | 99.58% | 5 | 39.35% (778) | 98.97% (770) | 1.03% (8) | 0.51% (10) | 2
+0.7 | P2 | 60.14% | 99.58% | 5 | 39.35% (778) | 98.71% (768) | 1.29% (10) | 0.51% (10) | 2
+0.8 | P0 | 97.07% | 98.75% | 24 | 0.00% (0) | NA (0) | NA (0) | 2.93% (58) | 2
+0.8 | P1 | 59.79% | 99.58% | 5 | 39.35% (778) | 98.97% (770) | 1.03% (8) | 0.86% (17) | 2
+0.8 | P2 | 59.79% | 99.58% | 5 | 39.35% (778) | 98.71% (768) | 1.29% (10) | 0.86% (17) | 2
+0.9 | P0 | 95.09% | 99.15% | 16 | 0.00% (0) | NA (0) | NA (0) | 4.91% (97) | 2
+0.9 | P1 | 58.93% | 99.74% | 3 | 39.35% (778) | 98.97% (770) | 1.03% (8) | 1.72% (34) | 2
+0.9 | P2 | 58.93% | 99.74% | 3 | 39.35% (778) | 98.71% (768) | 1.29% (10) | 1.72% (34) | 2
+
+scope: Rice
+threshold | policy | direct_coverage | direct_accuracy | wrong_direct | needs_confirmation | can_fix | cannot_fix | uncertain | diseased_to_healthy_direct
+0.5 | P0 | 98.82% | 95.68% | 18 | 0.00% (0) | NA (0) | NA (0) | 1.18% (5) | 2
+0.5 | P1 | 28.44% | 98.33% | 2 | 71.56% (302) | 100.00% (302) | 0.00% (0) | 0.00% (0) | 2
+0.5 | P2 | 28.44% | 98.33% | 2 | 71.56% (302) | 99.34% (300) | 0.66% (2) | 0.00% (0) | 2
+0.6 | P0 | 97.39% | 96.11% | 16 | 0.00% (0) | NA (0) | NA (0) | 2.61% (11) | 2
+0.6 | P1 | 28.44% | 98.33% | 2 | 71.56% (302) | 100.00% (302) | 0.00% (0) | 0.00% (0) | 2
+0.6 | P2 | 28.44% | 98.33% | 2 | 71.56% (302) | 99.34% (300) | 0.66% (2) | 0.00% (0) | 2
+0.7 | P0 | 95.50% | 97.02% | 12 | 0.00% (0) | NA (0) | NA (0) | 4.50% (19) | 2
+0.7 | P1 | 28.44% | 98.33% | 2 | 71.56% (302) | 100.00% (302) | 0.00% (0) | 0.00% (0) | 2
+0.7 | P2 | 28.44% | 98.33% | 2 | 71.56% (302) | 99.34% (300) | 0.66% (2) | 0.00% (0) | 2
+0.8 | P0 | 92.42% | 98.46% | 6 | 0.00% (0) | NA (0) | NA (0) | 7.58% (32) | 1
+0.8 | P1 | 28.20% | 99.16% | 1 | 71.56% (302) | 100.00% (302) | 0.00% (0) | 0.24% (1) | 1
+0.8 | P2 | 28.20% | 99.16% | 1 | 71.56% (302) | 99.34% (300) | 0.66% (2) | 0.24% (1) | 1
+0.9 | P0 | 89.34% | 99.47% | 2 | 0.00% (0) | NA (0) | NA (0) | 10.66% (45) | 1
+0.9 | P1 | 28.20% | 99.16% | 1 | 71.56% (302) | 100.00% (302) | 0.00% (0) | 0.24% (1) | 1
+0.9 | P2 | 28.20% | 99.16% | 1 | 71.56% (302) | 99.34% (300) | 0.66% (2) | 0.24% (1) | 1
+
+Known-error coverage at P1 threshold 0.7
+known_inner_val_errors: 66
+errors_covered_by_confirmation_or_uncertain: 59
+errors_remaining_as_wrong_direct: 7
+coverage_of_known_errors: 89.39%
+
+Residual-error output
+reference_setting_for_residual_errors: P1 @ 0.7 (analysis reference only; not applied to the app)
+wrong_direct_residual_count: 7
+residual_rows_written: 7
+
+Honest notes
+- The fixed groups cover only selected Tomato and Rice confusions. Errors whose true class is outside the relevant candidate group cannot be fixed by confirmation.
+- Examples of uncovered error types include diseased images predicted Healthy, such as Spider Mites to Healthy or Target Spot to Healthy, and Mosaic Virus to Spider Mites when the top-1 class is not in a group that contains the true class.
+- P1/P2 reduce direct coverage whenever a grouped top-1 is sent to confirmation; the policy table reports that cost at every threshold.
+- The residual CSV uses P1 at 0.7 only as a requested reference for listing errors; no final threshold or policy was applied to the application.

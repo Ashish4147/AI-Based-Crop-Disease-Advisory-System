@@ -1,0 +1,24 @@
+Predeclared grouped-class release rule (inner_val only)
+Data source: experiment_results_v4/policy_innerval/inner_val_predictions.csv
+No validation-set rows were used to select released classes.
+Analysis includes the distinct classes currently in image_classifier.CONFUSABLE_GROUPS.
+Read-only inspection found no Rice Brown Spot/Rice Leaf Blast group or Rice-specific forced-confirmation rule in image_classifier.py or web_app.py.
+Exact classes analysed: Tomato Early Blight, Tomato Septoria, Tomato Spider Mites, Tomato Target Spot, Tomato Verticillium Wilt
+Eligibility population: inner_val top-1 predictions for the class with calibrated confidence >= its crop threshold (Tomato/Rice 0.90; Potato 0.70).
+Predeclared release criterion: n >= 30 and precision >= 0.98.
+The 0.98 cut-off was fixed before looking at the data; alternative cut-offs below are informational only and were not used to choose the rule.
+
+class | eligible_n | correct | precision | Wilson_95_low | Wilson_95_high | release_ge_0.99 | release_ge_0.98 | release_ge_0.97
+Tomato Early Blight | 97 | 95 | 0.979381 | 0.927912 | 0.994327 | no | no | yes
+Tomato Septoria | 239 | 237 | 0.991632 | 0.970007 | 0.997702 | yes | yes | yes
+Tomato Spider Mites | 164 | 164 | 1.000000 | 0.977113 | 1.000000 | yes | yes | yes
+Tomato Target Spot | 147 | 144 | 0.979592 | 0.941721 | 0.993035 | no | no | yes
+Tomato Verticillium Wilt | 68 | 62 | 0.911765 | 0.820562 | 0.958932 | no | no | no
+
+Informational candidate-cutoff counts (n >= 30):
+precision >= 0.99: 2 [Tomato Septoria, Tomato Spider Mites]
+precision >= 0.98: 2 [Tomato Septoria, Tomato Spider Mites]
+precision >= 0.97: 4 [Tomato Early Blight, Tomato Septoria, Tomato Spider Mites, Tomato Target Spot]
+
+Released under the predeclared rule: Tomato Septoria, Tomato Spider Mites
+Released class count: 2

@@ -1,0 +1,56 @@
+TF 2.20.0 Keras 3.13.2 backbone MobileNetV3Large
+{
+ "accuracy": 0.9750849377123443,
+ "balanced_accuracy": 0.9713719773761996,
+ "macro_precision": 0.9666585933336966,
+ "macro_recall": 0.9713719773761996,
+ "macro_f1": 0.9686025301524547,
+ "macro_f1_95ci": [
+  0.9598530546890904,
+  0.9757746439871235
+ ],
+ "weighted_f1": 0.9751263359466994,
+ "top3_accuracy": 0.9977349943374858,
+ "macro_auc_ovr": 0.999304741725723,
+ "ECE_raw": 0.050242639124596006,
+ "ECE_calibrated": 0.004593776392009724,
+ "temperature": 0.6659619649746094
+}
+
+PER-VARIANT (n small = unreliable)
+variant    n  accuracy
+  phone   29  0.758621
+    aug  213  0.967136
+  other 2407  0.978396
+
+CONFIDENCE THRESHOLD (calibrated)
+ threshold  coverage  accuracy_on_covered
+       0.5  0.995847             0.977635
+       0.6  0.985655             0.981233
+       0.7  0.976595             0.984538
+       0.8  0.963760             0.988249
+       0.9  0.944130             0.992803
+
+                               precision    recall  f1-score   support
+
+          Potato Early Blight     0.9815    0.9907    0.9860       107
+               Potato Healthy     0.9737    1.0000    0.9867        37
+           Potato Late Blight     0.9626    0.9717    0.9671       106
+   Rice Bacterial Leaf Blight     0.9592    0.9307    0.9447       101
+              Rice Brown Spot     0.9429    0.9519    0.9474       104
+                 Rice Healthy     0.9833    1.0000    0.9916       118
+              Rice Leaf Blast     0.9293    0.9293    0.9293        99
+          Tomato Early Blight     0.9730    0.9000    0.9351       120
+               Tomato Healthy     0.9908    0.9954    0.9931       217
+           Tomato Late Blight     0.9851    0.9851    0.9851       201
+             Tomato Leaf Mold     1.0000    0.9832    0.9915       119
+          Tomato Mosaic Virus     1.0000    0.9900    0.9950       100
+              Tomato Septoria     0.9655    0.9509    0.9582       265
+          Tomato Spider Mites     0.9884    0.9659    0.9770       176
+           Tomato Target Spot     0.9355    0.9864    0.9603       147
+     Tomato Verticillium Wilt     0.8625    0.9857    0.9200        70
+Tomato Yellow Leaf Curl Virus     1.0000    0.9964    0.9982       562
+
+                     accuracy                         0.9751      2649
+                    macro avg     0.9667    0.9714    0.9686      2649
+                 weighted avg     0.9757    0.9751    0.9751      2649

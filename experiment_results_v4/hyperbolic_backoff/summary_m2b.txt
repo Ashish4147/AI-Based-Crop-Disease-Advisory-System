@@ -1,0 +1,83 @@
+M2b hyperbolic nearest-type back-off experiment
+Input: experiment_results_v4/final_checks/inner_val_full_probs.csv and pathogen_type_map.csv only
+Validation split used: no
+Inner_val cases: 2649
+Custom tree: ROOT > Crop > PathogenType > Disease/Class
+PoincareEmbedder: dim=5, seed=42, epochs=200, lr=0.01
+Bootstrap: resamples=1000, seed=2026
+M0 thresholds: Potato=0.7, Tomato=0.9, Rice=0.9; frozen G1/G2/G3 confusable groups.
+
+M2b type assignment
+Assignment rule: nearest pathogen-type node within the same crop; no distance threshold.
+Correct assignments: 3/17
+Assignment accuracy: 0.1764705882
+class | supplied_type | nearest_type | correct | nearest_distance
+Potato Early Blight | fungal | oomycete | False | 0.163912632200
+Potato Healthy | healthy | oomycete | False | 0.164774683780
+Potato Late Blight | oomycete | oomycete | True | 0.164233766298
+Rice Bacterial Leaf Blight | bacterial | healthy | False | 0.164007773035
+Rice Brown Spot | fungal | healthy | False | 0.164081072212
+Rice Healthy | healthy | healthy | True | 0.163714421796
+Rice Leaf Blast | fungal | healthy | False | 0.164111362841
+Tomato Early Blight | fungal | oomycete | False | 0.163265440815
+Tomato Healthy | healthy | oomycete | False | 0.163541261849
+Tomato Late Blight | oomycete | oomycete | True | 0.163528569406
+Tomato Leaf Mold | fungal | oomycete | False | 0.163586174597
+Tomato Mosaic Virus | viral | oomycete | False | 0.163308232027
+Tomato Septoria | fungal | oomycete | False | 0.163988507461
+Tomato Spider Mites | pest | oomycete | False | 0.163069942032
+Tomato Target Spot | fungal | oomycete | False | 0.163728460752
+Tomato Verticillium Wilt | fungal | oomycete | False | 0.163066893295
+Tomato Yellow Leaf Curl Virus | viral | oomycete | False | 0.165264461314
+
+Same-tau raw comparison
+method | tau | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+M0 | 0.7 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+M1 | 0.7 | 0.9867874670 | 2614 | 6 | 16 | 22 | 0.8416220352%
+M2b | 0.7 | 0.9962249906 | 2639 | 6 | 842 | 848 | 32.1333838575%
+M0 | 0.8 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+M1 | 0.8 | 0.9811249528 | 2599 | 6 | 12 | 18 | 0.6925740669%
+M2b | 0.8 | 0.9954699887 | 2637 | 6 | 840 | 846 | 32.0819112628%
+M0 | 0.9 | 0.6749716874 | 1788 | 6 | 0 | 6 | 0.3355704698%
+M1 | 0.9 | 0.9705549264 | 2571 | 6 | 7 | 13 | 0.5056398289%
+M2b | 0.9 | 0.9939599849 | 2633 | 6 | 838 | 844 | 32.0546904671%
+
+Per-crop raw metrics
+method | tau | crop | coverage | answered | disease_wrong | type_wrong | total_wrong | wrong_exposure
+M0 | 0.7 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M0 | 0.7 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+M0 | 0.7 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+M1 | 0.7 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | 0.7 | Tomato | 0.9903894790 | 1958 | 4 | 10 | 14 | 0.7150153218%
+M1 | 0.7 | Rice | 0.9739336493 | 411 | 2 | 6 | 8 | 1.9464720195%
+M2b | 0.7 | Potato | 0.9880000000 | 247 | 0 | 1 | 1 | 0.4048582996%
+M2b | 0.7 | Tomato | 0.9979767324 | 1973 | 4 | 799 | 803 | 40.6994424734%
+M2b | 0.7 | Rice | 0.9928909953 | 419 | 2 | 42 | 44 | 10.5011933174%
+M0 | 0.8 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M0 | 0.8 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+M0 | 0.8 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+M1 | 0.8 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | 0.8 | Tomato | 0.9853313101 | 1948 | 4 | 8 | 12 | 0.6160164271%
+M1 | 0.8 | Rice | 0.9620853081 | 406 | 2 | 4 | 6 | 1.4778325123%
+M2b | 0.8 | Potato | 0.9840000000 | 246 | 0 | 0 | 0 | 0.0000000000%
+M2b | 0.8 | Tomato | 0.9979767324 | 1973 | 4 | 799 | 803 | 40.6994424734%
+M2b | 0.8 | Rice | 0.9905213270 | 418 | 2 | 41 | 43 | 10.2870813397%
+M0 | 0.9 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M0 | 0.9 | Tomato | 0.5897824987 | 1166 | 4 | 0 | 4 | 0.3430531732%
+M0 | 0.9 | Rice | 0.8933649289 | 377 | 2 | 0 | 2 | 0.5305039788%
+M1 | 0.9 | Potato | 0.9800000000 | 245 | 0 | 0 | 0 | 0.0000000000%
+M1 | 0.9 | Tomato | 0.9752149722 | 1928 | 4 | 5 | 9 | 0.4668049793%
+M1 | 0.9 | Rice | 0.9431279621 | 398 | 2 | 2 | 4 | 1.0050251256%
+M2b | 0.9 | Potato | 0.9840000000 | 246 | 0 | 0 | 0 | 0.0000000000%
+M2b | 0.9 | Tomato | 0.9969650986 | 1971 | 4 | 799 | 803 | 40.7407407407%
+M2b | 0.9 | Rice | 0.9857819905 | 416 | 2 | 39 | 41 | 9.8557692308%
+
+M1 versus M2b bootstrap comparison at the same tau
+Positive difference means M2b has lower wrong-advice exposure.
+tau | M1_minus_M2b_observed_pp | CI95_pp
+0.7 | -31.2917618223 | [-33.0307795038, -29.4799687459]
+0.8 | -31.3893371958 | [-33.1529542465, -29.5676153236]
+0.9 | -31.5490506383 | [-33.3329480630, -29.7066550392]
+
+Verdict
+no hyperbolic benefit

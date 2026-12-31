@@ -1,0 +1,47 @@
+=== IMAGE PIPELINE VALIDATION SUMMARY ===
+
+RUN CONFIG
+datetime: 2026-10-14T12:00:55+05:30
+model_file: unified_crop_model_v4_large_infer.keras
+kb_rows: 133
+classifier_threshold: 0.7
+pair_margin: 0.3
+images: 1700
+validation_mode: seed-42 stratified sample, up to 100 per class
+sample_seed: 42
+weather: MockWeatherProvider and MockNASAPowerClient
+weather_client: MockWeatherProvider
+weather_note: Weather mocked by run configuration
+recent_weather_client: OfflineNASAPowerClient -> MockNASAPowerClient
+manifest_rows: 1700
+non_skipped_images: 1700
+skipped_images: 0
+failures: 0 (the validator stops immediately if an image raises)
+
+Experiment 3 - Hyperbolic Component Ablation (cnn_status == broad)
+scope | broad_images | disambiguation_hyperbolic | disambiguation_no_hyperbolic | retrieval_hyperbolic | retrieval_no_hyperbolic | relevant_hyperbolic | relevant_no_hyperbolic
+Overall | 52 | 13.46% (7/52) | 21.15% (11/52) | 100.00% (52/52) | 100.00% (52/52) | 13.46% (7/52) | 21.15% (11/52)
+Potato | 0 | N/A (0/0) | N/A (0/0) | N/A (0/0) | N/A (0/0) | N/A (0/0) | N/A (0/0)
+Tomato | 25 | 20.00% (5/25) | 36.00% (9/25) | 100.00% (25/25) | 100.00% (25/25) | 20.00% (5/25) | 36.00% (9/25)
+Rice | 27 | 7.41% (2/27) | 7.41% (2/27) | 100.00% (27/27) | 100.00% (27/27) | 7.41% (2/27) | 7.41% (2/27)
+
+Experiment 4 - Evidence Verification (hyperbolic=True)
+scope | unsupported_claim_rate | evidence_supported_answer_rate | abstention_rate
+Overall | 3.76% (64/1700) | 96.00% (1632/1700) | 0.00% (0/1700)
+Potato | 0.00% (0/300) | 100.00% (300/300) | 0.00% (0/300)
+Tomato | 3.10% (31/1000) | 96.70% (967/1000) | 0.00% (0/1000)
+Rice | 8.25% (33/400) | 91.25% (365/400) | 0.00% (0/400)
+
+Experiment 6 - Weather-Constrained Optimization (hyperbolic=True, final_status=verified)
+scope | feasible_recommendations | rejected_candidates | kb_backed_decisions
+Overall | 82.12% (1396/1700) | 0/1700 | 100.00% (1396/1396)
+Potato | 66.67% (200/300) | 0/300 | 100.00% (200/200)
+Tomato | 89.80% (898/1000) | 0/1000 | 100.00% (898/898)
+Rice | 74.50% (298/400) | 0/400 | 100.00% (298/298)
+
+Additional notes
+fabricated_content_flags: 0
+plain_cnn_accuracy: 98.60% (1625/1648)
+created_manifest: F:\Capstone Project\Rag_folder\experiment_results_v4\manifest_v4.csv
+created_results: F:\Capstone Project\Rag_folder\experiment_results_v4\results_v4.csv
+created_summary: F:\Capstone Project\Rag_folder\experiment_results_v4\summary_v4.txt

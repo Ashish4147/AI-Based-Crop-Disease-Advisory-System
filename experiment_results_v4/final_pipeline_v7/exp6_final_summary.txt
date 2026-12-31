@@ -1,0 +1,44 @@
+Exp 6 final-KB feasibility under simulated weather scenarios
+
+The production HybridRetriever/get_evidence, build_recommendation, MockWeatherProvider/RainRisk and production dose-gate sanitization were used.
+Weather is simulated per scenario. Recommendations depend on the disease/KB entry, not on an image; these are per-disease results, not per-image results.
+
+Optimizer: only rain risk constrains feasibility; pesticide actions are blocked when rain is expected within 24 hours. Scores: 1.0 base, +0.5 verified dose, -0.3 low-confidence dosage, +0.15 non-chemical action.
+Temperature, humidity, wind and pre-harvest interval are not optimizer inputs.
+Scenarios: W0 previous mock default/no rain; W1 rain within 24 h; W2 rain beyond checked window (within-window rain false); W3 weather omitted/fallback; W4 35 C/85%; W5 12 C/40%. W4/W5 are available through the production WeatherProvider interface; wind is not used by the optimizer.
+
+Earlier Exp 6 baseline, verified from manifest_v4.csv and results_v4.csv:
+- 1700 unique images: 1400 diseased and 300 healthy; healthy rows intentionally receive no action.
+- 1396/1400 diseased feasible = 99.71%.
+- 1396/1700 all rows = 82.12%.
+- results_v4.csv contains 3400 rows, two runs per manifest image; these ratios use its non-hyperbolic run only. The earlier run used mock weather only.
+
+Main result — 14 classifier disease classes:
+scenario | feasible selections / cases | feasible rate | no feasible action | physical/biological | pesticide
+--- | ---: | ---: | ---: | ---: | ---:
+W0 | 14/14 | 100.00% | 0 | 11 | 3
+W1 | 13/14 | 92.86% | 1 | 13 | 0
+W2 | 14/14 | 100.00% | 0 | 11 | 3
+W3 | 14/14 | 100.00% | 0 | 11 | 3
+W4 | 14/14 | 100.00% | 0 | 11 | 3
+W5 | 14/14 | 100.00% | 0 | 11 | 3
+
+Secondary result — all 17 KB diseases (including Black Scurf, Nematode and Leaf Miner as text-path-only entries):
+scenario | feasible selections / cases | feasible rate | no feasible action | physical/biological | pesticide
+--- | ---: | ---: | ---: | ---: | ---:
+W0 | 17/17 | 100.00% | 0 | 14 | 3
+W1 | 16/17 | 94.12% | 1 | 16 | 0
+W2 | 17/17 | 100.00% | 0 | 14 | 3
+W3 | 17/17 | 100.00% | 0 | 14 | 3
+W4 | 17/17 | 100.00% | 0 | 14 | 3
+W5 | 17/17 | 100.00% | 0 | 14 | 3
+
+W0 vs W1 selected action changes: 3/14 classifier diseases (main), 3/17 KB diseases (secondary).
+W0/W1 changed classifier diseases: Rice Bacterial Leaf Blight, Rice Brown Spot, Tomato Late Blight
+W0/W1 changed KB diseases: Rice Bacterial Leaf Blight, Rice Brown Spot, Tomato Late Blight
+The per-disease change reason is recorded in each CSV scenario row.
+Independent dose/PHI leakage regex: 0 matches for non-Available action text (expected 0).
+Leak matches (disease | scenario | action | exact matched text):
+none
+
+The selected action's dosage_verified field is the production recommendation flag; selected action dosage status is also recorded separately.

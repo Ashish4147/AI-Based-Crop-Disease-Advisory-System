@@ -1,0 +1,206 @@
+KB-TREE CONFUSABILITY TEST
+
+INPUTS AND EXCLUSIONS
+inner_val_rows=2649
+wrong_cases_total=66
+excluded_no_node_or_healthy=6
+excluded_cross_crop=7
+eligible_same_crop_cases=53
+confusable_group_cases=33
+Only inner_val_full_probs.csv was read; no validation split, images, model, temperature.json, or app code was used.
+
+TREE DEFINITIONS
+Tree A: nodes=656, edges=655, depths=[0, 1, 2, 3, 4]
+Tree B: nodes=665, edges=664, depths=[0, 1, 2, 3, 4, 5]
+Tree B inserts per-crop pathogen_type nodes between crop and disease.
+
+FIXED TRAINING SCHEDULE
+trees=('A', 'B'); methods=('poincare', 'euclidean'); dim=10; seeds=(0, 1, 2); fits=12
+epochs=1000; negatives=10; learning_rate=0.01
+burn_in_epochs=20; burn_in_lr_factor=0.1; linear_lr_decay_fraction=0.7
+initialization=uniform(-0.001, 0.001); gradient_clip=10.0
+Poincare uses unclamped 2*asinh distance, Riemannian SGD, and projection into the open unit ball.
+Both methods use corrected negative-sampling logistic loss with simultaneous per-edge gradients.
+
+VALIDITY HISTORY
+The earlier hyperbolic experiments were invalid because the existing PoincareEmbedder had a gradient bug: its distance was clamped at small arccosh arguments while its gradient remained nonzero.
+The earlier hyperbolic experiments used that existing PoincareEmbedder. This downstream runner copies the corrected trainer and does not modify hyperbolic_embeddings.py.
+
+METRICS
+For each wrong same-crop case, rank all other KB diseases in the predicted crop by distance from the predicted disease.
+Top-k hit means the true disease rank is at most k; MRR is the reciprocal true-disease rank.
+The random baseline is the exact expected value for a uniform random order over the same per-case candidate set.
+The CONFUSABLE_GROUPS reference is unordered membership only: same_group_rate is reported; top-k and MRR are not defined without inventing an order.
+
+MEAN +/- POPULATION STD OVER 3 SEEDS
+tree	method	cases	top1_mean	top1_std	top2_mean	top2_std	top3_mean	top3_std	mrr_mean	mrr_std	random_top1	random_top2	random_top3	random_mrr	group_cases	same_group_mean	same_group_std
+A	poincare	53	0.194968553459	0.008894424921	0.415094339623	0.040759375462	0.515723270440	0.062260974444	0.421046720575	0.011242421970	0.240041928721	0.480083857442	0.559748427673	0.459672723038	33	0.787878787879	0.000000000000
+A	euclidean	53	0.188679245283	0.000000000000	0.415094339623	0.015405595867	0.484276729560	0.062260974444	0.412957971449	0.013242233301	0.240041928721	0.480083857442	0.559748427673	0.459672723038	33	0.787878787879	0.000000000000
+B	poincare	53	0.245283018868	0.080049824285	0.528301886792	0.136927931177	0.559748427673	0.124521948888	0.478039832285	0.084043564797	0.240041928721	0.480083857442	0.559748427673	0.459672723038	33	0.787878787879	0.000000000000
+B	euclidean	53	0.194968553459	0.062260974444	0.496855345912	0.069467679353	0.610062893082	0.049522062101	0.463437156833	0.027732703441	0.240041928721	0.480083857442	0.559748427673	0.459672723038	33	0.787878787879	0.000000000000
+
+PER-CROP MEAN +/- POPULATION STD OVER 3 SEEDS
+tree	method	crop	cases	top1_mean	top1_std	top2_mean	top2_std	top3_mean	top3_std	mrr_mean	mrr_std	random_top3
+A	poincare	Potato	1	0.666666666667	0.471404520791	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.833333333333	0.235702260396	1.000000000000
+A	poincare	Rice	17	0.529411764706	0.048029210643	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.764705882353	0.024014605321	1.000000000000
+A	poincare	Tomato	35	0.019047619048	0.013468700594	0.114285714286	0.061721339985	0.266666666667	0.094280904158	0.242346938776	0.012954059293	0.333333333333
+A	euclidean	Potato	1	0.666666666667	0.471404520791	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.833333333333	0.235702260396	1.000000000000
+A	euclidean	Rice	17	0.529411764706	0.048029210643	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.764705882353	0.024014605321	1.000000000000
+A	euclidean	Tomato	35	0.009523809524	0.013468700594	0.114285714286	0.023328473741	0.219047619048	0.094280904158	0.230098261527	0.015023345536	0.333333333333
+B	poincare	Potato	1	0.333333333333	0.471404520791	0.666666666667	0.471404520791	1.000000000000	0.000000000000	0.611111111111	0.283278861866	1.000000000000
+B	poincare	Rice	17	0.490196078431	0.073365831113	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.745098039216	0.036682915557	1.000000000000
+B	poincare	Tomato	35	0.123809523810	0.155328632670	0.295238095238	0.198406349105	0.333333333333	0.188561808316	0.344523809524	0.143384876600	0.333333333333
+B	euclidean	Potato	1	0.000000000000	0.000000000000	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.500000000000	0.000000000000	1.000000000000
+B	euclidean	Rice	17	0.490196078431	0.073365831113	1.000000000000	0.000000000000	1.000000000000	0.000000000000	0.745098039216	0.036682915557	1.000000000000
+B	euclidean	Tomato	35	0.057142857143	0.061721339985	0.238095238095	0.105193914449	0.409523809524	0.074990551181	0.325585789872	0.035621747603	0.333333333333
+
+SOFT CONFUSION MATRIX FROM ALL INNER-VAL IMAGES
+images_total=2649
+images_used_valid_true_disease=2277
+observed_true_labels={"Potato Early Blight": 107, "Potato Late Blight": 106, "Rice Bacterial Leaf Blight": 101, "Rice Brown Spot": 104, "Rice Leaf Blast": 99, "Tomato Early Blight": 120, "Tomato Late Blight": 201, "Tomato Leaf Mold": 119, "Tomato Mosaic Virus": 100, "Tomato Septoria": 265, "Tomato Spider Mites": 176, "Tomato Target Spot": 147, "Tomato Verticillium Wilt": 70, "Tomato Yellow Leaf Curl Virus": 562}
+unavailable_tree_disease_labels=["Potato Black Scurf", "Potato Nematode", "Tomato Leaf Miner"]
+excluded_true_images=372
+excluded_true_labels={"Potato Healthy": 37, "Rice Healthy": 118, "Tomato Healthy": 217}
+excluded_target_labels=["Potato Healthy", "Rice Healthy", "Tomato Healthy"]
+C(i,j) is the mean calibrated probability assigned to target disease j when the true disease is i; only same-crop ordered i != j pairs are included.
+crop	source_i	target_j	C(i,j)
+potato	Potato Early Blight	Potato Late Blight	0.006890714442
+potato	Potato Late Blight	Potato Early Blight	0.001102522077
+rice	Rice Bacterial Leaf Blight	Rice Brown Spot	0.024232110911
+rice	Rice Bacterial Leaf Blight	Rice Leaf Blast	0.045479717279
+rice	Rice Brown Spot	Rice Bacterial Leaf Blight	0.008089890897
+rice	Rice Brown Spot	Rice Leaf Blast	0.043102558699
+rice	Rice Leaf Blast	Rice Bacterial Leaf Blight	0.033721058553
+rice	Rice Leaf Blast	Rice Brown Spot	0.042746021822
+tomato	Tomato Early Blight	Tomato Late Blight	0.022327313576
+tomato	Tomato Early Blight	Tomato Leaf Mold	0.003606129214
+tomato	Tomato Early Blight	Tomato Mosaic Virus	0.000757045221
+tomato	Tomato Early Blight	Tomato Septoria	0.023470295150
+tomato	Tomato Early Blight	Tomato Spider Mites	0.002578640193
+tomato	Tomato Early Blight	Tomato Target Spot	0.040283928900
+tomato	Tomato Early Blight	Tomato Verticillium Wilt	0.000489605570
+tomato	Tomato Early Blight	Tomato Yellow Leaf Curl Virus	0.000360642847
+tomato	Tomato Late Blight	Tomato Early Blight	0.013325383723
+tomato	Tomato Late Blight	Tomato Leaf Mold	0.000659663794
+tomato	Tomato Late Blight	Tomato Mosaic Virus	0.000275180091
+tomato	Tomato Late Blight	Tomato Septoria	0.001092772505
+tomato	Tomato Late Blight	Tomato Spider Mites	0.000252029783
+tomato	Tomato Late Blight	Tomato Target Spot	0.000863177837
+tomato	Tomato Late Blight	Tomato Verticillium Wilt	0.000318923146
+tomato	Tomato Late Blight	Tomato Yellow Leaf Curl Virus	0.000116356976
+tomato	Tomato Leaf Mold	Tomato Early Blight	0.002609058778
+tomato	Tomato Leaf Mold	Tomato Late Blight	0.005381550361
+tomato	Tomato Leaf Mold	Tomato Mosaic Virus	0.002268057281
+tomato	Tomato Leaf Mold	Tomato Septoria	0.003902828885
+tomato	Tomato Leaf Mold	Tomato Spider Mites	0.012153039044
+tomato	Tomato Leaf Mold	Tomato Target Spot	0.005017400670
+tomato	Tomato Leaf Mold	Tomato Verticillium Wilt	0.000228796046
+tomato	Tomato Leaf Mold	Tomato Yellow Leaf Curl Virus	0.000405840312
+tomato	Tomato Mosaic Virus	Tomato Early Blight	0.000842586529
+tomato	Tomato Mosaic Virus	Tomato Late Blight	0.000464896907
+tomato	Tomato Mosaic Virus	Tomato Leaf Mold	0.000909333714
+tomato	Tomato Mosaic Virus	Tomato Septoria	0.004198003372
+tomato	Tomato Mosaic Virus	Tomato Spider Mites	0.008044112929
+tomato	Tomato Mosaic Virus	Tomato Target Spot	0.001111650603
+tomato	Tomato Mosaic Virus	Tomato Verticillium Wilt	0.000359332206
+tomato	Tomato Mosaic Virus	Tomato Yellow Leaf Curl Virus	0.000104294813
+tomato	Tomato Septoria	Tomato Early Blight	0.006891153297
+tomato	Tomato Septoria	Tomato Late Blight	0.000634162869
+tomato	Tomato Septoria	Tomato Leaf Mold	0.000327141427
+tomato	Tomato Septoria	Tomato Mosaic Virus	0.000209202495
+tomato	Tomato Septoria	Tomato Spider Mites	0.000257468241
+tomato	Tomato Septoria	Tomato Target Spot	0.001318649195
+tomato	Tomato Septoria	Tomato Verticillium Wilt	0.049643942940
+tomato	Tomato Septoria	Tomato Yellow Leaf Curl Virus	0.000082413540
+tomato	Tomato Spider Mites	Tomato Early Blight	0.000058035661
+tomato	Tomato Spider Mites	Tomato Late Blight	0.000162068874
+tomato	Tomato Spider Mites	Tomato Leaf Mold	0.000753529881
+tomato	Tomato Spider Mites	Tomato Mosaic Virus	0.000334419812
+tomato	Tomato Spider Mites	Tomato Septoria	0.001413528880
+tomato	Tomato Spider Mites	Tomato Target Spot	0.035925923608
+tomato	Tomato Spider Mites	Tomato Verticillium Wilt	0.000137775253
+tomato	Tomato Spider Mites	Tomato Yellow Leaf Curl Virus	0.000151902563
+tomato	Tomato Target Spot	Tomato Early Blight	0.000426388779
+tomato	Tomato Target Spot	Tomato Late Blight	0.000383504003
+tomato	Tomato Target Spot	Tomato Leaf Mold	0.000059053941
+tomato	Tomato Target Spot	Tomato Mosaic Virus	0.000056821562
+tomato	Tomato Target Spot	Tomato Septoria	0.005753410817
+tomato	Tomato Target Spot	Tomato Spider Mites	0.000659583748
+tomato	Tomato Target Spot	Tomato Verticillium Wilt	0.000081724813
+tomato	Tomato Target Spot	Tomato Yellow Leaf Curl Virus	0.000046904129
+tomato	Tomato Verticillium Wilt	Tomato Early Blight	0.000307433703
+tomato	Tomato Verticillium Wilt	Tomato Late Blight	0.005862374703
+tomato	Tomato Verticillium Wilt	Tomato Leaf Mold	0.000233798286
+tomato	Tomato Verticillium Wilt	Tomato Mosaic Virus	0.000147590312
+tomato	Tomato Verticillium Wilt	Tomato Septoria	0.044404934155
+tomato	Tomato Verticillium Wilt	Tomato Spider Mites	0.000273197257
+tomato	Tomato Verticillium Wilt	Tomato Target Spot	0.000611431683
+tomato	Tomato Verticillium Wilt	Tomato Yellow Leaf Curl Virus	0.000207506059
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Early Blight	0.000155183567
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Late Blight	0.000797640463
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Leaf Mold	0.000321872952
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Mosaic Virus	0.000183408770
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Septoria	0.004172191832
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Spider Mites	0.001721862018
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Target Spot	0.001018644770
+tomato	Tomato Yellow Leaf Curl Virus	Tomato Verticillium Wilt	0.000324564248
+
+SOFT-CONFUSION EMBEDDING CORRELATION: MEAN +/- POPULATION STD OVER 3 SEEDS
+Spearman is over directed ordered same-crop disease pairs; permutations=1000; fixed_seed=20261020; expected geometry sign is negative.
+tree	method	pair_count	spearman_mean	spearman_std	p_mean	p_std	group_spearman_mean	group_spearman_std	group_pair_count	crop_only_reference
+A	poincare	80	0.085720987116	0.040622084727	0.759573759574	0.123149808387	0.361724413890	0.000000000000	10	0.000000000000
+A	euclidean	80	0.048878469495	0.088317557317	0.612720612721	0.241645839483	0.361724413890	0.000000000000	10	0.000000000000
+B	poincare	80	0.029730364240	0.032469845194	0.609723609724	0.120724447386	0.361724413890	0.000000000000	10	0.000000000000
+B	euclidean	80	-0.026525987443	0.118412952600	0.412254412254	0.329470805456	0.361724413890	0.000000000000	10	0.000000000000
+
+SOFT-CONFUSION EMBEDDING CORRELATION BY CROP: MEAN +/- POPULATION STD OVER 3 SEEDS
+tree	method	crop	pair_count	spearman_mean	spearman_std	p_mean	p_std	group_spearman_mean	group_spearman_std	crop_only_reference
+A	poincare	potato	2	0.000000000000	0.000000000000	1.000000000000	0.000000000000	0.000000000000	0.000000000000	0.000000000000
+A	poincare	rice	6	-0.239045721867	0.676123403783	0.381951381951	0.418672672449	0.000000000000	0.000000000000	0.000000000000
+A	poincare	tomato	72	-0.140907293584	0.070611430991	0.156177156177	0.125787762827	0.442526880420	0.000000000000	0.000000000000
+A	euclidean	potato	2	0.000000000000	0.000000000000	1.000000000000	0.000000000000	0.000000000000	0.000000000000	0.000000000000
+A	euclidean	rice	6	0.000000000000	0.585540043769	0.539793539794	0.364585030974	0.000000000000	0.000000000000	0.000000000000
+A	euclidean	tomato	72	0.040078486031	0.030250874128	0.613719613720	0.102533825338	0.442526880420	0.000000000000	0.000000000000
+B	poincare	potato	2	0.000000000000	0.000000000000	1.000000000000	0.000000000000	0.000000000000	0.000000000000	0.000000000000
+B	poincare	rice	6	0.239045721867	0.338061701891	0.701631701632	0.192618745604	0.000000000000	0.000000000000	0.000000000000
+B	poincare	tomato	72	-0.239570276049	0.039023721230	0.029970029970	0.018220931096	0.442526880420	0.000000000000	0.000000000000
+B	euclidean	potato	2	0.000000000000	0.000000000000	1.000000000000	0.000000000000	0.000000000000	0.000000000000	0.000000000000
+B	euclidean	rice	6	0.239045721867	0.338061701891	0.701631701632	0.192618745604	0.000000000000	0.000000000000	0.000000000000
+B	euclidean	tomato	72	-0.166875750825	0.066232269713	0.116883116883	0.095067950077	0.442526880420	0.000000000000	0.000000000000
+
+SOFT-CONFUSION BASELINES
+Crop-only assigns one equal distance to every same-crop pair, so its Spearman correlation is undefined; it is reported as the fixed 0.0 reference.
+The CONFUSABLE_GROUPS baseline uses an indicator of whether target j is in any fixed group containing source i; its Spearman correlation is reported above.
+
+CONFUSABLE_GROUPS MEMBERSHIP REFERENCE
+Membership is evaluated for the cases whose predicted label belongs to at least one fixed group; same_group_rate means the true label is in the union of groups containing the prediction.
+tree	group_cases	same_group_rate
+A	33	0.787878787879
+B	33	0.787878787879
+
+SEED-LEVEL TREE B TOP-3 COMPARISON
+seed	poincare_top3	euclidean_top3	random_expected_top3
+0	0.735849056604	0.679245283019	0.559748427673
+1	0.471698113208	0.566037735849	0.559748427673
+2	0.471698113208	0.584905660377	0.559748427673
+
+LEGACY WRONG-CASE VERDICT
+Too few wrong same-crop cases to conclude anything: 53 eligible cases (<100).
+Tree B Poincare beats random in all seeds=False; mean_diff=0.000000000000; std_sum=0.124521948888.
+Tree B Poincare beats Euclidean in all seeds=False; mean_diff=-0.050314465409; std_sum=0.174044010989.
+Tree B versus Tree A for poincare: mean top-3 difference=0.044025157233; B higher.
+Tree B versus Tree A for euclidean: mean top-3 difference=0.125786163522; B higher.
+legacy wrong-case rule: no confusability benefit
+
+SOFT-CONFUSION VERDICT (FIXED RULE)
+The soft-confusion test uses 80 directed ordered same-crop disease pairs; this is a small pair count.
+Pooled Spearman is expected to be negative because smaller embedding distance should mean greater soft confusion.
+seed	poincare_spearman	euclidean_spearman	poincare_permutation_p
+0	-0.015896835138	-0.069214538831	0.440559440559
+1	0.057022275893	-0.145416182192	0.714285714286
+2	0.048065651966	0.135052758695	0.674325674326
+Tree B Poincare is more negative than Euclidean in all seeds=False; mean_negative_difference=-0.056256351683; std_sum=0.150882797794.
+Tree B Poincare permutation p<0.05 in all seeds=False; p_values=[0.440559440559, 0.714285714286, 0.674325674326].
+Tree B versus Tree A for poincare: pooled Spearman difference (A-B)=0.055990622875; B more negative.
+Tree B versus Tree A for euclidean: pooled Spearman difference (A-B)=0.075404456938; B more negative.
+no confusability benefit

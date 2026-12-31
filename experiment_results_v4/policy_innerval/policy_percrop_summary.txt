@@ -1,0 +1,62 @@
+Per-crop policy evaluation from saved inner_val predictions
+Run configuration
+timestamp_local: 2026-10-14T15:26:47+05:30
+input: F:\Capstone Project\Rag_folder\experiment_results_v4\policy_innerval\inner_val_predictions.csv
+prediction_rows: 2649
+model_rerun: no
+external_calls: 0
+validation_split_touched: no
+healthy handling: direct Healthy is status healthy_with_caveat, still counted as direct
+group semantics: grouped top-1 overrides threshold and goes to needs confirmation
+
+Policy comparison tables
+configuration: per_crop_Tomato_0.9
+scope | direct coverage | direct accuracy | wrong direct | confirmation | can-fix / cannot-fix | uncertain | diseased->Healthy direct | Healthy caveat direct
+Overall | 67.46% | 99.72% | 5 | 29.37% (778) | 98.97% / 1.03% | 3.17% (84) | 3 | 371
+Potato | 98.00% | 100.00% | 0 | 0.00% (0) | NA / NA | 2.00% (5) | 0 | 37
+Tomato | 58.93% | 99.74% | 3 | 39.35% (778) | 98.97% / 1.03% | 1.72% (34) | 2 | 215
+Rice | 89.34% | 99.47% | 2 | 0.00% (0) | NA / NA | 10.66% (45) | 1 | 119
+
+configuration: per_crop_Tomato_0.8
+scope | direct coverage | direct accuracy | wrong direct | confirmation | can-fix / cannot-fix | uncertain | diseased->Healthy direct | Healthy caveat direct
+Overall | 68.10% | 99.61% | 7 | 29.37% (778) | 98.97% / 1.03% | 2.53% (67) | 3 | 373
+Potato | 98.00% | 100.00% | 0 | 0.00% (0) | NA / NA | 2.00% (5) | 0 | 37
+Tomato | 59.79% | 99.58% | 5 | 39.35% (778) | 98.97% / 1.03% | 0.86% (17) | 2 | 217
+Rice | 89.34% | 99.47% | 2 | 0.00% (0) | NA / NA | 10.66% (45) | 1 | 119
+
+configuration: per_crop_Tomato_0.7
+scope | direct coverage | direct accuracy | wrong direct | confirmation | can-fix / cannot-fix | uncertain | diseased->Healthy direct | Healthy caveat direct
+Overall | 68.37% | 99.61% | 7 | 29.37% (778) | 98.97% / 1.03% | 2.27% (60) | 3 | 374
+Potato | 98.00% | 100.00% | 0 | 0.00% (0) | NA / NA | 2.00% (5) | 0 | 37
+Tomato | 60.14% | 99.58% | 5 | 39.35% (778) | 98.97% / 1.03% | 0.51% (10) | 2 | 218
+Rice | 89.34% | 99.47% | 2 | 0.00% (0) | NA / NA | 10.66% (45) | 1 | 119
+
+configuration: P0_0.7
+scope | direct coverage | direct accuracy | wrong direct | confirmation | can-fix / cannot-fix | uncertain | diseased->Healthy direct | Healthy caveat direct
+Overall | 97.66% | 98.45% | 40 | 0.00% (0) | NA / NA | 2.34% (62) | 4 | 375
+Potato | 98.00% | 100.00% | 0 | 0.00% (0) | NA / NA | 2.00% (5) | 0 | 37
+Tomato | 98.08% | 98.56% | 28 | 0.00% (0) | NA / NA | 1.92% (38) | 2 | 218
+Rice | 95.50% | 97.02% | 12 | 0.00% (0) | NA / NA | 4.50% (19) | 2 | 120
+
+configuration: P1_0.7
+scope | direct coverage | direct accuracy | wrong direct | confirmation | can-fix / cannot-fix | uncertain | diseased->Healthy direct | Healthy caveat direct
+Overall | 58.66% | 99.55% | 7 | 40.81% (1081) | 99.17% / 0.83% | 0.53% (14) | 4 | 375
+Potato | 98.00% | 100.00% | 0 | 0.40% (1) | 0.00% / 100.00% | 1.60% (4) | 0 | 37
+Tomato | 60.14% | 99.58% | 5 | 39.35% (778) | 98.97% / 1.03% | 0.51% (10) | 2 | 218
+Rice | 28.44% | 98.33% | 2 | 71.56% (302) | 100.00% / 0.00% | 0.00% (0) | 2 | 120
+
+Primary residual wrong direct answers
+configuration: per_crop_Tomato_0.9
+file | true | pred | conf | status
+F:\Capstone Project\New_Data_split_v3\inner_val\Rice Brown Spot\Rice_Brown Spot__aug_0_96.jpg | Rice Brown Spot | Rice Healthy | 0.9980193131 | healthy_with_caveat
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Spider Mites\Tomato___Spider_mites Two-spotted_spider_mite__9d742c04-bb79-470d-b924-2dce2506d055___Com.G_SpM_FL 1546.JPG | Tomato Spider Mites | Tomato Healthy | 0.9937048904 | healthy_with_caveat
+F:\Capstone Project\New_Data_split_v3\inner_val\Rice Bacterial Leaf Blight\Rice_Bacterial Leaf Blight__IMG_20231018_144000.jpg | Rice Bacterial Leaf Blight | Rice Leaf Blast | 0.9795610775 | direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Early Blight\Tomato___Early_blight__Tomato___Early_blight_original_90c69e4c-c526-4f72-b0b0-4127fc6acb0a___RS_Erly.B 7782.JPG_9120fc21-ed0e-4957-8990-a6546670c7bb.JPG | Tomato Early Blight | Tomato Late Blight | 0.9387645435 | direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Target Spot\Tomato___Target_Spot__d7a7fc0c-131e-41ef-ac68-8c005f9123d0___Com.G_TgS_FL 8183.JPG | Tomato Target Spot | Tomato Healthy | 0.9291556629 | healthy_with_caveat
+
+Honest notes
+- The groups and per-crop thresholds were chosen after looking at inner_val; these numbers are in-sample and optimistic.
+- This script did not rerun the model and did not read or modify the validation split.
+- P0_0.7 and P1_0.7 use the earlier all-crop comparison definitions; the custom policy uses G1-G3 only for Tomato and no groups for Rice or Potato.
+- The primary residual list uses per_crop_Tomato_0.9 only as an analysis reference; no final policy was selected or applied.
+- Primary residual wrong direct count: 5.

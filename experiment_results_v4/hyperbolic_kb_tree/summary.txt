@@ -1,0 +1,66 @@
+Euclidean vs Poincare embedding of the existing KB tree
+Read-only KB input; no app files changed.
+
+TREE
+root_nodes=1
+crop_nodes=3
+disease_nodes=17
+feature_category_nodes=132
+description_line_leaf_nodes=503
+total_nodes=656
+total_edges=655
+Feature-category nodes include the KB row with an empty Description; leaf nodes include only non-empty lines.
+
+METHOD
+Poincare: imported PoincareEmbedder from hyperbolic_embeddings.py.
+Euclidean: new-script analogue using squared Euclidean distance, the same sampled softmax SGD loop, negative sampling, burn-in, decay, clipping, epochs, and seeds.
+Poincare and Euclidean use the same initial uniform range and RNG sequence per seed.
+dimensions=(5, 10); lr_grid=(0.01, 0.05, 0.1); epochs=300; negatives=10; seeds=(0, 1, 2, 3, 4)
+Best learning rate is selected by mean edge-reconstruction MAP over the five seeds; selection is on these same tree edges.
+
+METRIC DEFINITIONS
+Edge reconstruction MAP is mean reciprocal rank of the true parent among all nodes ranked from the child; the child itself is excluded.
+Mean rank uses the same ranking and excludes the child.
+Ancestor MAP uses the requested relevant ancestors: disease, crop, and root; the feature-category parent is treated as a non-relevant distractor.
+Collapse fraction is the fraction of unordered node pairs with method distance < 1e-3; Euclidean uses squared Euclidean distance, matching its loss.
+
+BEST SETTINGS: MEAN +/- POPULATION STD OVER 5 SEEDS
+method	dimension	best_lr	edge_MAP_mean	edge_MAP_std	mean_rank_mean	mean_rank_std	ancestor_MAP_mean	ancestor_MAP_std	collapse_mean	collapse_std
+poincare	5	0.01	0.003442404413	0.001355208152	574.838473282443	8.510603313890	0.019983618375	0.005486485006	0.000000000000	0.000000000000
+poincare	10	0.01	0.003523172190	0.001450725277	568.206717557252	3.134506430602	0.019471561000	0.005929938555	0.000000000000	0.000000000000
+euclidean	5	0.05	0.002807046851	0.000409174387	628.421374045801	3.485840496848	0.004957598756	0.000127813928	0.112578663191	0.005459027950
+euclidean	10	0.05	0.002650927181	0.000814634766	628.673282442748	1.974211218517	0.004991398177	0.000283689307	0.118466765965	0.005982363813
+
+LR GRID SELECTION SCORES
+method	dimension	lr	edge_MAP_mean
+poincare	5	0.01	0.003442404413 selected
+poincare	5	0.05	0.003144866519
+poincare	5	0.10	0.002986549865
+poincare	10	0.01	0.003523172190 selected
+poincare	10	0.05	0.002431091991
+poincare	10	0.10	0.002770622838
+euclidean	5	0.01	0.001555569825
+euclidean	5	0.05	0.002807046851 selected
+euclidean	5	0.10	0.002657234546
+euclidean	10	0.01	0.001547761883
+euclidean	10	0.05	0.002650927181 selected
+euclidean	10	0.10	0.002311252359
+
+SAME-DIMENSION SEED COMPARISON
+dimension	seed	poincare_edge_MAP	euclidean_edge_MAP	difference_P_minus_E
+5	0	0.001896974810	0.002633764652	-0.000736789842
+5	1	0.004922613632	0.002699814508	0.002222799125
+5	2	0.003421831433	0.003519328258	-0.000097496825
+5	3	0.005001788846	0.002278884070	0.002722904775
+5	4	0.001968813346	0.002903442767	-0.000934629421
+10	0	0.004941897426	0.002322649960	0.002619247466
+10	1	0.005372474195	0.001867455652	0.003505018543
+10	2	0.001931464412	0.004228300190	-0.002296835778
+10	3	0.001926143949	0.002422955197	-0.000496811248
+10	4	0.003443880970	0.002413274904	0.001030606066
+
+VERDICT CHECKS
+dimension=5; P_all_seeds_higher=False; P_mean_difference_gt_sum_std=False; E_all_seeds_higher=False; E_mean_difference_gt_sum_std=False
+dimension=10; P_all_seeds_higher=False; P_mean_difference_gt_sum_std=False; E_all_seeds_higher=False; E_mean_difference_gt_sum_std=False
+Poincare collapse failure: NO (no best-setting seed exceeded 0.5)
+VERDICT: no hyperbolic benefit

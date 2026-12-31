@@ -1,0 +1,470 @@
+Second dose-audit report
+
+CSV diff against Full_KB_Dataset_pre_dose_audit2_backup.csv: 34 changed cells; exact allowlist match = yes.
+Changed cells: 22 Dosage_Verified values in rows 97, 98, 99, 101, 102, 103, 105, 106, 107, 109, 110, 111, 113, 114, 115, 117, 118, 129, 130, 131, 133, 134; Description and Source in rows 4, 9, 89, 90, 91, 93.
+Dosage_Verified rows starting Available: 0.
+Current CSV SHA-256: e7924ae4f17e7ea415a2d3f3c038ae568848fe348d450d73f74a9144372e5995
+Backup SHA-256: 886df55b646af08d51d3ce8efd5505d3e35890851c09bb6ef8051be70d9fd973
+
+Specified string scan (target diseases):
+- Streptocycline: no target-disease rows
+- Streptocyclin: no target-disease rows
+- Streptomycin: no target-disease rows
+- Agrimycin: no target-disease rows
+- Regalia: no target-disease rows
+- Bexfond: no target-disease rows
+- Stargus: no target-disease rows
+- Propiconazole: no target-disease rows
+- registered for paddy brown leaf spot: no target-disease rows
+Specified-string hits in other diseases: none.
+
+Unmatched number-plus-unit tokens after sanitize: 71 total; dose-like 1; non-dose 70.
+Classification: dose-like means an amount of a product per area, water, or seed; non-dose includes formulation strength, temperature, duration, count, and plant spacing.
+
+DOSE-LIKE (1):
+- row 77 | Tomato / Target Spot / preventive | token: 3 inches | full sanitized line: Apply up to 3 inches of mulch to prevent soil contact.
+
+NON-DOSE (70):
+- row 3 | Rice / Bacterial Leaf Blight / favourable | token: 70 percent | full sanitized line: High humidity above 70 percent; warm temperature between 25-34 degrees Celsius; frequent rainfall and wind; excess nitrogen fertilizer use
+- row 3 | Rice / Bacterial Leaf Blight / favourable | token: 25-34 degrees Celsius | full sanitized line: High humidity above 70 percent; warm temperature between 25-34 degrees Celsius; frequent rainfall and wind; excess nitrogen fertilizer use
+- row 8 | Rice / Brown Spot / favourable | token: 89-100 percent | full sanitized line: High relative humidity between 89-100 percent; temperature between 16-36 degrees Celsius; nutrient-deficient or low-silicon soils
+- row 8 | Rice / Brown Spot / favourable | token: 16-36 degrees Celsius | full sanitized line: High relative humidity between 89-100 percent; temperature between 16-36 degrees Celsius; nutrient-deficient or low-silicon soils
+- row 10 | Rice / Brown Spot / physical_biological | token: 53-54 degrees Celsius | full sanitized line: Hot water seed treatment at 53-54 degrees Celsius for 10-12 minutes before planting; ensure balanced field fertilization
+- row 10 | Rice / Brown Spot / physical_biological | token: 10-12 minutes | full sanitized line: Hot water seed treatment at 53-54 degrees Celsius for 10-12 minutes before planting; ensure balanced field fertilization
+- row 23 | Potato / Late Blight / favourable | token: 8-15 degrees Celsius | full sanitized line: Cool, wet weather with temperatures between 8-15 degrees Celsius; high humidity; alkaline soils
+- row 38 | Tomato / Early Blight / favourable | token: 29°C | full sanitized line: suitable temperature is 24~29°C, relative humidity is 31~96%, which is warm and humid weather.
+- row 38 | Tomato / Early Blight / favourable | token: 96% | full sanitized line: suitable temperature is 24~29°C, relative humidity is 31~96%, which is warm and humid weather.
+- row 38 | Tomato / Early Blight / favourable | token: 75°F | full sanitized line: High humidity and temperatures above 75°F(23°C) favor disease development.
+- row 38 | Tomato / Early Blight / favourable | token: 23°C | full sanitized line: High humidity and temperatures above 75°F(23°C) favor disease development.
+- row 43 | Tomato / Late Blight / favourable | token: 15°C | full sanitized line: optimum temperature is 12~15°C and Above 15°C, sporangia directly invade the host while spreads fastest at 20~23°C
+- row 43 | Tomato / Late Blight / favourable | token: 15°C | full sanitized line: optimum temperature is 12~15°C and Above 15°C, sporangia directly invade the host while spreads fastest at 20~23°C
+- row 43 | Tomato / Late Blight / favourable | token: 23°C | full sanitized line: optimum temperature is 12~15°C and Above 15°C, sporangia directly invade the host while spreads fastest at 20~23°C
+- row 43 | Tomato / Late Blight / favourable | token: 90% | full sanitized line: high relative humidity(90%) and temperature in range of 18-26°C, warm and dry summers
+- row 43 | Tomato / Late Blight / favourable | token: 18-26°C | full sanitized line: high relative humidity(90%) and temperature in range of 18-26°C, warm and dry summers
+- row 43 | Tomato / Late Blight / favourable | token: 90% | full sanitized line: Sporangia formed when RH is < 90%
+- row 46 | Tomato / Late Blight / preventive | token: 2-3 years | full sanitized line: Crop rotation of 2-3 years with non-host plants
+- row 48 | Tomato / Leaf Miner / favourable | token: 30°C | full sanitized line: Temperature: Thrives at 15–30°C (peak activity in Feb–April).
+- row 51 | Tomato / Leaf Miner / preventive | token: 2 years | full sanitized line: Rotate tomato with non-solanaceous crops such as maize, sorghum, millet or cassava after every 2 years.
+- row 52 | Tomato / Leaf Mold / symptoms | token: 1/4 inch | full sanitized line: Pale greenish-yellow spots, usually less than 1/4 inch, with no definite margins, form on the upper sides of leaves.
+- row 53 | Tomato / Leaf Mold / favourable | token: 85% | full sanitized line: humidity greater than 85%
+- row 59 | Tomato / Mosaic Virus / pesticides | token: 10 minutes | full sanitized line: Immerse tomato seeds into Sodium hypochlorite (=bleach=NaOCL) for 10 minutes
+- row 61 | Tomato / Mosaic Virus / preventive | token: 5 minutes | full sanitized line: Before and after transplanting work, place tools in boiling water for 5 minutes and then wash with a strong soap or bleach.
+- row 62 | Tomato / Septoria / symptoms | token: 1/16 to 1/4 inch | full sanitized line: Spots are circular, 1/16 to 1/4 inch in diameter.
+- row 63 | Tomato / Septoria / favourable | token: 27°C | full sanitized line: Development starts between 15 and 27°C while Optimal temperature is 25°C
+- row 63 | Tomato / Septoria / favourable | token: 25°C | full sanitized line: Development starts between 15 and 27°C while Optimal temperature is 25°C
+- row 63 | Tomato / Septoria / favourable | token: 80°F | full sanitized line: Temperatures of 60–80°F (15–27°C).
+- row 63 | Tomato / Septoria / favourable | token: 27°C | full sanitized line: Temperatures of 60–80°F (15–27°C).
+- row 65 | Tomato / Septoria / physical_biological | token: 1-2 years | full sanitized line: Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.
+- row 67 | Tomato / Spider Mites / symptoms | token: 0.6 mm | full sanitized line: Mites are tiny (0.6 mm), wingless, and require a hand lens to be seen.
+- row 72 | Tomato / Spider Mites / preventive | token: 100 cm | full sanitized line: Maintain spacing (100 cm x 60 cm) between tomato plants
+- row 72 | Tomato / Spider Mites / preventive | token: 60 cm | full sanitized line: Maintain spacing (100 cm x 60 cm) between tomato plants
+- row 73 | Tomato / Target Spot / symptoms | token: 3 days | full sanitized line: Rapid disease progression leading to plant collapse within 2–3 days after symptom appearance (in pathogenicity trial)
+- row 73 | Tomato / Target Spot / symptoms | token: 75% | full sanitized line: Severe defoliation (up to 75% reported in trials).
+- row 74 | Tomato / Target Spot / favourable | token: 80% | full sanitized line: High humidity (above 80%) – maintained in greenhouse conditions during testing
+- row 74 | Tomato / Target Spot / favourable | token: 25°C | full sanitized line: Warm temperatures – pathogen isolation was done at 25°C, which supports fungal growth
+- row 77 | Tomato / Target Spot / preventive | token: 3 years | full sanitized line: Avoid planting tomatoes, peppers, eggplants, or potatoes in the same spot for at least 3 years.
+- row 78 | Tomato / Yellow Leaf Curl Virus / symptoms | token: 100% | full sanitized line: Fruit production drastically reduced, with potential 100% yield loss in early-infected plants
+- row 84 | Tomato / Verticillium Wilt / favourable | token: 68-75 degrees Fahrenheit | full sanitized line: Cool to moderate soil and air temperatures, most active around 68-75 degrees Fahrenheit (about 20-24 degrees Celsius); neutral to alkaline soils (pH 7-9); physical damage to roots increases infection risk.
+- row 84 | Tomato / Verticillium Wilt / favourable | token: 20-24 degrees Celsius | full sanitized line: Cool to moderate soil and air temperatures, most active around 68-75 degrees Fahrenheit (about 20-24 degrees Celsius); neutral to alkaline soils (pH 7-9); physical damage to roots increases infection risk.
+- row 87 | Tomato / Verticillium Wilt / preventive | token: 4-6 years | full sanitized line: Use Verticillium-resistant tomato varieties where available (marked with a 'V' after the variety name). Rotate out of tomatoes and other susceptible Solanaceae (potato, pepper, eggplant) for at least 4-6 years where practical. Avoid injuring roots during planting and cultivation. Plant on raised beds for better drainage. Keep weeds controlled, since many can act as symptomless hosts.
+- row 88 | Rice / Bacterial Leaf Blight / cause | token: 25-30 degrees Celsius | full sanitized line: Caused by the bacterium Xanthomonas oryzae pv. oryzae. It survives on weeds, rice stubble and ratoons of infected plants, and in paddy fields and irrigation canals. It spreads through irrigation water, splashing and wind-blown rain, and contaminated tools or handling during transplanting. Warm temperature (25-30 degrees Celsius), high humidity, rain, deep water, strong winds that wound leaves, and excess fertilization favour the disease. Yield loss can reach 60 percent.
+- row 88 | Rice / Bacterial Leaf Blight / cause | token: 60 percent | full sanitized line: Caused by the bacterium Xanthomonas oryzae pv. oryzae. It survives on weeds, rice stubble and ratoons of infected plants, and in paddy fields and irrigation canals. It spreads through irrigation water, splashing and wind-blown rain, and contaminated tools or handling during transplanting. Warm temperature (25-30 degrees Celsius), high humidity, rain, deep water, strong winds that wound leaves, and excess fertilization favour the disease. Yield loss can reach 60 percent.
+- row 92 | Rice / Brown Spot / cause | token: 25-30 degrees Celsius | full sanitized line: Caused by the fungus Helminthosporium oryzae (synonym Drechslera oryzae; sexual stage Cochliobolus miyabeanus). It attacks rice from the seedling stage in the nursery to the milk stage in the main field. Temperature of 25-30 degrees Celsius, relative humidity above 80 percent, leaf wetness of 8-24 hours and excess nitrogen favour infection. Severe cases can cause up to 50 percent yield reduction.
+- row 92 | Rice / Brown Spot / cause | token: 80 percent | full sanitized line: Caused by the fungus Helminthosporium oryzae (synonym Drechslera oryzae; sexual stage Cochliobolus miyabeanus). It attacks rice from the seedling stage in the nursery to the milk stage in the main field. Temperature of 25-30 degrees Celsius, relative humidity above 80 percent, leaf wetness of 8-24 hours and excess nitrogen favour infection. Severe cases can cause up to 50 percent yield reduction.
+- row 92 | Rice / Brown Spot / cause | token: 8-24 hours | full sanitized line: Caused by the fungus Helminthosporium oryzae (synonym Drechslera oryzae; sexual stage Cochliobolus miyabeanus). It attacks rice from the seedling stage in the nursery to the milk stage in the main field. Temperature of 25-30 degrees Celsius, relative humidity above 80 percent, leaf wetness of 8-24 hours and excess nitrogen favour infection. Severe cases can cause up to 50 percent yield reduction.
+- row 92 | Rice / Brown Spot / cause | token: 50 percent | full sanitized line: Caused by the fungus Helminthosporium oryzae (synonym Drechslera oryzae; sexual stage Cochliobolus miyabeanus). It attacks rice from the seedling stage in the nursery to the milk stage in the main field. Temperature of 25-30 degrees Celsius, relative humidity above 80 percent, leaf wetness of 8-24 hours and excess nitrogen favour infection. Severe cases can cause up to 50 percent yield reduction.
+- row 94 | Rice / Brown Spot / stage_advice | token: 53-54 degrees Celsius | full sanitized line: Seed stage: Pseudomonas fluorescens at per kg of seed, or Captan or Thiram at per kg of seed, or hot water treatment at 53-54 degrees Celsius for 10-12 minutes after pre-soaking in cold water for 8 hours. Seedling stage: dip seedlings for 30 minutes in Pseudomonas fluorescens ( of product per hectare dissolved in of water). Nursery: seedlings die and the nursery looks brownish and scorched. Flowering and post-flowering: Mancozeb sprays as given in the application schedule.
+- row 94 | Rice / Brown Spot / stage_advice | token: 10-12 minutes | full sanitized line: Seed stage: Pseudomonas fluorescens at per kg of seed, or Captan or Thiram at per kg of seed, or hot water treatment at 53-54 degrees Celsius for 10-12 minutes after pre-soaking in cold water for 8 hours. Seedling stage: dip seedlings for 30 minutes in Pseudomonas fluorescens ( of product per hectare dissolved in of water). Nursery: seedlings die and the nursery looks brownish and scorched. Flowering and post-flowering: Mancozeb sprays as given in the application schedule.
+- row 94 | Rice / Brown Spot / stage_advice | token: 8 hours | full sanitized line: Seed stage: Pseudomonas fluorescens at per kg of seed, or Captan or Thiram at per kg of seed, or hot water treatment at 53-54 degrees Celsius for 10-12 minutes after pre-soaking in cold water for 8 hours. Seedling stage: dip seedlings for 30 minutes in Pseudomonas fluorescens ( of product per hectare dissolved in of water). Nursery: seedlings die and the nursery looks brownish and scorched. Flowering and post-flowering: Mancozeb sprays as given in the application schedule.
+- row 94 | Rice / Brown Spot / stage_advice | token: 30 minutes | full sanitized line: Seed stage: Pseudomonas fluorescens at per kg of seed, or Captan or Thiram at per kg of seed, or hot water treatment at 53-54 degrees Celsius for 10-12 minutes after pre-soaking in cold water for 8 hours. Seedling stage: dip seedlings for 30 minutes in Pseudomonas fluorescens ( of product per hectare dissolved in of water). Nursery: seedlings die and the nursery looks brownish and scorched. Flowering and post-flowering: Mancozeb sprays as given in the application schedule.
+- row 96 | Rice / Leaf Blast / cause | token: 90 percent | full sanitized line: Caused by the fungus Pyricularia oryzae. It attacks leaves, culm, nodes, neck and panicle. Spores are present in the air throughout the year. High relative humidity (90 percent and above) with wet leaves, temperature of 25-28 degrees Celsius, cloudy skies, frequent rain or drizzle and high nitrogen (such as ammonium sulfate) favour the disease.
+- row 96 | Rice / Leaf Blast / cause | token: 25-28 degrees Celsius | full sanitized line: Caused by the fungus Pyricularia oryzae. It attacks leaves, culm, nodes, neck and panicle. Spores are present in the air throughout the year. High relative humidity (90 percent and above) with wet leaves, temperature of 25-28 degrees Celsius, cloudy skies, frequent rain or drizzle and high nitrogen (such as ammonium sulfate) favour the disease.
+- row 98 | Rice / Leaf Blast / stage_advice | token: 30 minutes | full sanitized line: Nursery with light infection: Carbendazim spray. Pre-tillering to mid-tillering with disease severity: Carbendazim spray, and delay nitrogen top dressing when infection appears. Panicle initiation to booting with leaf area damage: Carbendazim or Tricyclazole spray. Flowering and after, with leaf area damage or neck infection: Carbendazim or Tricyclazole spray. Use the registered doses given in the application schedule. Seed treatment (TNAU): per kg of seed with Captan, Carbendazim, Thiram or Tricyclazole, or Pseudomonas fluorescens per kg of seed. Nursery root dip: of P. fluorescens talc in water over 25 square metres for 30 minutes.
+- row 100 | Potato / Early Blight / cause | token: 17 months | full sanitized line: Caused by the fungus Alternaria solani. Spores (conidia) and mycelium survive in soil and plant debris for more than 17 months and give the primary infection of the next crop; most of the spread is secondary, by wind-borne conidia, rain and insects. Dry warm weather with intermittent rain, temperature of 25-30 degrees Celsius, poor plant vigour and poorly manured crops favour the disease.
+- row 100 | Potato / Early Blight / cause | token: 25-30 degrees Celsius | full sanitized line: Caused by the fungus Alternaria solani. Spores (conidia) and mycelium survive in soil and plant debris for more than 17 months and give the primary infection of the next crop; most of the spread is secondary, by wind-borne conidia, rain and insects. Dry warm weather with intermittent rain, temperature of 25-30 degrees Celsius, poor plant vigour and poorly manured crops favour the disease.
+- row 104 | Potato / Late Blight / cause | token: 90 percent | full sanitized line: Caused by the oomycete Phytophthora infestans. Infected tubers and infected soil are the source of primary infection, and diseased tubers carry the disease from one crop to the next; airborne sporangia spread it in the field. Relative humidity above 90 percent, temperature of 10-25 degrees Celsius with night temperature around 10 degrees Celsius, cloudy weather before rain and continued wet days favour the disease. Symptoms: water-soaked spots on leaves that turn purple-brown and then black, white growth on the underside of leaves, stems breaking at the nodes, and purplish-brown spots with rusty-brown rot in tubers.
+- row 104 | Potato / Late Blight / cause | token: 10-25 degrees Celsius | full sanitized line: Caused by the oomycete Phytophthora infestans. Infected tubers and infected soil are the source of primary infection, and diseased tubers carry the disease from one crop to the next; airborne sporangia spread it in the field. Relative humidity above 90 percent, temperature of 10-25 degrees Celsius with night temperature around 10 degrees Celsius, cloudy weather before rain and continued wet days favour the disease. Symptoms: water-soaked spots on leaves that turn purple-brown and then black, white growth on the underside of leaves, stems breaking at the nodes, and purplish-brown spots with rusty-brown rot in tubers.
+- row 104 | Potato / Late Blight / cause | token: 10 degrees Celsius | full sanitized line: Caused by the oomycete Phytophthora infestans. Infected tubers and infected soil are the source of primary infection, and diseased tubers carry the disease from one crop to the next; airborne sporangia spread it in the field. Relative humidity above 90 percent, temperature of 10-25 degrees Celsius with night temperature around 10 degrees Celsius, cloudy weather before rain and continued wet days favour the disease. Symptoms: water-soaked spots on leaves that turn purple-brown and then black, white growth on the underside of leaves, stems breaking at the nodes, and purplish-brown spots with rusty-brown rot in tubers.
+- row 108 | Tomato / Early Blight / cause | token: 24-29 degrees Celsius | full sanitized line: Caused by the fungus Alternaria solani. It survives in infected plant debris; the primary spread is through infected seed and the secondary spread is by conidia carried by rain and wind. Warm, humid (24-29 degrees Celsius), rainy and wet weather favours the disease. Symptoms: brown spots with a bull's-eye pattern of concentric rings and a yellow margin on leaves, and brown concentric rings on fruit near the stem attachment.
+- row 112 | Tomato / Late Blight / cause | token: 18-22 degrees Celsius | full sanitized line: Caused by the oomycete Phytophthora infestans. It survives and spreads in infected debris and spreads by wind. Cool nights, warm days and extended wet conditions from rain and fog favour it; sporulation is best at 18-22 degrees Celsius. Symptoms: water-soaked black lesions on leaves and stems that expand until the whole leaf is necrotic, white sporulation on leaves, and dark brown lesions on fruit followed by soft rot.
+- row 119 | Tomato / Leaf Mold / cause | token: 1 year | full sanitized line: Caused by the fungus Passalora fulva (older names Fulvia fulva, Cladosporium fulvum). The fungus survives up to 1 year in plant debris and for several years in soil as sclerotia; spores move by air currents and rain splash. It is most active when temperature is above 21 degrees Celsius (70 degrees Fahrenheit) and foliage is wet from high relative humidity (above 85 percent), rain or dew. Symptoms: pale green or yellow spots on upper leaf surfaces and a green velvet-like spore layer underneath; affected leaves brown, shrivel and drop.
+- row 119 | Tomato / Leaf Mold / cause | token: 21 degrees Celsius | full sanitized line: Caused by the fungus Passalora fulva (older names Fulvia fulva, Cladosporium fulvum). The fungus survives up to 1 year in plant debris and for several years in soil as sclerotia; spores move by air currents and rain splash. It is most active when temperature is above 21 degrees Celsius (70 degrees Fahrenheit) and foliage is wet from high relative humidity (above 85 percent), rain or dew. Symptoms: pale green or yellow spots on upper leaf surfaces and a green velvet-like spore layer underneath; affected leaves brown, shrivel and drop.
+- row 119 | Tomato / Leaf Mold / cause | token: 70 degrees Fahrenheit | full sanitized line: Caused by the fungus Passalora fulva (older names Fulvia fulva, Cladosporium fulvum). The fungus survives up to 1 year in plant debris and for several years in soil as sclerotia; spores move by air currents and rain splash. It is most active when temperature is above 21 degrees Celsius (70 degrees Fahrenheit) and foliage is wet from high relative humidity (above 85 percent), rain or dew. Symptoms: pale green or yellow spots on upper leaf surfaces and a green velvet-like spore layer underneath; affected leaves brown, shrivel and drop.
+- row 119 | Tomato / Leaf Mold / cause | token: 85 percent | full sanitized line: Caused by the fungus Passalora fulva (older names Fulvia fulva, Cladosporium fulvum). The fungus survives up to 1 year in plant debris and for several years in soil as sclerotia; spores move by air currents and rain splash. It is most active when temperature is above 21 degrees Celsius (70 degrees Fahrenheit) and foliage is wet from high relative humidity (above 85 percent), rain or dew. Symptoms: pale green or yellow spots on upper leaf surfaces and a green velvet-like spore layer underneath; affected leaves brown, shrivel and drop.
+- row 121 | Tomato / Target Spot / cause | token: 21-27 degrees Celsius | full sanitized line: Caused by the fungus Corynespora cassiicola. It is favoured by moderate temperatures of 21-27 degrees Celsius (70-80 degrees Fahrenheit), and sandblasted fruit is more easily infected. Symptoms: small necrotic leaf lesions with light-brown centres and dark margins, often starting deep within the canopy, and brown slightly sunken flecks on fruit that develop into large pitted areas.
+- row 121 | Tomato / Target Spot / cause | token: 70-80 degrees Fahrenheit | full sanitized line: Caused by the fungus Corynespora cassiicola. It is favoured by moderate temperatures of 21-27 degrees Celsius (70-80 degrees Fahrenheit), and sandblasted fruit is more easily infected. Symptoms: small necrotic leaf lesions with light-brown centres and dark margins, often starting deep within the canopy, and brown slightly sunken flecks on fruit that develop into large pitted areas.
+- row 123 | Tomato / Verticillium Wilt / cause | token: 8 years | full sanitized line: Caused by the soil-borne fungi Verticillium albo-atrum and Verticillium dahliae. They can survive in soil for up to 8 years as microsclerotia (hard resting structures). It is a cool-weather disease (daytime temperatures of about 20-24 degrees Celsius). Symptoms: mild to moderate wilting during the warmest part of the day with recovery at night, V-shaped yellow lesions on lower leaflets, and brown discoloration of the vascular tissue visible when the lower stem is cut lengthwise.
+- row 123 | Tomato / Verticillium Wilt / cause | token: 20-24 degrees Celsius | full sanitized line: Caused by the soil-borne fungi Verticillium albo-atrum and Verticillium dahliae. They can survive in soil for up to 8 years as microsclerotia (hard resting structures). It is a cool-weather disease (daytime temperatures of about 20-24 degrees Celsius). Symptoms: mild to moderate wilting during the warmest part of the day with recovery at night, V-shaped yellow lesions on lower leaflets, and brown discoloration of the vascular tissue visible when the lower stem is cut lengthwise.
+
+Sanitized row descriptions still containing digits: 44
+
+ROW 3 | Rice / Bacterial Leaf Blight / favourable | Dosage_Verified=Not available
+High humidity above 70 percent; warm temperature between 25-34 degrees Celsius; frequent rainfall and wind; excess nitrogen fertilizer use
+
+ROW 8 | Rice / Brown Spot / favourable | Dosage_Verified=Not available
+High relative humidity between 89-100 percent; temperature between 16-36 degrees Celsius; nutrient-deficient or low-silicon soils
+
+ROW 10 | Rice / Brown Spot / physical_biological | Dosage_Verified=Not available
+Hot water seed treatment at 53-54 degrees Celsius for 10-12 minutes before planting; ensure balanced field fertilization
+
+ROW 20 | Potato / Early Blight / physical_biological | Dosage_Verified=Not available
+Crop rotation with non-host crops for 2-3 seasons; remove and bury infected plant debris after harvest
+
+ROW 23 | Potato / Late Blight / favourable | Dosage_Verified=Not available
+Cool, wet weather with temperatures between 8-15 degrees Celsius; high humidity; alkaline soils
+
+ROW 37 | Tomato / Early Blight / symptoms | Dosage_Verified=Not available
+In the base of the affected plant, with roughly round brown spots on the leaves and stems
+As the lesions expand, the spots appear yellow halos
+lower leaves to be wholly deleaved and even lead to the death of infected plants.
+The color of the spots is usually brown to black. It’s sunken and has a distinct concentric ring.
+the stem and fruit may also be infected, showing dark and sunken spots.
+appearance of a few (5 to 10 in most cases) circular brown spots on a leaf and spots merge together and may kill the whole leaf.
+Circular, dark brown to black spots with dark concentric rings. and As the infection progresses, the spots may merge, causing the affected leaves to turn yellow and defoliate.
+
+ROW 38 | Tomato / Early Blight / favourable | Dosage_Verified=Not available
+suitable temperature is 24~29°C, relative humidity is 31~96%, which is warm and humid weather.
+ High humidity and temperatures above 75°F(23°C) favor disease development.
+Tomato plants that are deficient in nutrients can be more susceptible to early blight.
+The fungus can overwinter on plant debris and soil and can also be introduced to a field through contaminated seeds or transplants.
+
+ROW 43 | Tomato / Late Blight / favourable | Dosage_Verified=Not available
+optimum temperature is 12~15°C and Above 15°C, sporangia directly invade the host while spreads fastest at 20~23°C
+
+ pathogen is favored by cool, wet weather; clouds protect the spores from exposure to UV radiation by the sun, and wet conditions
+
+high relative humidity(90%) and temperature in range of 18-26°C, warm and dry summers
+
+Cool nights, warm days and extended wet conditions from rain and fog
+Sporangia formed when RH is < 90%
+Optimum temp for sporulation is 18 - 22oC
+
+ROW 44 | Tomato / Late Blight / pesticides | Dosage_Verified=Not available
+Ametoctradin SC, Dimethomorph SC
+Azoxystrobin SC, Difenoconazole SC
+Azoxystrobin WG, Mancozeb WG
+Soil application of Trichoderma asperellum
+Spray Cyazofamid SC
+Azoxystrobin SC
+Mancozeb SC
+Zineb WP
+Azoxystrobin + Difenoconazole SC
+Mancozeb + Carbendazim Wp
+Tebuconazole + Trifloxystrobin 75 WG( + W/W)
+Fluxapyroxad w/v
+Thiophanate Methyl + Pyraclostrobin FS
+Penflufen W/W + Trifloxystrobin W/W
+Tebuconazole SC
+Flusilazole + Carbendazim Se
+Copper Oxychloride 50wp
+Propineb WP
+Copper EDTA
+Azoxystrobin + Difenoconazole SC
+
+ROW 46 | Tomato / Late Blight / preventive | Dosage_Verified=Not available
+Tomatoes and potatoes should not be cultivated next to each other.
+Crop rotation of 2-3 years with non-host plants
+Using silicate rich fertilizers, helps against fungus
+Avoid irrigation late in the day and irrigate plants at ground level
+Disinfect field inquipments
+
+ROW 48 | Tomato / Leaf Miner / favourable | Dosage_Verified=Not available
+Warm temperature
+high humidity
+presence of host crops
+monoculture cropping
+presence of plant debris
+excessive use of pesticides can favour leaf miner infestation.
+
+Temperature: Thrives at 15–30°C (peak activity in Feb–April).
+Humidity: Prefers moderate humidity.
+Host availability: Polyphagous; attacks 24+ host plants, including vegetables, ornamentals, and field crops.
+
+ROW 49 | Tomato / Leaf Miner / pesticides | Dosage_Verified=Not available
+Diamide Insecticide
+Organophosphate Insecticide
+Neonicotinoid Insecticide
+Pyrethroid Insecticide
+Carbamate Insecticide
+Bacillus thuringiensis (Bt) is effective against early larval stages.
+Neem is a suitable chemical treatment in organic farming.
+The pest has developed resistance to many insecticides like organophosphates, permethrin, pyrethroids, abamectin, and spinosad.
+Pheromone traps combined with insecticides are used for mass trapping.
+Use 45–50 pheromone traps per hectare for effective control.
+Spray NSKE
+Spray Neem Seed Kernel Extract.
+Cyantraniliprole 10.26 OD
+Spinosyn Insecticide – Type 1
+Spinosyn Insecticide – Type 2
+Pyrethroid Insecticide
+Pyrethroid + Organophosphate Insecticide
+
+ROW 51 | Tomato / Leaf Miner / preventive | Dosage_Verified=Not available
+Maintain field sanitation by removal and destruction of the infested leaves and crop debris
+Using sticky traps help to detect leaf miner activity early and allow for timely intervention
+Release of biological control agents such as parasitic wasps and predatory insects can be used to control leaf miner populations
+Spraying neem oil on the leaf surface
+Optimum use of fertilizers
+Avoid water stress conditions in the field because it can weaken the plants
+Crop rotation with non-host crops
+Reflective mulch
+Regularly monitor the crops for any signs of leaf miner infestation in weekly interval
+Use pest-free planting material. Obtain certified seed material, and for seedlings, leave out those that show signs of infestation of leaf miner.
+Avoid planting tomatoes near alternative hosts such as pepper, eggplant and potatoes
+Uproot and burn crop residues soon after harvest and plough the field to kill the larvae and pupae.
+Apply mulch on the ground to prevent pupae getting into the soil for further development.
+Plant Tephrosia hedge around the plot to repel leaf miners from the crop.
+Water the plots at field capacity for irrigated crops to maintain crop health.
+Rotate tomato with non-solanaceous crops such as maize, sorghum, millet or cassava after every 2 years.
+Promote practices that conserve natural enemies like Braconids, Eulophids and N tenuis.
+
+ROW 52 | Tomato / Leaf Mold / symptoms | Dosage_Verified=Not available
+The oldest leaves are infected first.
+Pale greenish-yellow spots, usually less than 1/4 inch, with no definite margins, form on the upper sides of leaves.
+Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.
+Leaf spots grow together and turn brown. Leaves wither and die but often remain attached to the plant.
+Infected blossoms turn black and fall off.
+Fruit infections start as a smooth black irregular area on the stem end of the fruit. As the disease progresses, the infected area becomes sunken, dry and leathery.
+Symptoms start as pale green to yellowish spots on upper leaf surfaces that turn a bright yellow
+Infected leaves curl, wither, and often drop from the plant
+
+ROW 53 | Tomato / Leaf Mold / favourable | Dosage_Verified=Not available
+humidity is high
+spreads by wind or by water splash
+humidity greater than 85%
+Infected seed could also facilitate the spread of the pathogen
+
+ROW 59 | Tomato / Mosaic Virus / pesticides | Dosage_Verified=Not available
+Immerse tomato seeds into Sodium hypochlorite (=bleach=NaOCL) for 10 minutes
+Fungicides will NOT treat this viral disease.
+
+ROW 60 | Tomato / Mosaic Virus / physical_biological | Dosage_Verified=Not available
+trisodium phosphate (Na3PO4)
+Hot water treatment is not adequate for some tomato viruses.
+
+ROW 61 | Tomato / Mosaic Virus / preventive | Dosage_Verified=Not available
+Use resistant varieties Use non-infected clean seeds from healthy tomatoes, or certified seeds, because this virus can live on seeds and infect plants when germinating.
+During field work, wash hands, cloths and tools with soap/bleach/detergent, to remove virus. If using bleach, wear gloves, or wash hands with lots of water immediately afterwards because bleach is toxic.
+Before and after transplanting work, place tools in boiling water for 5 minutes and then wash with a strong soap or bleach.
+Remove volunteer tomato plants and abandoned or voluntary solanaceous plants, such as red pepper or night shade.
+Remove roots after harvest before you plant for the next season, because this virus survives to some extent also in roots.
+Plant resistant varieties when available or purchase transplants from a reputable source.
+Do NOT save seeds from infected crops.
+Spot treat with least-toxic, natural pest control products, such as Neem-based Insecticide, Mineral Dust Insecticide, to reduce the number of disease-carrying insects.
+row cover will help keep insect pests off vulnerable crops/ transplants and should be installed until bloom.
+Remove all perennial weeds, using least-toxic herbicides, within 100 yards of your garden plot.
+The virus can be spread through human activity, tools, and equipment. Frequently wash your hands and disinfect garden tools, stakes, ties, pots, greenhouse benches, etc. (one part bleach to 4 parts water) to reduce the risk of contamination.
+Avoid working in the garden during damp conditions (viruses are easily spread when plants are wet).
+Avoid using tobacco around susceptible plants. Cigarettes and other tobacco products may be infected and can spread the virus.
+Remove and destroy all infected plants. Do NOT compost.
+
+ROW 62 | Tomato / Septoria / symptoms | Dosage_Verified=Not available
+Small, water-soaked grey circular spots with dark-brown margins appear on the undersides of older leaves.
+Infected spots enlarges, coalesce and black dots appear in the center.
+Heavily infected leaves will turn slightly yellow, wither and fall off, while defoliation leads to sun scalding of fruits.
+
+Appears first on lower leaves after first fruit sets.
+Spots are circular, 1/16 to 1/4 inch in diameter.
+Dark brown margins
+Tan to gray centers
+Small black fruiting bodies in the center (pycnidia)
+Many spots per leaf are typical.
+Disease progresses upward from old to new leaves.
+Leaves turn yellow, then brown, and wither.
+Fruit infection is rare.
+
+ROW 63 | Tomato / Septoria / favourable | Dosage_Verified=Not available
+Caused by fungus which infects only tomato and potato (Septoria lycopersici)
+Development starts between 15 and 27°C while Optimal temperature is 25°C
+Spreads by overhead water, splashing rain and by insects like beetles.
+
+Wet, humid weather for long periods.
+High relative humidity.
+Leaf wetness (from rain or overhead irrigation).
+Temperatures of 60–80°F (15–27°C).
+Presence of infected plant debris, nightshade family weeds, or contaminated tools/stakes.
+
+ROW 65 | Tomato / Septoria / physical_biological | Dosage_Verified=Not available
+Remove infected leaves early in the season. Destroy all infected plant material at season's end (do not compost). Improve air circulation by staking/caging plants. Apply mulch after the soil warms to reduce soil splash. Avoid overhead watering; use drip or soaker hoses. Water early in the day to allow leaves to dry. Control weeds, especially nightshade and horsenettle (alternate hosts). Practice crop rotation -- avoid replanting tomatoes in the same spot for 1-2 years.
+
+ROW 67 | Tomato / Spider Mites / symptoms | Dosage_Verified=Not available
+Yellowing leaves, often mistaken for nutrient deficiencies or disease.
+Fine webbing on the underside of leaves.
+Dark spots on either side of the leaf (from feeding damage).
+Stippling (tiny yellow/white specks) followed by browning and leaf death.
+Stunted growth and eventual plant collapse in severe infestations.
+In severe cases, the recommendation is to pull out the plant.
+
+Tiny white-yellowish spots on both upper and lower leaf surfaces.
+Silvery appearance on leaves due to heavy feeding.
+Fine webbing on leaves (especially in heavy infestations).
+Leaves may dry up and die in severe cases.
+Cracking of fruit can also occur from mite damage.
+Mites are tiny (0.6 mm), wingless, and require a hand lens to be seen.
+
+ROW 72 | Tomato / Spider Mites / preventive | Dosage_Verified=Not available
+Regular monitoring/scouting, especially in hot, dry weather.
+Water consistently to avoid stressing tomato plants.
+Keep plants off the ground and spaced out for air circulation.
+Avoid over-fertilizing, especially with nitrogen.
+Use preventive sprays (sulfur, botanical oils) before infestations start.
+Apply organic miticides at the first sign of mites.
+Start with pest-free transplants
+Do not plant tomatoes near strawberries, melons, eggplants, or ornamentals
+Maintain spacing (100 cm x 60 cm) between tomato plants
+Keep fields weed-free, especially removing Solanum americanum (Nduwe)
+Grow in loamy soil with good organic matter
+Apply balanced nutrition; avoid excess nitrogen
+Avoid dry, dusty conditions
+
+ROW 73 | Tomato / Target Spot / symptoms | Dosage_Verified=Not available
+pinpoint-sized, water-soaked spots on the upper leaf surface
+Progresses to small necrotic lesions with light brown centers and dark margins.
+Lesions enlarge, forming circular spots with gray to pale brown centers and dark concentric rings (target-like appearance).
+Yellow halos may form around lesions.
+Severe infections cause leaf blighting and premature defoliation ("melting-out" of inner canopy).
+
+Blighted lesions with concentric circles (target-like appearance)
+Yellow halos around the lesions
+Severe defoliation of leaflets (leaf drop)
+Necrotic spots on leaves and stems
+Rapid disease progression leading to plant collapse within 2–3 days after symptom appearance (in pathogenicity trial)
+
+Necrotic lesions with light-brown centers.
+Lesions coalesce, leading to large blighted areas.
+Severe defoliation (up to 75% reported in trials).
+
+Circular spots with concentric (target-like) rings appear.
+Black, velvety fungal lesion forms in the center.
+Spots become larger and pitted as the fruit matures.
+
+Appears on all above-ground parts of the tomato plant.
+Starts as small, water-soaked spots on older leaves, later forming ringed lesions with yellow halos.
+Lesions appear on stems and petioles as thin, brown spots.
+On young fruits: small, dry lesions.
+On ripe fruits: large circular lesions with cracked brown centers.
+Causes yield loss; mature leaves and fruit (both green and ripe) are vulnerable.
+
+ROW 74 | Tomato / Target Spot / favourable | Dosage_Verified=Not available
+High humidity (above 80%) – maintained in greenhouse conditions during testing
+Moist conditions – frequent misting in trials promoted symptom development
+Warm temperatures – pathogen isolation was done at 25°C, which supports fungal growth
+
+Disease pressure observed in spring and fall seasons.
+Stormy weather increases fruit susceptibility via physical injury.
+Less disease in dry conditions (as seen in Spring 2002).
+Oldsmar fine sand soil.
+Plastic mulch, seepage irrigation, and close transplant spacing may contribute to microclimate favoring disease.
+
+ROW 76 | Tomato / Target Spot / physical_biological | Dosage_Verified=Not available
+Bacillus subtilis (strain QST 713)
+
+ROW 77 | Tomato / Target Spot / preventive | Dosage_Verified=Not available
+Start spraying after transplanting.
+Rotate or alternate fungicides to prevent resistance (especially with strobilurins like azoxystrobin).
+Combine SAR activators with fungicides for enhanced protection (e.g., Acibenzolar-S-methyl + copper hydroxide + mancozeb).
+Avoid relying on biocontrol alone like Bacillus subtilis strain QST 713.
+Integrated Pest Management (IPM): Use low-toxicity options like SAR activators (e.g., acibenzolar-S-methyl) to reduce environmental impact.
+Do not exceed two consecutive sprays of azoxystrobin to avoid resistance.
+Remove old plant debris after harvest.
+Don’t compost unless compost gets hot enough to kill spores.
+Avoid planting tomatoes, peppers, eggplants, or potatoes in the same spot for at least 3 years.
+Grow in full sunlight.
+Keep plants spaced out properly.
+Use cages or stakes to lift plants off the soil.
+Water in the morning.
+Water at the base using soaker hose or drip irrigation.
+Keep leaves dry.
+Apply up to 3 inches of mulch to prevent soil contact.
+Use less if slugs/snails are a problem.
+
+ROW 78 | Tomato / Yellow Leaf Curl Virus / symptoms | Dosage_Verified=Not available
+Leaves become small, yellow between veins, and curl upwards.
+New growth is stunted, and plants look bushy.
+Only new growth after infection is affected in mature plants.
+Fruits look normal, but yield is greatly reduced.
+
+Yellowing between leaf veins
+Upward curling of leaves
+Stunted plant growth
+Bushy appearance in seedlings
+Small, deformed new growth
+Leaf crumpling and thickening (especially on beans)
+No visible fruit symptoms, but drastically reduced yield
+
+Stunted, upright (erect) growth, especially if infected early
+Small, upward curling leaves
+Strong crumpling, with interveinal and marginal yellowing
+Shortened internodes, giving a bushy appearance
+Flower drop (abscission) – flowers do not develop
+Fruit production drastically reduced, with potential 100% yield loss in early-infected plants
+
+ROW 81 | Tomato / Yellow Leaf Curl Virus / physical_biological | Dosage_Verified=Not available
+Use tomato cultivars (e.g., containing Ty-1, Ty-2, Ty-3 genes)
+Elimination of infected transplants and volunteers
+Use tight insect-proof nets in greenhouses
+Surface sterilization of seeds ( ethanol + Clorox)
+Maintain whitefly-free conditions in nurseries
+Remove whiteflies and intermediate weed hosts
+Change cultivation seasons
+Eliminate TYLCV-suspect plants early in the season
+Avoid planting tomatoes near other whitefly host crops
+Practice crop rotation
+Plant virus- and whitefly-free transplants
+Remove weeds and sanitize fields properly
+Use TYLCV-resistant tomato varieties
+Use virus-free and whitefly-free transplants
+Avoid imports of tomato or other whitefly host transplants from infected areas Plant right after a tomato-free or winter period to reduce early infection risk
+Avoid planting near older infected tomato fields
+Control whitefly populations
+Use fine mesh row covers to physically exclude whiteflies
+Rogue (remove) infected plants early if incidence is low
+Maintain weed-free zones around fields to eliminate alternate hosts
+Remove and destroy crop residues and volunteer plants
+Implement host-free periods (especially in non-winter areas) to break the virus and vector cycle
+
+ROW 84 | Tomato / Verticillium Wilt / favourable | Dosage_Verified=Not available
+Cool to moderate soil and air temperatures, most active around 68-75 degrees Fahrenheit (about 20-24 degrees Celsius); neutral to alkaline soils (pH 7-9); physical damage to roots increases infection risk.
+
+ROW 87 | Tomato / Verticillium Wilt / preventive | Dosage_Verified=Not available
+Use Verticillium-resistant tomato varieties where available (marked with a 'V' after the variety name). Rotate out of tomatoes and other susceptible Solanaceae (potato, pepper, eggplant) for at least 4-6 years where practical. Avoid injuring roots during planting and cultivation. Plant on raised beds for better drainage. Keep weeds controlled, since many can act as symptomless hosts.
+
+ROW 88 | Rice / Bacterial Leaf Blight / cause | Dosage_Verified=Not available
+Caused by the bacterium Xanthomonas oryzae pv. oryzae. It survives on weeds, rice stubble and ratoons of infected plants, and in paddy fields and irrigation canals. It spreads through irrigation water, splashing and wind-blown rain, and contaminated tools or handling during transplanting. Warm temperature (25-30 degrees Celsius), high humidity, rain, deep water, strong winds that wound leaves, and excess fertilization favour the disease. Yield loss can reach 60 percent.
+
+ROW 92 | Rice / Brown Spot / cause | Dosage_Verified=Not available
+Caused by the fungus Helminthosporium oryzae (synonym Drechslera oryzae; sexual stage Cochliobolus miyabeanus). It attacks rice from the seedling stage in the nursery to the milk stage in the main field. Temperature of 25-30 degrees Celsius, relative humidity above 80 percent, leaf wetness of 8-24 hours and excess nitrogen favour infection. Severe cases can cause up to 50 percent yield reduction.
+
+ROW 94 | Rice / Brown Spot / stage_advice | Dosage_Verified=Not available
+Seed stage: Pseudomonas fluorescens at per kg of seed, or Captan or Thiram at per kg of seed, or hot water treatment at 53-54 degrees Celsius for 10-12 minutes after pre-soaking in cold water for 8 hours. Seedling stage: dip seedlings for 30 minutes in Pseudomonas fluorescens ( of product per hectare dissolved in of water). Nursery: seedlings die and the nursery looks brownish and scorched. Flowering and post-flowering: Mancozeb sprays as given in the application schedule.
+
+ROW 96 | Rice / Leaf Blast / cause | Dosage_Verified=Not available
+Caused by the fungus Pyricularia oryzae. It attacks leaves, culm, nodes, neck and panicle. Spores are present in the air throughout the year. High relative humidity (90 percent and above) with wet leaves, temperature of 25-28 degrees Celsius, cloudy skies, frequent rain or drizzle and high nitrogen (such as ammonium sulfate) favour the disease.
+
+ROW 98 | Rice / Leaf Blast / stage_advice | Dosage_Verified=Not available
+Nursery with light infection: Carbendazim spray. Pre-tillering to mid-tillering with disease severity: Carbendazim spray, and delay nitrogen top dressing when infection appears. Panicle initiation to booting with leaf area damage: Carbendazim or Tricyclazole spray. Flowering and after, with leaf area damage or neck infection: Carbendazim or Tricyclazole spray. Use the registered doses given in the application schedule. Seed treatment (TNAU): per kg of seed with Captan, Carbendazim, Thiram or Tricyclazole, or Pseudomonas fluorescens per kg of seed. Nursery root dip: of P. fluorescens talc in water over 25 square metres for 30 minutes.
+
+ROW 100 | Potato / Early Blight / cause | Dosage_Verified=Not available
+Caused by the fungus Alternaria solani. Spores (conidia) and mycelium survive in soil and plant debris for more than 17 months and give the primary infection of the next crop; most of the spread is secondary, by wind-borne conidia, rain and insects. Dry warm weather with intermittent rain, temperature of 25-30 degrees Celsius, poor plant vigour and poorly manured crops favour the disease.
+
+ROW 104 | Potato / Late Blight / cause | Dosage_Verified=Not available
+Caused by the oomycete Phytophthora infestans. Infected tubers and infected soil are the source of primary infection, and diseased tubers carry the disease from one crop to the next; airborne sporangia spread it in the field. Relative humidity above 90 percent, temperature of 10-25 degrees Celsius with night temperature around 10 degrees Celsius, cloudy weather before rain and continued wet days favour the disease. Symptoms: water-soaked spots on leaves that turn purple-brown and then black, white growth on the underside of leaves, stems breaking at the nodes, and purplish-brown spots with rusty-brown rot in tubers.
+
+ROW 108 | Tomato / Early Blight / cause | Dosage_Verified=Not available
+Caused by the fungus Alternaria solani. It survives in infected plant debris; the primary spread is through infected seed and the secondary spread is by conidia carried by rain and wind. Warm, humid (24-29 degrees Celsius), rainy and wet weather favours the disease. Symptoms: brown spots with a bull's-eye pattern of concentric rings and a yellow margin on leaves, and brown concentric rings on fruit near the stem attachment.
+
+ROW 112 | Tomato / Late Blight / cause | Dosage_Verified=Not available
+Caused by the oomycete Phytophthora infestans. It survives and spreads in infected debris and spreads by wind. Cool nights, warm days and extended wet conditions from rain and fog favour it; sporulation is best at 18-22 degrees Celsius. Symptoms: water-soaked black lesions on leaves and stems that expand until the whole leaf is necrotic, white sporulation on leaves, and dark brown lesions on fruit followed by soft rot.
+
+ROW 119 | Tomato / Leaf Mold / cause | Dosage_Verified=Not available
+Caused by the fungus Passalora fulva (older names Fulvia fulva, Cladosporium fulvum). The fungus survives up to 1 year in plant debris and for several years in soil as sclerotia; spores move by air currents and rain splash. It is most active when temperature is above 21 degrees Celsius (70 degrees Fahrenheit) and foliage is wet from high relative humidity (above 85 percent), rain or dew. Symptoms: pale green or yellow spots on upper leaf surfaces and a green velvet-like spore layer underneath; affected leaves brown, shrivel and drop.
+
+ROW 121 | Tomato / Target Spot / cause | Dosage_Verified=Not available
+Caused by the fungus Corynespora cassiicola. It is favoured by moderate temperatures of 21-27 degrees Celsius (70-80 degrees Fahrenheit), and sandblasted fruit is more easily infected. Symptoms: small necrotic leaf lesions with light-brown centres and dark margins, often starting deep within the canopy, and brown slightly sunken flecks on fruit that develop into large pitted areas.
+
+ROW 123 | Tomato / Verticillium Wilt / cause | Dosage_Verified=Not available
+Caused by the soil-borne fungi Verticillium albo-atrum and Verticillium dahliae. They can survive in soil for up to 8 years as microsclerotia (hard resting structures). It is a cool-weather disease (daytime temperatures of about 20-24 degrees Celsius). Symptoms: mild to moderate wilting during the warmest part of the day with recovery at night, V-shaped yellow lesions on lower leaflets, and brown discoloration of the vascular tissue visible when the lower stem is cut lengthwise.
+
+ROW 124 | Tomato / Verticillium Wilt / stage_advice | Dosage_Verified=Not available
+Use resistant cultivars; resistance is available for race 1 of V. albo-atrum, but new races exist. Crop rotation helps only a little because the fungus has a very wide host range. Broad-spectrum soil fumigation has been the main chemical control. For India, CIB&RC lists no fungicide for Verticillium wilt; its only tomato wilt entry is Trichoderma viride WP for seedling wilt and damping off (seed treatment per kg of seed; root zone use of product mixed in of compost or farmyard manure), which is not specific to Verticillium. Ask the local agriculture officer before using any chemical.
+

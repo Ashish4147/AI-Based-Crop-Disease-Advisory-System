@@ -1,0 +1,86 @@
+Experiment 2 - Retrieval Evaluation (Option B with A-style coverage)
+Run configuration
+timestamp_local: 2026-10-21T17:40:46+05:30
+script: F:\Capstone Project\Rag_folder\experiment_results_v4\final_pipeline_v5\run_exp2_final.py
+qa_file: F:\Capstone Project\Rag_folder\Crop_QA_Dataset.csv
+kb_file: F:\Capstone Project\Rag_folder\Full_KB_Dataset.csv
+qa_rows: 5783
+kb_rows: 133
+kb_documents: 17
+tfidf_word_weight: 0.6
+tfidf_char_weight: 0.4
+external_calls: 0 (local-only evaluation)
+weak_reference_labels: keyword-based, not verified labels
+
+Eligibility and coverage
+status | count
+eligible | 651
+zero | 5069
+multiple | 1
+other_crop_only | 62
+multiple includes any question containing more than one distinct supported disease name; other_crop_only is exactly one supported name belonging to another KB crop.
+
+A-style coverage count: any supported disease keyword belonging to the row's Crop
+scope | total_questions | coverage_count
+Overall | 5783 | 652
+Potato | 1629 | 208
+Tomato | 1533 | 246
+Rice | 2621 | 198
+
+Retrieval metrics
+version | scope | questions | top1_accuracy | recall_at_3 | mrr
+normal | Overall | 651 | 92.17% | 99.85% | 0.9546
+normal | Potato | 208 | 99.04% | 100.00% | 0.9952
+normal | Tomato | 245 | 87.35% | 99.59% | 0.9297
+normal | Rice | 198 | 90.91% | 100.00% | 0.9428
+masked | Overall | 640 | 15.00% | 77.81% | 0.4398
+masked | Potato | 208 | 18.75% | 98.56% | 0.5365
+masked | Tomato | 237 | 11.39% | 41.35% | 0.3188
+masked | Rice | 195 | 15.38% | 100.00% | 0.4838
+
+Masked short-question skips
+overall | 11
+Potato | 0
+Tomato | 8
+Rice | 3
+
+Masked per-disease metrics
+crop | disease | questions | top1_accuracy | recall_at_3 | mrr
+Potato | Black Scurf | 6 | 16.67% | 66.67% | 0.4167
+Potato | Early Blight | 34 | 82.35% | 100.00% | 0.9118
+Tomato | Early Blight | 26 | 0.00% | 0.00% | 0.1368
+Potato | Late Blight | 167 | 5.99% | 99.40% | 0.4656
+Tomato | Late Blight | 90 | 0.00% | 0.00% | 0.1062
+Potato | Nematode | 1 | 0.00% | 100.00% | 0.3333
+Rice | Bacterial Leaf Blight | 40 | 12.50% | 100.00% | 0.4917
+Rice | Brown Spot | 18 | 83.33% | 100.00% | 0.8981
+Rice | Leaf Blast | 137 | 7.30% | 100.00% | 0.4270
+Tomato | Leaf Miner | 13 | 15.38% | 76.92% | 0.4386
+Tomato | Leaf Mold | 0 | NA | NA | NA
+Tomato | Mosaic Virus | 17 | 0.00% | 17.65% | 0.2343
+Tomato | Septoria | 6 | 50.00% | 83.33% | 0.6806
+Tomato | Spider Mites | 0 | NA | NA | NA
+Tomato | Target Spot | 0 | NA | NA | NA
+Tomato | Verticillium Wilt | 0 | NA | NA | NA
+Tomato | Yellow Leaf Curl Virus | 85 | 25.88% | 94.12% | 0.5727
+
+Ten random masked errors (seed 42)
+question_id | masked_question | weak_label | top1_retrieved_document
+948 | asking about the control measure for in tomato | Late Blight | Verticillium Wilt
+237 | asking about the control measure of in tomato. | Early Blight | Verticillium Wilt
+2878 | What are the favorable conditions for the development of in potato plants? | Late Blight | Early Blight
+2485 | asking about problem in tomato | Leaf Miner | Verticillium Wilt
+2249 | query regarding some tomato plant producing the the potato with arkish spot , suspected to be infection | Early Blight | Late Blight
+1249 | asking for the control of of tomato and fruit drop | Late Blight | Leaf Miner
+848 | asking about the preventing measure of in potato. | Late Blight | Early Blight
+761 | asking about the control measure of disease in potato. | Late Blight | Early Blight
+4526 | control of attack in potato | Late Blight | Early Blight
+304 | asking about control of in rice. | Bacterial Leaf Blight | Brown Spot
+
+Honest interpretation notes
+- The weak reference is obtained from keyword matching, not a verified disease label.
+- Normal retrieval is circular: questions are built from KB text, so disease information is present in both the question and the KB.
+- Masked retrieval removes disease information by masking the matched disease name and configured short forms; other disease-related or KB-matching words may remain.
+- These metrics measure lexical alignment with KB documents, not diagnosis accuracy, dosage correctness, treatment efficacy, or the hyperbolic component.
+- Recall@3 is computed only where the crop has at least three KB documents; all three current crops meet that condition.
+- Masked wrong examples available: 544; reported: 10.

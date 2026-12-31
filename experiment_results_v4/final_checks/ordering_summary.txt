@@ -1,0 +1,39 @@
+PART 2 — Candidate ordering on inner_val only
+inner_val total: 2649
+Eligible cases (needs_confirmation/uncertain and true class in set): 844
+Dropped because true class was outside the candidate set: 17
+No weather values or weather ranking were used; inner_val has no case-specific weather.
+Fixed comparator: the candidate order emitted by image_classifier.py before app-side re-ranking.
+Hyperbolic-only scores use rank_diseases_by_hierarchy(), the same hierarchy score used by rank_candidates().
+Combined score is 0.75 * classifier probability normalized within candidate set + 0.25 * hyperbolic score normalized within candidate set.
+Random comparator: 200 seeded shuffles using seed 42; each case is averaged across all shuffles.
+
+Overall
+  Fixed app candidate order: top1=71.21%, MRR=0.8529, mean-rank=1.3104, cases=844
+  Classifier probability: top1=94.79%, MRR=0.9729, mean-rank=1.0581, cases=844
+  Hyperbolic only: top1=33.65%, MRR=0.6369, mean-rank=1.8555, cases=844
+  Random (200 shuffles): top1=34.33%, MRR=0.6089, mean-rank=2.0939, cases=844
+  Combined 75/25: top1=94.79%, MRR=0.9729, mean-rank=1.0581, cases=844
+
+Per crop
+  Potato:
+    Fixed app candidate order: top1=66.67%, MRR=0.8333, mean-rank=1.3333, cases=3
+    Classifier probability: top1=66.67%, MRR=0.8333, mean-rank=1.3333, cases=3
+    Hyperbolic only: top1=66.67%, MRR=0.8333, mean-rank=1.3333, cases=3
+    Random (200 shuffles): top1=53.33%, MRR=0.7667, mean-rank=1.4667, cases=3
+    Combined 75/25: top1=66.67%, MRR=0.8333, mean-rank=1.3333, cases=3
+  Tomato:
+    Fixed app candidate order: top1=71.61%, MRR=0.8553, mean-rank=1.3040, cases=796
+    Classifier probability: top1=96.61%, MRR=0.9826, mean-rank=1.0364, cases=796
+    Hyperbolic only: top1=34.30%, MRR=0.6433, mean-rank=1.8304, cases=796
+    Random (200 shuffles): top1=34.32%, MRR=0.6082, mean-rank=2.1014, cases=796
+    Combined 75/25: top1=96.61%, MRR=0.9826, mean-rank=1.0364, cases=796
+  Rice:
+    Fixed app candidate order: top1=64.44%, MRR=0.8111, mean-rank=1.4222, cases=45
+    Classifier probability: top1=64.44%, MRR=0.8111, mean-rank=1.4222, cases=45
+    Hyperbolic only: top1=20.00%, MRR=0.5111, mean-rank=2.3333, cases=45
+    Random (200 shuffles): top1=33.28%, MRR=0.6106, mean-rank=2.0017, cases=45
+    Combined 75/25: top1=64.44%, MRR=0.8111, mean-rank=1.4222, cases=45
+
+Best ordering (lexicographic: true-first rate, then MRR, then lower mean rank): Classifier probability.
+Hyperbolic-only ordering is worse than fixed, and worse than random under that same metric priority.

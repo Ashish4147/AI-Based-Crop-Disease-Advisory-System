@@ -1,0 +1,29 @@
+Experiment 2 improved evaluation diagnostic
+run_config
+timestamp_local: 2026-10-14T14:57:01+05:30
+script: F:\Capstone Project\Rag_folder\run_experiment2_improved_eval.py
+qa_rows: 5783
+kb_rows: 133
+kb_documents: 17
+external_calls: 0
+production_retrieval_modified: no
+normalization: conservative spelling corrections only
+section_blend: 45% existing combined-document score + 55% section-aware score
+
+metric | version | scope | n | top1 | recall_at_3 | mrr
+metric | normal | Overall | 651 | 73.12% | 95.08% | 0.840298807695121
+metric | normal | Potato | 208 | 94.71% | 100.00% | 0.9735576923076923
+metric | normal | Tomato | 245 | 60.82% | 86.94% | 0.7484402332361516
+metric | normal | Rice | 198 | 65.66% | 100.00% | 0.8139730639730639
+metric | masked | Overall | 640 | 17.34% | 79.84% | 0.45724578373015873
+metric | masked | Potato | 208 | 17.79% | 98.56% | 0.5396634615384616
+metric | masked | Tomato | 237 | 22.78% | 46.84% | 0.3968521867256044
+metric | masked | Rice | 195 | 10.26% | 100.00% | 0.4427350427350427
+
+masked_short_skips
+Overall | 11
+Potato | 0
+Tomato | 8
+Rice | 3
+
+This is an evaluation-only diagnostic using weak keyword references. It is not a verified benchmark and does not alter rag_retrieval.py or production ranking logic.

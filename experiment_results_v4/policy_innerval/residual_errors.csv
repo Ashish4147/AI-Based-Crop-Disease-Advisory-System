@@ -1,0 +1,8 @@
+file,true,pred,conf,threshold,policy,status
+F:\Capstone Project\New_Data_split_v3\inner_val\Rice Brown Spot\Rice_Brown Spot__aug_0_96.jpg,Rice Brown Spot,Rice Healthy,0.9980193131,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Spider Mites\Tomato___Spider_mites Two-spotted_spider_mite__9d742c04-bb79-470d-b924-2dce2506d055___Com.G_SpM_FL 1546.JPG,Tomato Spider Mites,Tomato Healthy,0.9937048904,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Early Blight\Tomato___Early_blight__Tomato___Early_blight_original_90c69e4c-c526-4f72-b0b0-4127fc6acb0a___RS_Erly.B 7782.JPG_9120fc21-ed0e-4957-8990-a6546670c7bb.JPG,Tomato Early Blight,Tomato Late Blight,0.9387645435,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Target Spot\Tomato___Target_Spot__d7a7fc0c-131e-41ef-ac68-8c005f9123d0___Com.G_TgS_FL 8183.JPG,Tomato Target Spot,Tomato Healthy,0.9291556629,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Early Blight\Tomato___Early_blight__a8d430c0-7dff-4474-a6c1-1fd601198ff6___RS_Erly.B 7738.JPG,Tomato Early Blight,Potato Early Blight,0.8874472223,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Tomato Early Blight\Tomato___Early_blight__90c69e4c-c526-4f72-b0b0-4127fc6acb0a___RS_Erly.B 7782.JPG,Tomato Early Blight,Tomato Late Blight,0.8289527600,0.7000000000,P1,direct
+F:\Capstone Project\New_Data_split_v3\inner_val\Rice Leaf Blast\Rice_Leaf Blast__1 (95).jpg,Rice Leaf Blast,Rice Healthy,0.7516756734,0.7000000000,P1,direct

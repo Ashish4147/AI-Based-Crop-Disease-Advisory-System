@@ -1,0 +1,5 @@
+{
+  "threshold": 65.2314551223355,
+  "percentile": 99.0,
+  "score_definition": "minimum standard Mahalanobis distance to the 17 class means"
+}

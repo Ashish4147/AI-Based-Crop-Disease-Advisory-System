@@ -1,0 +1,45 @@
+POST-HOC ANALYSIS of the frozen validation result; the crop-consistency rule was added after observing cross-crop errors on validation. Not part of the frozen-policy evaluation.
+
+Assumption: the farmer selects the correct crop (declared crop = true crop).
+A wrong declared crop would show as crop_mismatch (safe); if it happens to match a wrong prediction, it would not help.
+Rule: if predicted crop != declared crop and original status != not_a_target_leaf, replace the status with crop_mismatch.
+
+STATUS TABLE AFTER CROP-CONSISTENCY RULE
+status | count | percentage
+--- | ---: | ---:
+direct_match | 3568 | 47.15%
+healthy | 1037 | 13.70%
+needs_confirmation | 2755 | 36.40%
+uncertain | 136 | 1.80%
+crop_mismatch | 14 | 0.18%
+not_a_target_leaf | 58 | 0.77%
+
+DIRECT-ANSWER SAFETY AFTER RULE
+metric | value
+--- | ---: 
+direct answers (direct_match + healthy) | 4605
+direct coverage | 4605 / 7568 (60.85%)
+correct direct answers | 4602
+accuracy among direct answers | 99.93%
+wrong direct answers | 3
+correct direct answers lost to the rule | 0
+
+DIRECT ANSWERS BY TRUE CROP
+crop | total | direct | coverage | correct | accuracy | wrong direct
+--- | ---: | ---: | ---: | ---: | ---: | ---: 
+Potato | 712 | 700 | 98.31% | 700 | 100.00% | 0
+Rice | 1205 | 592 | 49.13% | 589 | 99.49% | 3
+Tomato | 5651 | 3313 | 58.63% | 3313 | 100.00% | 0
+
+REMAINING WRONG DIRECT ANSWERS
+image path | true | predicted | calibrated confidence | crop
+--- | --- | --- | ---: | ---
+New_Data_split_v3/validation/Rice Bacterial Leaf Blight/Rice_Bacterial Leaf Blight__aug_0_715.jpg | Rice Bacterial Leaf Blight | Rice Healthy | 0.933815779656 | Rice
+New_Data_split_v3/validation/Rice Brown Spot/Rice_Brown Spot__1 (305).jpg | Rice Brown Spot | Rice Healthy | 0.986407909604 | Rice
+New_Data_split_v3/validation/Rice Leaf Blast/Rice_Leaf Blast__IMG_20231014_171453.jpg | Rice Leaf Blast | Rice Bacterial Leaf Blight | 0.909062678924 | Rice
+
+CROSS-CROP EFFECT
+original direct answers converted to crop_mismatch | 14
+correct direct answers lost | 0 (expected 0)
+
+This is a post-hoc analysis only. It did not tune or change the model, thresholds, groups, OOD gate, KB, or frozen validation result.

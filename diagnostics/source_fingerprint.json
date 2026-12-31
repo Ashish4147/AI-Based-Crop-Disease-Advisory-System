@@ -1,0 +1,30 @@
+{
+  "source_absolute_path": "F:\\Capstone Project\\New_Data",
+  "folder_counts": {
+    "Potato___Early_blight": 1014,
+    "Potato___Late_blight": 1008,
+    "Potato___healthy": 353,
+    "Rice Healthy Leaf": 1117,
+    "Rice_Bacterial Leaf Blight": 1037,
+    "Rice_Brown Spot": 1016,
+    "Rice_Leaf Blast": 968,
+    "Tomato verticulium wilt": 673,
+    "Tomato___Early_blight": 1161,
+    "Tomato___Late_blight": 1913,
+    "Tomato___Leaf_Mold": 1148,
+    "Tomato___Septoria_leaf_spot": 2514,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+    "Tomato___Target_Spot": 1404,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+    "Tomato___Tomato_mosaic_virus": 1038,
+    "Tomato___healthy": 2077,
+    "Tomato_leaf_late_blight": 1010
+  },
+  "extension_counts": {
+    ".jpeg": 2,
+    ".jpg": 26482
+  },
+  "total_image_files": 26484,
+  "total_bytes": 1433647652,
+  "sorted_relative_path_size_sha256": "38ee7024b2e10a829afa0f5e909639ed5197b6d4dd45d1e3ce5bafd127faa5dd"
+}

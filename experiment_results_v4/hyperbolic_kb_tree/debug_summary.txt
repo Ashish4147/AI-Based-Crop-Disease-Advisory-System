@@ -1,0 +1,45 @@
+KB-TREE EMBEDDING VALIDITY DEBUG
+Synthetic trees only. No KB, images, validation split, model, app, or network used.
+
+STEP 1 - METRIC SANITY
+Hand-made 3-node tree: MAP=1.000000, mean_rank=1.000000 (expected 1, 1)
+Known-perfect 7-node embeddings: MAP=1.000000, mean_rank=1.000000 (expected near 1)
+Random embeddings (200 seeds, N=63): MAP=0.075017, mean_rank=31.234435, expected mean_rank=31.500000
+Metric sanity gate: PASS
+
+Training tree: balanced binary, nodes=63, edges=62.
+
+STEP 2 - EXISTING TRAINERS
+balanced binary tree: 63 nodes, 62 edges; dim=5; seed=0; epochs=300; negatives=10
+initialization U[-1e-3, 1e-3]; burn-in=20 epochs at lr/10; then linear 30% LR decay
+method	lr	MAP	mean_rank	mean_norm_start	mean_norm_end	inside_ball	init_min	init_max	max_norm	loss_1	loss_50	loss_100	loss_200	loss_300
+Poincare existing	0.01	0.038239	47.581	0.001310605	0.07600438	True	-0.0009993986	0.0009944199	0.0809845	2.397861	2.407796	2.429266	2.476794	2.537595
+Euclidean earlier	0.01	0.017249	59.032	0.001310605	0.384522	n/a	-0.0009993986	0.0009944199	n/a	2.397895	2.397901	2.398051	2.438980	2.773878
+Poincare existing	0.05	0.042877	46.339	0.001310605	0.8611252	True	-0.0009993986	0.0009944199	0.86396	2.397746	2.471938	2.959207	5.286141	6.460865
+Euclidean earlier	0.05	0.034292	53.742	0.001310605	12.77251	n/a	-0.0009993986	0.0009944199	n/a	2.397895	2.429582	22.421742	34.014014	34.009176
+Poincare existing	0.10	0.040892	45.726	0.001310605	0.9592125	True	-0.0009993986	0.0009944199	0.961453	2.397388	2.974452	6.028933	8.282124	9.055544
+Euclidean earlier	0.10	0.034277	53.790	0.001310605	30.49417	n/a	-0.0009993986	0.0009944199	n/a	2.397895	5.168203	34.009852	34.013942	34.006081
+
+STEP 3 - DIAGNOSIS
+Metric bug: NO. Step 1 passed: perfect embeddings give MAP 1 and random mean rank matches N/2.
+Existing Poincare distance/gradient finite-difference relative error at initialization scale 1e-3: 1.000000.
+Training bug: YES. The existing Poincare distance clamps arccosh at 1+1e-5, but its gradient is nonzero there; the implemented distance and gradient therefore disagree at the requested initialization scale.
+The sampled-softmax sign is not the bug: d(loss)/d(distance) = probability - target, as used by the existing loop.
+The 300-epoch reproduction has all MAP values below 0.5=True and at least one loss increase from epoch 1 to 300=True.
+Secondary factor: 300 epochs and 10 negatives are weak for this 63-node reconstruction task; the corrected synthetic-only run uses 1000 epochs with the same 10-negative budget.
+Category: training bug, with insufficient training budget as a secondary weakness. No real KB tree was tuned.
+
+STEP 4 - CORRECTED STANDARD TRAINER (SYNTHETIC TREE ONLY)
+dim=5; seed=0; lr=0.01; epochs=1000; negatives=10; init=U[-1e-3,1e-3]; burn-in=20 at lr/10; then linear 30% decay
+Loss: softplus(distance_positive) + sum(softplus(-distance_negative)); simultaneous gradients per edge.
+Poincare: unclamped 2*asinh distance, Riemannian SGD, projection into the open unit ball.
+Euclidean: matched L2-distance logistic baseline with the same schedule.
+method	MAP	mean_rank	mean_norm_start	mean_norm_end	max_norm	inside_ball	loss_1	loss_50	loss_100	loss_200	loss_300	loss_1000
+Poincare corrected	0.622984	2.161	0.001310605	0.8220955	0.9060834	True	7.588074	3.136834	2.589548	1.935076	1.731030	1.659942
+Euclidean corrected	0.545315	2.645	0.001310605	2.923076	3.313717	True	7.595874	3.159074	2.584920	2.035324	1.736814	1.501993
+Step 4 pass criterion (both MAP >= 0.5): PASS
+
+FINAL
+Metric sanity: PASS
+Step 2 existing-trainer reproduction: WEAK/INVALID
+Corrected synthetic-tree pass: PASS

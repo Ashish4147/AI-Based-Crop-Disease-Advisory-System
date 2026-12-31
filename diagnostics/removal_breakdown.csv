@@ -1,0 +1,18 @@
+class,raw_count,removed_exact_duplicates,removed_cross_class_conflict,total_removed,final_unique
+Tomato Late Blight,2923,1008,6,1014,1909
+Rice Healthy,1117,4,169,173,944
+Rice Brown Spot,1016,54,79,133,883
+Rice Leaf Blast,968,15,96,111,857
+Tomato Mosaic Virus,1038,88,2,90,948
+Rice Bacterial Leaf Blight,1037,71,6,77,960
+Tomato Healthy,2077,11,14,25,2052
+Tomato Septoria,2514,3,18,21,2493
+Tomato Leaf Mold,1148,13,4,17,1131
+Tomato Verticillium Wilt,673,0,12,12,661
+Tomato Early Blight,1161,8,3,11,1150
+Potato Late Blight,1008,0,9,9,999
+Tomato Spider Mites,1676,0,5,5,1671
+Tomato Yellow Leaf Curl Virus,5357,0,4,4,5353
+Potato Healthy,353,1,2,3,350
+Tomato Target Spot,1404,0,3,3,1401
+Potato Early Blight,1014,0,2,2,1012

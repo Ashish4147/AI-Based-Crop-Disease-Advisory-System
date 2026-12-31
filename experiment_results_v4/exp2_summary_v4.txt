@@ -1,0 +1,86 @@
+Experiment 2 - Retrieval Evaluation (Option B with A-style coverage)
+Run configuration
+timestamp_local: 2026-10-14T12:41:30+05:30
+script: F:\Capstone Project\Rag_folder\run_experiment2_retrieval.py
+qa_file: F:\Capstone Project\Rag_folder\Crop_QA_Dataset.csv
+kb_file: F:\Capstone Project\Rag_folder\Full_KB_Dataset.csv
+qa_rows: 5783
+kb_rows: 133
+kb_documents: 17
+tfidf_word_weight: 0.6
+tfidf_char_weight: 0.4
+external_calls: 0 (local-only evaluation)
+weak_reference_labels: keyword-based, not verified labels
+
+Eligibility and coverage
+status | count
+eligible | 651
+zero | 5069
+multiple | 1
+other_crop_only | 62
+multiple includes any question containing more than one distinct supported disease name; other_crop_only is exactly one supported name belonging to another KB crop.
+
+A-style coverage count: any supported disease keyword belonging to the row's Crop
+scope | total_questions | coverage_count
+Overall | 5783 | 652
+Potato | 1629 | 208
+Tomato | 1533 | 246
+Rice | 2621 | 198
+
+Retrieval metrics
+version | scope | questions | top1_accuracy | recall_at_3 | mrr
+normal | Overall | 651 | 86.48% | 98.77% | 0.9240
+normal | Potato | 208 | 99.04% | 100.00% | 0.9952
+normal | Tomato | 245 | 80.00% | 96.73% | 0.8872
+normal | Rice | 198 | 81.31% | 100.00% | 0.8948
+masked | Overall | 640 | 14.69% | 77.97% | 0.4380
+masked | Potato | 208 | 18.27% | 98.56% | 0.5341
+masked | Tomato | 237 | 13.50% | 41.77% | 0.3330
+masked | Rice | 195 | 12.31% | 100.00% | 0.4632
+
+Masked short-question skips
+overall | 11
+Potato | 0
+Tomato | 8
+Rice | 3
+
+Masked per-disease metrics
+crop | disease | questions | top1_accuracy | recall_at_3 | mrr
+Potato | Black Scurf | 6 | 16.67% | 66.67% | 0.4167
+Potato | Early Blight | 34 | 85.29% | 100.00% | 0.9265
+Tomato | Early Blight | 26 | 0.00% | 0.00% | 0.1525
+Potato | Late Blight | 167 | 4.79% | 99.40% | 0.4596
+Tomato | Late Blight | 90 | 0.00% | 0.00% | 0.1047
+Potato | Nematode | 1 | 0.00% | 100.00% | 0.3333
+Rice | Bacterial Leaf Blight | 40 | 0.00% | 100.00% | 0.4375
+Rice | Brown Spot | 18 | 83.33% | 100.00% | 0.9074
+Rice | Leaf Blast | 137 | 6.57% | 100.00% | 0.4124
+Tomato | Leaf Miner | 13 | 15.38% | 61.54% | 0.3886
+Tomato | Leaf Mold | 0 | NA | NA | NA
+Tomato | Mosaic Virus | 17 | 0.00% | 29.41% | 0.2647
+Tomato | Septoria | 6 | 66.67% | 83.33% | 0.7639
+Tomato | Spider Mites | 0 | NA | NA | NA
+Tomato | Target Spot | 0 | NA | NA | NA
+Tomato | Verticillium Wilt | 0 | NA | NA | NA
+Tomato | Yellow Leaf Curl Virus | 85 | 30.59% | 95.29% | 0.6046
+
+Ten random masked errors (seed 42)
+question_id | masked_question | weak_label | top1_retrieved_document
+949 | control measure of in potato. | Late Blight | Early Blight
+237 | asking about the control measure of in tomato. | Early Blight | Verticillium Wilt
+2897 | asking about the control measure of disease in potato | Late Blight | Early Blight
+2527 | asking about the control measure of in tomato | Late Blight | Verticillium Wilt
+2282 | asking about problem in rice seedling. | Leaf Blast | Brown Spot
+1278 | asking about pest problem and of potato , cultivation of grasses | Late Blight | Nematode
+864 | asking about control of of rice. | Bacterial Leaf Blight | Brown Spot
+761 | asking about the control measure of disease in potato. | Late Blight | Early Blight
+4527 | asking about the the control measure of of potato | Late Blight | Early Blight
+304 | asking about control of in rice. | Bacterial Leaf Blight | Brown Spot
+
+Honest interpretation notes
+- The weak reference is obtained from keyword matching, not a verified disease label.
+- Normal retrieval is partly circular because the disease name remains in the question and also appears in the KB document text.
+- Masked retrieval removes the matched disease name and configured short forms, but other disease-related or KB-matching words remain.
+- These metrics measure lexical alignment with KB documents, not diagnosis accuracy, dosage correctness, treatment efficacy, or the hyperbolic component.
+- Recall@3 is computed only where the crop has at least three KB documents; all three current crops meet that condition.
+- Masked wrong examples available: 546; reported: 10.

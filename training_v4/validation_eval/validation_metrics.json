@@ -1,0 +1,454 @@
+{
+  "model": {
+    "source": "F:\\Capstone Project\\Rag_folder\\training_v4\\unified_crop_model_v4_large.zip via temporary .keras extension",
+    "preprocessing": "tf.io.read_file -> tf.image.decode_image(channels=3, expand_animations=False) -> tf.image.resize((224,224)); float32 raw 0-255; no /255",
+    "custom_class": "Custom>ContrastEnhance",
+    "contrast_factor": 1.15,
+    "inference_fix": "bypass train-only RandomFlip/RandomRotation/RandomZoom/RandomBrightness layers explicitly",
+    "temperature": 0.6659619649746094,
+    "prediction_passes": 1
+  },
+  "validation": {
+    "n": 7568,
+    "accuracy": 0.9725158562367865,
+    "balanced_accuracy": 0.9714062180790372,
+    "macro_precision": 0.9633466705531186,
+    "macro_recall": 0.9714062180790372,
+    "macro_f1": 0.9666982492065272,
+    "weighted_precision": 0.9737903937027701,
+    "weighted_recall": 0.9725158562367865,
+    "weighted_f1": 0.9727509978328631,
+    "top3_accuracy": 0.9984143763213531
+  },
+  "bootstrap_95_ci": {
+    "resamples": 1000,
+    "seed": 42,
+    "accuracy_lower": 0.968816067653277,
+    "accuracy_upper": 0.976215644820296,
+    "macro_f1_lower": 0.9620158202592455,
+    "macro_f1_upper": 0.9712726857816895
+  },
+  "ece": {
+    "bins": 15,
+    "raw": 0.04999571949259295,
+    "calibrated": 0.004471390417312849,
+    "raw_bin_table": [
+      {
+        "bin": 1,
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 2,
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 3,
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 4,
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 3,
+        "accuracy": 0.3333333333333333,
+        "confidence": 0.23465429743131003,
+        "contribution": 3.911695397807477e-05
+      },
+      {
+        "bin": 5,
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 9,
+        "accuracy": 0.1111111111111111,
+        "confidence": 0.30952515204747516,
+        "contribution": 0.0002359575011135408
+      },
+      {
+        "bin": 6,
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 18,
+        "accuracy": 0.2777777777777778,
+        "confidence": 0.3645022561152776,
+        "contribution": 0.00020626857955536424
+      },
+      {
+        "bin": 7,
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 35,
+        "accuracy": 0.4857142857142857,
+        "confidence": 0.4348880120686122,
+        "contribution": 0.00023505808372074156
+      },
+      {
+        "bin": 8,
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 79,
+        "accuracy": 0.5949367088607594,
+        "confidence": 0.5017573075203956,
+        "contribution": 0.0009726708120888932
+      },
+      {
+        "bin": 9,
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 83,
+        "accuracy": 0.6746987951807228,
+        "confidence": 0.5663530919925276,
+        "contribution": 0.001188252294479414
+      },
+      {
+        "bin": 10,
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 106,
+        "accuracy": 0.7358490566037735,
+        "confidence": 0.6342112118343137,
+        "contribution": 0.0014235744642656896
+      },
+      {
+        "bin": 11,
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 121,
+        "accuracy": 0.8099173553719008,
+        "confidence": 0.7002359806013502,
+        "contribution": 0.0017536266315058965
+      },
+      {
+        "bin": 12,
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 186,
+        "accuracy": 0.9032258064516129,
+        "confidence": 0.7698249079847849,
+        "contribution": 0.0032786161621075594
+      },
+      {
+        "bin": 13,
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 320,
+        "accuracy": 0.953125,
+        "confidence": 0.8390704900026321,
+        "contribution": 0.004822600845554667
+      },
+      {
+        "bin": 14,
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 1186,
+        "accuracy": 0.9907251264755481,
+        "confidence": 0.9096117331245899,
+        "contribution": 0.012711480511923424
+      },
+      {
+        "bin": 15,
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 5422,
+        "accuracy": 0.9976023607524899,
+        "confidence": 0.9653197228578746,
+        "contribution": 0.023128496652299685
+      }
+    ],
+    "calibrated_bin_table": [
+      {
+        "bin": 1,
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 2,
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 3,
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 4,
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "accuracy": 0.0,
+        "confidence": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "bin": 5,
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 3,
+        "accuracy": 0.3333333333333333,
+        "confidence": 0.3078278286979396,
+        "contribution": 1.0110533021429847e-05
+      },
+      {
+        "bin": 6,
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 4,
+        "accuracy": 0.0,
+        "confidence": 0.37366621160446667,
+        "contribution": 0.00019749799767677942
+      },
+      {
+        "bin": 7,
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 11,
+        "accuracy": 0.36363636363636365,
+        "confidence": 0.4396407157783378,
+        "contribution": 0.00011047144206682289
+      },
+      {
+        "bin": 8,
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 36,
+        "accuracy": 0.4166666666666667,
+        "confidence": 0.5076869636740731,
+        "contribution": 0.00043297181451726075
+      },
+      {
+        "bin": 9,
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 44,
+        "accuracy": 0.6136363636363636,
+        "confidence": 0.5665299822488618,
+        "contribution": 0.00027387431039245286
+      },
+      {
+        "bin": 10,
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 48,
+        "accuracy": 0.4583333333333333,
+        "confidence": 0.6317285579399706,
+        "contribution": 0.001099758295602351
+      },
+      {
+        "bin": 11,
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 63,
+        "accuracy": 0.6825396825396826,
+        "confidence": 0.7018416694539367,
+        "contribution": 0.00016067985935491662
+      },
+      {
+        "bin": 12,
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 72,
+        "accuracy": 0.7083333333333334,
+        "confidence": 0.7688624869023422,
+        "contribution": 0.0005758587548848616
+      },
+      {
+        "bin": 13,
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 108,
+        "accuracy": 0.8055555555555556,
+        "confidence": 0.8368079953216871,
+        "contribution": 0.0004459914765779875
+      },
+      {
+        "bin": 14,
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 205,
+        "accuracy": 0.8731707317073171,
+        "confidence": 0.9036186934205547,
+        "contribution": 0.0008247664047586824
+      },
+      {
+        "bin": 15,
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 6974,
+        "accuracy": 0.9938342414683109,
+        "confidence": 0.9942025596947778,
+        "contribution": 0.00033940952845930457
+      }
+    ]
+  },
+  "confidence_thresholds": [
+    {
+      "threshold": 0.5,
+      "accepted": 7536,
+      "coverage": 0.9957716701902748,
+      "accuracy_on_accepted": 0.9753184713375797
+    },
+    {
+      "threshold": 0.6,
+      "accepted": 7470,
+      "coverage": 0.9870507399577167,
+      "accuracy_on_accepted": 0.9789825970548862
+    },
+    {
+      "threshold": 0.7,
+      "accepted": 7391,
+      "coverage": 0.9766120507399577,
+      "accuracy_on_accepted": 0.9834934379650927
+    },
+    {
+      "threshold": 0.8,
+      "accepted": 7287,
+      "coverage": 0.9628699788583509,
+      "accuracy_on_accepted": 0.9876492383696994
+    },
+    {
+      "threshold": 0.9,
+      "accepted": 7092,
+      "coverage": 0.9371035940803383,
+      "accuracy_on_accepted": 0.9926677946982515
+    }
+  ],
+  "per_variant": [
+    {
+      "variant": "phone",
+      "n": 78,
+      "accuracy": 0.7307692307692307,
+      "flag": ""
+    },
+    {
+      "variant": "aug",
+      "n": 611,
+      "accuracy": 0.9705400981996727,
+      "flag": ""
+    },
+    {
+      "variant": "other",
+      "n": 6879,
+      "accuracy": 0.9754324756505306,
+      "flag": ""
+    }
+  ],
+  "top15_confused": [
+    {
+      "true": "Tomato Septoria",
+      "predicted": "Tomato Verticillium Wilt",
+      "count": 51
+    },
+    {
+      "true": "Tomato Spider Mites",
+      "predicted": "Tomato Target Spot",
+      "count": 20
+    },
+    {
+      "true": "Rice Leaf Blast",
+      "predicted": "Rice Bacterial Leaf Blight",
+      "count": 14
+    },
+    {
+      "true": "Rice Leaf Blast",
+      "predicted": "Rice Brown Spot",
+      "count": 12
+    },
+    {
+      "true": "Rice Brown Spot",
+      "predicted": "Rice Leaf Blast",
+      "count": 11
+    },
+    {
+      "true": "Tomato Verticillium Wilt",
+      "predicted": "Tomato Septoria",
+      "count": 7
+    },
+    {
+      "true": "Tomato Yellow Leaf Curl Virus",
+      "predicted": "Tomato Septoria",
+      "count": 7
+    },
+    {
+      "true": "Rice Bacterial Leaf Blight",
+      "predicted": "Rice Leaf Blast",
+      "count": 6
+    },
+    {
+      "true": "Tomato Yellow Leaf Curl Virus",
+      "predicted": "Tomato Spider Mites",
+      "count": 6
+    },
+    {
+      "true": "Tomato Early Blight",
+      "predicted": "Potato Late Blight",
+      "count": 5
+    },
+    {
+      "true": "Rice Brown Spot",
+      "predicted": "Rice Healthy",
+      "count": 4
+    },
+    {
+      "true": "Tomato Early Blight",
+      "predicted": "Tomato Septoria",
+      "count": 4
+    },
+    {
+      "true": "Tomato Target Spot",
+      "predicted": "Tomato Healthy",
+      "count": 4
+    },
+    {
+      "true": "Tomato Target Spot",
+      "predicted": "Tomato Septoria",
+      "count": 4
+    },
+    {
+      "true": "Tomato Early Blight",
+      "predicted": "Potato Early Blight",
+      "count": 3
+    }
+  ],
+  "inner_val_comparison": {
+    "inner_val_accuracy": 0.9751,
+    "validation_accuracy": 0.9725158562367865,
+    "difference_validation_minus_inner_val": -0.0025841437632134756,
+    "inner_val_macro_f1": 0.9686,
+    "validation_macro_f1": 0.9666982492065272,
+    "difference_validation_minus_inner_val_macro_f1": -0.0019017507934727673
+  },
+  "targeted_rows": {
+    "Tomato Verticillium Wilt precision": 0.7894736842105263,
+    "Rice Leaf Blast recall": 0.9094076655052264,
+    "Tomato Early Blight recall": 0.9421965317919075,
+    "Rice Brown Spot F1": 0.9462738301559792,
+    "Tomato Septoria predicted as Tomato Verticillium Wilt": 51
+  }
+}

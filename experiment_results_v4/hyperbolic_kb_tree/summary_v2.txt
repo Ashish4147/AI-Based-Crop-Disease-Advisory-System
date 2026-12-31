@@ -1,0 +1,82 @@
+KB-TREE EMBEDDING EXPERIMENT V2
+
+VALIDITY HISTORY
+The earlier hyperbolic experiments were invalid because the existing PoincareEmbedder had a gradient bug: its distance was clamped at small arccosh arguments while its gradient remained nonzero.
+That existing PoincareEmbedder was used by the earlier hyperbolic experiments. This rerun uses the corrected trainer copied into run_kb_tree_embedding_v2.py; hyperbolic_embeddings.py was not modified.
+
+TREE
+nodes=656
+edges=655
+leaves=503
+depths=[0, 1, 2, 3, 4]
+
+FIXED TRAINING SCHEDULE
+methods=('poincare', 'euclidean')
+dimensions=(5, 10)
+seeds=(0, 1, 2, 3, 4)
+epochs=1000
+negatives=10
+learning_rate=0.01
+burn_in_epochs=20
+burn_in_lr_factor=0.1
+linear_lr_decay_fraction=0.7
+initialization=uniform(-0.001, 0.001)
+gradient_clip=10.0
+Poincare uses unclamped 2*asinh distance, Riemannian SGD, and projection into the open unit ball.
+Both methods use the corrected negative-sampling logistic loss with simultaneous per-edge gradients; Euclidean uses L2 distance.
+
+METRIC DEFINITIONS
+Edge MAP is mean reciprocal rank for the one-relevant-parent edge query: rank the true parent from the child among all other nodes.
+Mean rank uses that same child-to-parent ranking.
+Ancestor MAP ranks root, crop, and disease as the three relevant ancestors for each description-line leaf.
+Collapse fraction is the fraction of unordered node pairs with distance < 1e-3; Euclidean uses squared L2 distance for this threshold, matching the earlier metric.
+
+RANDOM BASELINE EXPECTATION
+MAP=0.010782616893
+mean_rank=328.000000 (N/2)
+
+MEAN +/- POPULATION STD OVER 5 SEEDS
+method	dim	edge_MAP_mean	edge_MAP_std	mean_rank_mean	mean_rank_std	ancestor_MAP_mean	ancestor_MAP_std	collapse_mean	collapse_std
+poincare	5	0.359989419506	0.012380889795	8.461374045802	0.753075406991	0.100178160653	0.005955318955	0.001991249302	0.000137335942
+poincare	10	0.369770805954	0.009183758122	7.231755725191	0.484630655819	0.139317316338	0.003611934690	0.001802271458	0.000133333730
+euclidean	5	0.319692173739	0.007481764360	12.581068702290	0.601489982216	0.041552947361	0.001164732653	0.016426177621	0.000102232388
+euclidean	10	0.319634968029	0.010536949291	9.607022900763	0.702489583345	0.067493230803	0.002797884105	0.016223235896	0.000207777864
+
+POINCARE MEAN EMBEDDING NORM BY TREE DEPTH (mean +/- population std over seeds)
+dim	depth	mean_norm_mean	mean_norm_std
+5	0	0.468553022713	0.073872134842
+5	1	0.400998624084	0.028737154454
+5	2	0.674159630297	0.013382724411
+5	3	0.840822657256	0.002266132458
+5	4	0.894136572487	0.000173657354
+10	0	0.497850446001	0.034161584492
+10	1	0.411713644791	0.009864658182
+10	2	0.668741960050	0.015135501160
+10	3	0.836560338042	0.002579433183
+10	4	0.888174856160	0.000315036172
+
+LOSS CHECKPOINTS FOR SEED 0
+method	dim	loss_1	loss_100	loss_500	loss_last
+poincare	5	7.51417083262275	2.518912852305537	1.2809240585712607	1.2241253944648554
+poincare	10	7.508002853496514	2.44556868494196	1.299850693639537	1.2254890960997287
+euclidean	5	7.519901627654826	2.64574632616555	1.3358383651635675	1.2198731646393486
+euclidean	10	7.516300070056807	2.574939419234508	1.289654844480824	1.1704435241367663
+
+PER-SEED SAME-DIMENSION EDGE-MAP COMPARISON
+dim	seed	poincare_MAP	euclidean_MAP	P_minus_E
+5	0	0.351041455541	0.317824806881	0.033216648660
+5	1	0.354328711686	0.311297918334	0.043030793352
+5	2	0.381105851909	0.333784097406	0.047321754503
+5	3	0.366411367247	0.317689017743	0.048722349504
+5	4	0.347059711147	0.317865028330	0.029194682817
+10	0	0.370081239326	0.327167168741	0.042914070585
+10	1	0.365521882080	0.301006010067	0.064515872013
+10	2	0.363045030386	0.331571335116	0.031473695270
+10	3	0.387380112948	0.321280961730	0.066099151219
+10	4	0.362825765031	0.317149364491	0.045676400540
+
+VERDICT
+First validity check (all method/dimension mean ranks < random 328.000000): PASS
+dim=5: mean(P-E)=0.040297245767; std_sum=0.019862654156; P_higher_all_5=True; E_higher_all_5=False
+dim=10: mean(P-E)=0.050135837926; std_sum=0.019720707412; P_higher_all_5=True; E_higher_all_5=False
+hyperbolic better

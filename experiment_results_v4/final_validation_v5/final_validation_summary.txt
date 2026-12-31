@@ -1,0 +1,138 @@
+FINAL VALIDATION V5 SUMMARY
+images=7568
+temperature=0.665961964975
+elapsed_seconds=1986.512
+
+RAW MODEL
+metric | value
+--- | ---
+accuracy | 97.25%
+macro_f1 | 0.966698
+
+RAW PER-CLASS PRECISION/RECALL/F1
+class | support | precision | recall | f1
+--- | --- | --- | --- | ---
+Potato Early Blight | 304 | 0.983713 | 0.993421 | 0.988543
+Potato Healthy | 106 | 0.981481 | 1.000000 | 0.990654
+Potato Late Blight | 302 | 0.973856 | 0.986755 | 0.980263
+Rice Bacterial Leaf Blight | 295 | 0.946844 | 0.966102 | 0.956376
+Rice Brown Spot | 290 | 0.951220 | 0.941379 | 0.946274
+Rice Healthy | 333 | 0.979351 | 0.996997 | 0.988095
+Rice Leaf Blast | 287 | 0.935484 | 0.909408 | 0.922261
+Tomato Early Blight | 346 | 0.987879 | 0.942197 | 0.964497
+Tomato Healthy | 620 | 0.980983 | 0.998387 | 0.989608
+Tomato Late Blight | 575 | 0.987826 | 0.987826 | 0.987826
+Tomato Leaf Mold | 340 | 1.000000 | 0.988235 | 0.994083
+Tomato Mosaic Virus | 285 | 0.996479 | 0.992982 | 0.994728
+Tomato Septoria | 752 | 0.966527 | 0.921543 | 0.943499
+Tomato Spider Mites | 503 | 0.985597 | 0.952286 | 0.968655
+Tomato Target Spot | 421 | 0.930180 | 0.980998 | 0.954913
+Tomato Verticillium Wilt | 202 | 0.789474 | 0.965347 | 0.868597
+Tomato Yellow Leaf Curl Virus | 1607 | 1.000000 | 0.990044 | 0.994997
+
+POLICY STATUS COUNTS
+status | count | percentage
+--- | --- | ---
+direct_match | 3575 | 47.24%
+healthy | 1037 | 13.70%
+needs_confirmation | 2757 | 36.43%
+uncertain | 141 | 1.86%
+not_a_target_leaf | 58 | 0.77%
+
+NOT_A_TARGET_LEAF BY CROP
+crop | total | not_a_target_leaf | rate
+--- | --- | --- | ---
+Potato | 712 | 7 | 0.98%
+Rice | 1205 | 37 | 3.07%
+Tomato | 5651 | 14 | 0.25%
+
+NOT_A_TARGET_LEAF BY TRUE CLASS
+class | total | not_a_target_leaf | rate
+--- | --- | --- | ---
+Potato Early Blight | 304 | 3 | 0.99%
+Potato Healthy | 106 | 3 | 2.83%
+Potato Late Blight | 302 | 1 | 0.33%
+Rice Bacterial Leaf Blight | 295 | 8 | 2.71%
+Rice Brown Spot | 290 | 11 | 3.79%
+Rice Healthy | 333 | 5 | 1.50%
+Rice Leaf Blast | 287 | 13 | 4.53%
+Tomato Early Blight | 346 | 2 | 0.58%
+Tomato Healthy | 620 | 0 | 0.00%
+Tomato Late Blight | 575 | 5 | 0.87%
+Tomato Leaf Mold | 340 | 0 | 0.00%
+Tomato Mosaic Virus | 285 | 0 | 0.00%
+Tomato Septoria | 752 | 4 | 0.53%
+Tomato Spider Mites | 503 | 1 | 0.20%
+Tomato Target Spot | 421 | 0 | 0.00%
+Tomato Verticillium Wilt | 202 | 1 | 0.50%
+Tomato Yellow Leaf Curl Virus | 1607 | 1 | 0.06%
+
+DIRECT-ANSWER SAFETY BY CROP; 95% WILSON INTERVALS
+crop | total | answered | coverage | coverage CI95 | correct | accuracy | accuracy CI95 | wrong
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+Potato | 712 | 700 | 98.31% | 97.08%-99.03% | 700 | 100.00% | 99.45%-100.00% | 0
+Rice | 1205 | 592 | 49.13% | 46.31%-51.95% | 589 | 99.49% | 98.52%-99.83% | 3
+Tomato | 5651 | 3320 | 58.75% | 57.46%-60.03% | 3313 | 99.79% | 99.57%-99.90% | 7
+
+DIRECT-ANSWER SAFETY BY TRUE CLASS; 95% WILSON INTERVALS
+class | total | answered | coverage | coverage CI95 | correct | accuracy | accuracy CI95 | wrong
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+Potato Early Blight | 304 | 300 | 98.68% | 96.67%-99.49% | 300 | 100.00% | 98.74%-100.00% | 0
+Potato Healthy | 106 | 103 | 97.17% | 92.01%-99.03% | 103 | 100.00% | 96.40%-100.00% | 0
+Potato Late Blight | 302 | 297 | 98.34% | 96.18%-99.29% | 297 | 100.00% | 98.72%-100.00% | 0
+Rice Bacterial Leaf Blight | 295 | 269 | 91.19% | 87.40%-93.91% | 268 | 99.63% | 97.92%-99.93% | 1
+Rice Brown Spot | 290 | 1 | 0.34% | 0.06%-1.93% | 0 | 0.00% | 0.00%-79.35% | 1
+Rice Healthy | 333 | 321 | 96.40% | 93.81%-97.93% | 321 | 100.00% | 98.82%-100.00% | 0
+Rice Leaf Blast | 287 | 1 | 0.35% | 0.06%-1.95% | 0 | 0.00% | 0.00%-79.35% | 1
+Tomato Early Blight | 346 | 6 | 1.73% | 0.80%-3.73% | 0 | 0.00% | 0.00%-39.03% | 6
+Tomato Healthy | 620 | 611 | 98.55% | 97.26%-99.23% | 611 | 100.00% | 99.38%-100.00% | 0
+Tomato Late Blight | 575 | 542 | 94.26% | 92.05%-95.88% | 541 | 99.82% | 98.96%-99.97% | 1
+Tomato Leaf Mold | 340 | 326 | 95.88% | 93.21%-97.53% | 326 | 100.00% | 98.84%-100.00% | 0
+Tomato Mosaic Virus | 285 | 259 | 90.88% | 86.97%-93.70% | 259 | 100.00% | 98.54%-100.00% | 0
+Tomato Septoria | 752 | 0 | 0.00% | 0.00%-0.51% | 0 | 0.00% | 0.00%-0.00% | 0
+Tomato Spider Mites | 503 | 0 | 0.00% | 0.00%-0.76% | 0 | 0.00% | 0.00%-0.00% | 0
+Tomato Target Spot | 421 | 0 | 0.00% | 0.00%-0.90% | 0 | 0.00% | 0.00%-0.00% | 0
+Tomato Verticillium Wilt | 202 | 0 | 0.00% | 0.00%-1.87% | 0 | 0.00% | 0.00%-0.00% | 0
+Tomato Yellow Leaf Curl Virus | 1607 | 1576 | 98.07% | 97.27%-98.64% | 1576 | 100.00% | 99.76%-100.00% | 0
+
+DIRECT-ANSWER HEALTHY/DISEASE CONFUSIONS
+error type | count
+--- | ---
+diseased predicted as Healthy | 2
+Healthy predicted as disease | 0
+
+NEEDS_CONFIRMATION AND UNCERTAIN CANDIDATE METRICS
+status | cases | candidate-hit rate | true-class-first rate
+--- | --- | --- | ---
+needs_confirmation | 2757 | 98.88% | 94.89%
+uncertain | 141 | 86.52% | 70.21%
+combined | 2898 | 98.27% | 93.69%
+
+POLICY COMPARISON ON THE SAME IMAGES
+method | coverage | accuracy among answered | wrong answered
+--- | --- | --- | ---
+argmax_no_policy | 100.00% | 97.25% | 208
+single_threshold_0.7_no_groups | 97.66% | 98.35% | 122
+final_frozen_policy | 60.94% | 99.78% | 10
+Definitions: argmax_no_policy answers every image; single_threshold_0.7_no_groups answers when calibrated top-1 >= 0.7; final_frozen_policy uses production statuses including the OOD gate and confusable groups.
+
+REPRODUCIBILITY
+run_datetime=2026-10-21T09:19:22+05:30
+python=3.14.3
+tensorflow=2.22.0-rc0
+
+RUN NOTES
+The first two launch attempts crashed before any validation image was processed: the first lacked the repository root on sys.path, and the second compared the precise temperature 0.6659619649746094 too strictly with the displayed value 0.666. Both fixes were made only in this new script; the successful run used unchanged production settings.
+model_sha256=3c5599491156adb733fe04d1a62d0ee1de76bdc5c7f1c919bf0995dfe7a0bafb
+temperature_sha256=128278cc9e1b8f6387906baf72800bc8a20502e7f6e9e185c9e9a10dbd8775a8
+Full_KB_Dataset_sha256=2ffd5abf53b2f97128f34ec6e143f20679e1f9e2d0784e2a04ea064b2a45cf30
+image_classifier_sha256=809414b7fc1e91848f30a5d7b1506f6d56685288299b02aa8185803ec559dac7
+safety_policy_sha256=f0d3f43763a8632d9be123026d397826e6fdf2aa2150337d1e4e59d2d707d51d
+ood_gate__class_means_npy_sha256=b1e2033aaf4b4a798fcc3f2ac0f971fafadb8085d91f11b505fd1faf17433eb6
+ood_gate__covariance_inverse_npy_sha256=7a818d02ffad308964a95c2d61d4627a2887ed6ba5aa8d37fb2ea34e7407ad2b
+ood_gate__metadata_json_sha256=36a83ed28323c7e40c18b74a5d35bafcae669095fa44e6669b2f46e7639741e9
+ood_gate__threshold_json_sha256=9302625fcc4d75e0a1b17b6995e821ec4056374bbf04d2efac6f44b71040a398
+validation_file_list_sha256=47dbf914110d8c0e32039208a507408f9227eff7aa1a94c6da791cba3bc79bd4
+temperature_assertion=0.665961964975 (expected 0.666)
+
+The validation split had already been used earlier for model evaluation and for one earlier policy check (before the OOD gate, Rice group and KB cleaning). The Rice group was motivated partly by that earlier observation. The thresholds, groups and OOD gate were designed on inner_val.

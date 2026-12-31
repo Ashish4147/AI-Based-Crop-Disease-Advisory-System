@@ -1,0 +1,48 @@
+RICE CONFUSABLE GROUP SELECTION - INNER_VAL ONLY
+
+input=F:\Capstone Project\Rag_folder\experiment_results_v4\final_checks\inner_val_full_probs.csv
+rows=2649
+No validation split, images, model, KB, temperature file, or saved result was read.
+Policy simulation: a top-1 in a fixed group always needs confirmation; otherwise the unchanged crop threshold is applied.
+Direct coverage is direct_match rows / all rows in that crop. Direct accuracy is correct direct_match rows / direct_match rows.
+Candidate-hit rate is true-label membership / rows showing at least one candidate.
+
+DECLARED CANDIDATES
+R-a = {Rice Brown Spot, Rice Leaf Blast}
+R-b = {Rice Bacterial Leaf Blight, Rice Brown Spot, Rice Leaf Blast}
+
+RICE COMPARISON
+option | total | direct coverage | wrong direct | direct accuracy | needs_confirmation rate | candidate cases | candidate hits | candidate-hit rate
+current | 422 | 0.611374 | 1 | 0.996124 | 0.000000 | 45 | 45 | 1.000000
+R-a | 422 | 0.215640 | 0 | 1.000000 | 0.483412 | 212 | 205 | 0.966981
+R-b | 422 | 0.000000 | 0 | NA | 0.715640 | 303 | 303 | 1.000000
+
+ALL-CROP EFFECTS
+The Rice-only group must leave Potato and Tomato unchanged; values below are reported for audit.
+option | crop | total | direct coverage | wrong direct | direct accuracy | needs_confirmation rate | candidate-hit rate
+current | Potato | 250 | 0.832000 | 0 | 1.000000 | 0.004000 | 0.800000
+current | Tomato | 1977 | 0.480526 | 1 | 0.998947 | 0.393526 | 0.985222
+R-a | Potato | 250 | 0.832000 | 0 | 1.000000 | 0.004000 | 0.800000
+R-a | Tomato | 1977 | 0.480526 | 1 | 0.998947 | 0.393526 | 0.985222
+R-b | Potato | 250 | 0.832000 | 0 | 1.000000 | 0.004000 | 0.800000
+R-b | Tomato | 1977 | 0.480526 | 1 | 0.998947 | 0.393526 | 0.985222
+
+PER-CROP DETAILS
+option | crop | total | direct | direct_coverage | wrong_direct | direct_accuracy | needs_confirmation | needs_confirmation_rate | candidate_cases | candidate_hits | candidate_hit_rate
+current | Potato | total=250 direct=208 direct_coverage=0.832000 wrong_direct=0 direct_accuracy=1.000000 needs_confirmation=1 needs_confirmation_rate=0.004000 candidate_cases=5 candidate_hits=4 candidate_hit_rate=0.800000
+current | Rice | total=422 direct=258 direct_coverage=0.611374 wrong_direct=1 direct_accuracy=0.996124 needs_confirmation=0 needs_confirmation_rate=0.000000 candidate_cases=45 candidate_hits=45 candidate_hit_rate=1.000000
+current | Tomato | total=1977 direct=950 direct_coverage=0.480526 wrong_direct=1 direct_accuracy=0.998947 needs_confirmation=778 needs_confirmation_rate=0.393526 candidate_cases=812 candidate_hits=800 candidate_hit_rate=0.985222
+R-a | Potato | total=250 direct=208 direct_coverage=0.832000 wrong_direct=0 direct_accuracy=1.000000 needs_confirmation=1 needs_confirmation_rate=0.004000 candidate_cases=5 candidate_hits=4 candidate_hit_rate=0.800000
+R-a | Rice | total=422 direct=91 direct_coverage=0.215640 wrong_direct=0 direct_accuracy=1.000000 needs_confirmation=204 needs_confirmation_rate=0.483412 candidate_cases=212 candidate_hits=205 candidate_hit_rate=0.966981
+R-a | Tomato | total=1977 direct=950 direct_coverage=0.480526 wrong_direct=1 direct_accuracy=0.998947 needs_confirmation=778 needs_confirmation_rate=0.393526 candidate_cases=812 candidate_hits=800 candidate_hit_rate=0.985222
+R-b | Potato | total=250 direct=208 direct_coverage=0.832000 wrong_direct=0 direct_accuracy=1.000000 needs_confirmation=1 needs_confirmation_rate=0.004000 candidate_cases=5 candidate_hits=4 candidate_hit_rate=0.800000
+R-b | Rice | total=422 direct=0 direct_coverage=0.000000 wrong_direct=0 direct_accuracy=NA needs_confirmation=302 needs_confirmation_rate=0.715640 candidate_cases=303 candidate_hits=303 candidate_hit_rate=1.000000
+R-b | Tomato | total=1977 direct=950 direct_coverage=0.480526 wrong_direct=1 direct_accuracy=0.998947 needs_confirmation=778 needs_confirmation_rate=0.393526 candidate_cases=812 candidate_hits=800 candidate_hit_rate=0.985222
+
+SELECTION
+R-a wrong_direct=0; R-b wrong_direct=0.
+R-a group_size=2; R-b group_size=3.
+both_options_needs_confirmation_above_40_percent=True
+Both candidates leave Rice needs_confirmation above 40%; smaller group selected.
+chosen=R-a = {Rice Brown Spot, Rice Leaf Blast}
+The selected group is added to image_classifier.py with the comment: chosen on inner_val only.

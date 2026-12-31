@@ -1,0 +1,25 @@
+PART 3 — Latency and data measurement
+Sample: exactly 34 inner_val images, 2 per class, 17 classes, seed 42.
+All timings are measured on this computer; other machines will differ.
+
+Latency (seconds; p95 shown only when n >= 20)
+  model_load_once: n=1; median=7.626488s; p95=n/a (<20 samples)
+  hyperbolic_embedder_startup_once: n=1; median=29.127284s; p95=n/a (<20 samples)
+  classifier_inference_after_warmup: n=34; median=0.104440s; p95=0.136703s
+  gradcam_per_image: n=34; median=0.465325s; p95=0.491759s
+  exact_kb_retrieval: n=17; median=0.000010s; p95=n/a (<20 samples)
+  recommendation_build: n=17; median=0.000016s; p95=n/a (<20 samples)
+  hyperbolic_candidate_ranking: n=11; median=0.000065s; p95=n/a (<20 samples)
+  llm_answer_generation: n=5; median=2.612507s; p95=n/a (<20 samples)
+  end_to_end_image_bytes_to_llm_response: n=5; median=2.711386s; p95=n/a (<20 samples)
+  end_to_end_image_bytes_to_static_unconfirmed_response: n=1; median=0.078621s; p95=n/a (<20 samples)
+
+Exact KB retrieval queries: 17
+KB source rows per query: median=9.0, range=7–9
+Characters passed forward in the verified KB context per query: median=3280.0, range=2021–3843
+
+External calls made: 5 real Gemini request(s) attempted; 5 succeeded.
+Prompt character length (system instruction + user prompt): median=4692.0, range=4062–4752
+No weather or web calls were made. Weather-based candidate ordering was not measured because inner_val contains no case-specific weather data.
+The static unconfirmed response timing uses the hyperbolic-only candidate order; no weather values were fabricated.
+LLM failures: none.

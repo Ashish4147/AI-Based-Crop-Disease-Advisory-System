@@ -1,0 +1,4 @@
+method,total_images,answered,coverage,accuracy_among_answered,wrong_answered
+argmax_no_policy,7568,7568,1.00000000,0.97251586,208
+single_threshold_0.7_no_groups,7568,7391,0.97661205,0.98349344,122
+final_frozen_policy,7568,4612,0.60940803,0.99783174,10
